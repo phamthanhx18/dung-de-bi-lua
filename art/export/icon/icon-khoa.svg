@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-khoa">
+	<g>
+		<rect fill="none" width="48" height="48"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M10,37V25
+			c0-2.2,1.8-4,4-4h20c2.2,0,4,1.8,4,4v12c0,2.2-1.8,4-4,4H14C11.8,41,10,39.2,10,37z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="
+			M16,21v-6c0-4.4,3.6-8,8-8s8,3.6,8,8v6"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="24" y1="29" x2="24" y2="33"/>
+	</g>
+</g>
+</svg>

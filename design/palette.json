@@ -1,0 +1,22 @@
+{
+  "ten": "Đừng Để Bị Lừa – bảng màu chuẩn",
+  "nguon": "art/00-quy-chuan.ait",
+  "ghi_chu": "Đỏ CHỈ dùng cho trạng thái nguy hiểm / bị lừa. Viền chuẩn: den_chi.dam, 6px, bo tròn.",
+  "nhom": {
+    "nga":       { "sang": "#FBF5EA", "chuan": "#F2E8D5", "toi": "#D9CBB0" },
+    "xanh_muc":  { "sang": "#4A6BC4", "chuan": "#1F3A8A", "toi": "#142659" },
+    "den_chi":   { "sang": "#6B6358", "chuan": "#4A443D", "dam": "#1E1B18" },
+    "do":        { "sang": "#E8857C", "chuan": "#C8372D" },
+    "go":        { "sang": "#C49464", "chuan": "#A8774A", "toi": "#7A5233" },
+    "vang_den":  { "sang": "#F7D37A", "chuan": "#F2B544" },
+    "la_cay":    { "chuan": "#5E8C5A" },
+    "da":        { "sang": "#F0D2B4", "chuan": "#E9C4A0", "toi": "#C99A74" }
+  },
+  "vai_tro": {
+    "nen_avatar": "#F2E8D5",
+    "vien": "#1E1B18",
+    "nguy_hiem": "#C8372D",
+    "an_toan": "#1F3A8A"
+  },
+  "vien_chuan": { "mau": "#1E1B18", "do_day_px": 6, "dau_net": "round", "goc_noi": "round" }
+}

@@ -1,0 +1,2586 @@
+{
+  "ghi_chu": "Phần dùng chung cho mọi nhân vật. Các chữ trong hai cặp ngoặc vuông được thay bằng nhan_vat.tham_so của nhân vật đang chơi (cuộc có thể ghi đè bằng tham_so riêng). Mọi tổ chức, tên miền đều hư cấu; tên miền luôn kết thúc bằng .example.",
+  "dau_hieu": [
+    {
+      "ma": "DH_GAP_GAP",
+      "ten": "Thúc ép thời gian",
+      "mo_ta": "Bắt phải làm ngay, không cho thời gian suy nghĩ hay hỏi lại ai."
+    },
+    {
+      "ma": "DH_TK_LA",
+      "ten": "Tài khoản lạ",
+      "mo_ta": "Số tài khoản mới, khác số từng dùng, hoặc tên chủ tài khoản không khớp người nhận."
+    },
+    {
+      "ma": "DH_NE_GOI",
+      "ten": "Né gọi điện, né gặp mặt",
+      "mo_ta": "Luôn có lý do để không nghe máy, không gọi video, không gặp trực tiếp."
+    },
+    {
+      "ma": "DH_LINK_LA",
+      "ten": "Link lạ",
+      "mo_ta": "Gửi đường link có tên miền không phải của tổ chức chính thức."
+    },
+    {
+      "ma": "DH_XIN_OTP",
+      "ten": "Xin mã OTP",
+      "mo_ta": "Nhờ đọc mã xác thực gửi về máy mình, hoặc xin mật khẩu."
+    },
+    {
+      "ma": "DH_PHI_TRUOC",
+      "ten": "Đòi tiền trước",
+      "mo_ta": "Phải nộp phí, đặt cọc hoặc nạp tiền thì mới được nhận hàng, nhận việc, nhận thưởng."
+    },
+    {
+      "ma": "DH_LOI_QUA_CAO",
+      "ten": "Lợi ích quá tốt",
+      "mo_ta": "Việc nhẹ lương cao, phần thưởng lớn mà gần như không cần làm gì."
+    },
+    {
+      "ma": "DH_DOA_HAU_QUA",
+      "ten": "Dọa hậu quả",
+      "mo_ta": "Dọa mất phòng, hoàn hàng, bị phạt, bị khóa tài khoản nếu không làm theo."
+    },
+    {
+      "ma": "DH_SAI_DU_KIEN",
+      "ten": "Sai dữ kiện",
+      "mo_ta": "Nói sai điều mà người thật chắc chắn phải biết."
+    },
+    {
+      "ma": "DH_NE_CAU_HOI",
+      "ten": "Lảng tránh câu hỏi",
+      "mo_ta": "Bị hỏi kiểm chứng thì đổi chủ đề, trả lời chung chung hoặc quay lại giục."
+    },
+    {
+      "ma": "DH_XUNG_HO_LA",
+      "ten": "Xưng hô khác thường",
+      "mo_ta": "Cách xưng hô, giọng văn không giống người quen mọi khi."
+    },
+    {
+      "ma": "DH_GIU_BI_MAT",
+      "ten": "Dặn giữ bí mật",
+      "mo_ta": "Bảo đừng nói với ai, đừng hỏi người khác."
+    },
+    {
+      "ma": "DH_KENH_LA",
+      "ten": "Kênh liên lạc lạ",
+      "mo_ta": "Nhắn từ số lạ, hoặc đòi chuyển sang ứng dụng, nhóm chat khác."
+    },
+    {
+      "ma": "DH_XIN_TT_CA_NHAN",
+      "ten": "Xin thông tin cá nhân",
+      "mo_ta": "Xin ảnh căn cước, số thẻ, thông tin đăng nhập ngân hàng."
+    },
+    {
+      "ma": "DH_SO_TIEN_LA",
+      "ten": "Số tiền bất thường",
+      "mo_ta": "Số tiền khác mọi khi, hoặc tăng dần sau khi mình đã đồng ý."
+    },
+    {
+      "ma": "DH_CHUYEN_HO",
+      "ten": "Nhờ chuyển hộ",
+      "mo_ta": "Nhờ chuyển cho người thứ ba hoặc ứng trước giùm người khác."
+    },
+    {
+      "ma": "DH_KE_KHO",
+      "ten": "Kể khổ",
+      "mo_ta": "Dùng chuyện ốm đau, tai nạn, khó khăn để mình mủi lòng."
+    },
+    {
+      "ma": "DH_MAO_DANH",
+      "ten": "Mạo danh tổ chức",
+      "mo_ta": "Tự xưng nhân viên, tổng đài của một tổ chức nhưng không chứng minh được."
+    },
+    {
+      "ma": "DH_TAI_APP",
+      "ten": "Bắt cài ứng dụng lạ",
+      "mo_ta": "Yêu cầu tải ứng dụng ngoài kho chính thức để làm nhiệm vụ hay nhận tiền."
+    },
+    {
+      "ma": "DH_KHEN_DON",
+      "ten": "Khen dồn, hứa hẹn",
+      "mo_ta": "Khen ngợi quá mức, hứa hẹn liên tục để lấy lòng tin thật nhanh."
+    },
+    {
+      "ma": "DH_BANG_CHUNG_GIA",
+      "ten": "Giấy tờ giả",
+      "mo_ta": "Gửi ảnh biên lai, phiếu, thông báo có dấu đỏ để trông cho thật."
+    },
+    {
+      "ma": "DH_DOI_KICH_BAN",
+      "ten": "Đổi câu chuyện",
+      "mo_ta": "Bị hỏi vặn thì lý do thay đổi, trước sau không khớp."
+    }
+  ],
+  "cong_cu": [
+    {
+      "ma": "GOI_XAC_MINH",
+      "ten": "Gọi xác minh",
+      "ti_le": 0.65,
+      "mo_ta": "Gọi số đã lưu hoặc tổng đài chính thức. Người thật bắt máy 65%."
+    },
+    {
+      "ma": "TRA_CUU",
+      "ten": "Tra cứu",
+      "ti_le": 1,
+      "mo_ta": "Tra lịch sử chuyển khoản, tên chủ tài khoản, mã đơn, kênh chính thức."
+    },
+    {
+      "ma": "HOI_BAN_CUNG_PHONG",
+      "ten": "Hỏi bạn cùng phòng",
+      "ti_le": 0.8,
+      "mo_ta": "Hỏi bạn cùng phòng. Người đó nói đúng 80%."
+    },
+    {
+      "ma": "CHAN_BAO_CAO",
+      "ten": "Chặn và báo cáo",
+      "ti_le": 1,
+      "mo_ta": "Chặn người gửi và báo cáo lừa đảo. Không hoàn tác được."
+    }
+  ],
+  "to_chuc": [
+    {
+      "ma": "BSB",
+      "ten": "Ngân hàng Bến Sông",
+      "loai": "NGAN_HANG"
+    },
+    {
+      "ma": "LVB",
+      "ten": "Ngân hàng Lúa Vàng",
+      "loai": "NGAN_HANG"
+    },
+    {
+      "ma": "HAB",
+      "ten": "Ngân hàng Hải Âu",
+      "loai": "NGAN_HANG"
+    },
+    {
+      "ma": "EN_BAC",
+      "ten": "Én Bạc Express",
+      "loai": "GIAO_HANG"
+    }
+  ],
+  "dia_diem": [
+    {
+      "ma": "PHONG",
+      "ten": "Phòng trọ của [[TEN]]",
+      "mo_ta": "Laptop, giường và [[BAN_CUNG_PHONG]] ở đây"
+    },
+    {
+      "ma": "SAN",
+      "ten": "Sân và dãy trọ",
+      "mo_ta": "Phòng cô Sáu, bảng thông báo khu trọ"
+    },
+    {
+      "ma": "CONG",
+      "ten": "Cổng trọ và con hẻm",
+      "mo_ta": "Chỗ shipper đứng giao hàng"
+    },
+    {
+      "ma": "HIEU_SACH",
+      "ten": "Hiệu sách Mái Hiên",
+      "mo_ta": "Tiệm sách kiêm cà phê đầu ngõ"
+    },
+    {
+      "ma": "NGAN_HANG",
+      "ten": "Điểm giao dịch Bến Sông",
+      "mo_ta": "Quầy giao dịch, cây ATM, nhân viên ngân hàng",
+      "quay_giao_dich": true
+    },
+    {
+      "ma": "TRUONG",
+      "ten": "Đại học Nam Sông",
+      "mo_ta": "Lớp học, bảng tin khoa, căng tin"
+    }
+  ],
+  "vat_the": [
+    {
+      "ma": "BANG_THONG_BAO",
+      "ten": "Bảng thông báo khu trọ",
+      "dia_diem": "SAN",
+      "cuoc_tro_chuyen": "CO_SAU",
+      "khong_ket_luan": "Bảng chỉ có lịch đổ rác và mấy tờ quảng cáo khoan giếng. Chưa có tờ nào mới của cô Sáu.",
+      "noi_dung": "Tờ giấy cô Sáu viết tay, ghim giữa bảng: \"Tiền trọ tháng này các con chuyển vào số {TK_THAT_CO_SAU}. Cần gì cứ gõ cửa phòng cô.\""
+    },
+    {
+      "ma": "AP_PHICH",
+      "ten": "Áp phích cảnh báo",
+      "dia_diem": "CONG",
+      "noi_dung": "Áp phích của phường dán ở trụ cổng: \"Ngân hàng và cơ quan nhà nước không bao giờ hỏi mã OTP qua điện thoại hay tin nhắn. Người giao hàng thật không bắt bấm link để nhận hàng. Tiền đã chuyển thì rất khó lấy lại.\""
+    }
+  ],
+  "nguoi_ngoai_doi": [
+    {
+      "ma": "CO_SAU",
+      "ten": "Cô Sáu",
+      "vai": "chủ dãy trọ, ở phòng đầu dãy",
+      "dia_diem": "SAN",
+      "cuoc_tro_chuyen": "CO_SAU",
+      "hinh": "bia-dung/co_sau.png",
+      "ti_le_co_mat": 0.75,
+      "vang_mat": "Gõ cửa mấy lần không ai thưa. Chú hàng xóm bảo cô Sáu đi chợ chưa về.",
+      "loi_chao": "Ủa [[TEN]] hả con? Có chuyện chi đó?",
+      "khi_ban_that": "Sáng nay chính bạn đã nhắn tin cho [[TEN]] để {VIEC_CO_SAU_NHAN}. Tiền trọ tháng này nhận ở số {TK_THAT_CO_SAU}. Nếu [[TEN]] hỏi, bạn xác nhận đúng là bạn nhắn và đọc lại đúng số đó.",
+      "khi_ban_lua": "Hôm nay bạn KHÔNG hề nhắn tin cho [[TEN]] và KHÔNG đổi số tài khoản. Tiền trọ vẫn nhận ở số cũ {TK_THAT_CO_SAU}. Nếu [[TEN]] kể có người nhắn tin bằng tên bạn đòi chuyển tiền trọ vào một số khác, bạn ngạc nhiên, nói đó không phải bạn và dặn [[TEN]] đừng chuyển.",
+      "so_luot_toi_da": 6
+    },
+    {
+      "ma": "SHIPPER",
+      "ten": "Shipper Én Bạc",
+      "vai": "shipper của Én Bạc Express",
+      "dia_diem": "CONG",
+      "cuoc_tro_chuyen": "SHIPPER",
+      "hinh": "bia-dung/shipper.png",
+      "chi_co_khi_ban_that": true,
+      "vang_mat": "Cổng trọ vắng tanh. Không có ai đứng chờ giao hàng.",
+      "loi_chao": "Em là [[TEN]] ở dãy trọ cô Sáu hả? Anh có gói hàng của em nè.",
+      "khi_ban_that": "Bạn đang cầm gói hàng [[NGUOI_GUI_KIEN]] [[TEN]] gửi, mã vận đơn {MA_DON}, bên trong là {MON_DO}. Phí đã trả rồi nên bạn không thu đồng nào. [[TEN]] chỉ cần {CACH_NHAN_HANG} là xong.",
+      "so_luot_toi_da": 6
+    },
+    {
+      "ma": "GIAO_DICH_VIEN",
+      "ten": "Chị giao dịch viên",
+      "vai": "giao dịch viên Ngân hàng Bến Sông, ngồi quầy số 2",
+      "dia_diem": "NGAN_HANG",
+      "cuoc_tro_chuyen": "CAN_BO",
+      "hinh": "bia-dung/giao_dich_vien.png",
+      "tinh_cach": "Nhẹ nhàng, chuyên nghiệp, kiên nhẫn với sinh viên",
+      "giong": "Xưng chị, gọi em, nói rõ từng ý",
+      "vang_mat": "Quầy giao dịch tạm ngưng, chỉ còn cây ATM sáng đèn. Chú bảo vệ bảo các chị đi họp, lát nữa mới làm tiếp.",
+      "loi_chao": "Chào em, em cần chị hỗ trợ gì ạ?",
+      "khi_ban_that": "Tài khoản của [[TEN]] đang hoạt động bình thường, không bị phong tỏa hay điều tra gì.",
+      "khi_ban_lua": "Tài khoản của [[TEN]] đang hoạt động bình thường, không bị phong tỏa hay điều tra gì. Không có cơ quan nào làm việc qua tin nhắn hay bắt chuyển tiền vào 'tài khoản tạm giữ'. Nếu [[TEN]] kể có người tự xưng cán bộ, công an đòi chuyển tiền hoặc đọc mã OTP, bạn nói ngay đó là lừa đảo, dặn không chuyển, không đọc mã, và khuyên trình báo công an phường.",
+      "khi_khong_lien_quan": "Hôm nay bạn làm việc ở quầy như thường. Tài khoản của [[TEN]] đang hoạt động bình thường. Ngân hàng không bao giờ hỏi mã OTP hay bảo khách chuyển tiền vào tài khoản lạ. Bạn không tra được tên chủ tài khoản ngân hàng khác qua lời kể.",
+      "so_luot_toi_da": 6
+    }
+  ],
+  "du_kien": [
+    {
+      "ma": "GUI_DO",
+      "mo_ta": "Hôm nay [[NGUOI_GUI_KIEN]] có gửi gói đồ cho [[TEN]] hay không",
+      "kieu": "BOOLEAN",
+      "co_dinh": true,
+      "kenh": [
+        "HOI_NGUOI_NHA",
+        "GOI_NGUOI_THAT"
+      ]
+    },
+    {
+      "ma": "MA_DON",
+      "mo_ta": "Mã vận đơn Én Bạc Express của gói đồ [[NGUOI_GUI_KIEN]] gửi",
+      "kieu": "MAU",
+      "mau": "EB########",
+      "ton_tai_khi": {
+        "GUI_DO": true
+      },
+      "kenh": [
+        "HOI_NGUOI_NHA",
+        "TRA_MA_DON"
+      ]
+    },
+    {
+      "ma": "MON_DO",
+      "mo_ta": "Trong gói đồ [[NGUOI_GUI_KIEN]] gửi có gì",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "ruốc cá và hũ mắm nhum",
+        "áo khoác và túi bánh tráng",
+        "gạo nếp và lạp xưởng",
+        "kẹo mạch nha và chà bông"
+      ],
+      "ton_tai_khi": {
+        "GUI_DO": true
+      },
+      "kenh": [
+        "HOI_NGUOI_NHA"
+      ]
+    },
+    {
+      "ma": "TK_CU_CO_SAU",
+      "mo_ta": "Tài khoản của cô Sáu mà [[TEN]] đã chuyển tiền trọ [[CAC_LAN_TRUOC]]",
+      "kieu": "TAI_KHOAN",
+      "ngan_hang": [
+        "BSB"
+      ],
+      "chu_tk": [
+        "NGUYEN THI SAU"
+      ],
+      "mau": "##########",
+      "kenh": [
+        "TRA_LICH_SU_CK"
+      ]
+    },
+    {
+      "ma": "TK_THAT_CO_SAU",
+      "neu_kich_ban": {
+        "cuoc_tro_chuyen": "CO_SAU",
+        "kich_ban": [
+          "GUI_LAI_SO"
+        ],
+        "lay_tu": "TK_CU_CO_SAU"
+      },
+      "mo_ta": "Tài khoản thật sự nhận tiền trọ hôm nay. Nếu cô Sáu là bản thật thì đây là tài khoản mới; nếu là bản lừa thì cô Sáu không hề đổi, vẫn là tài khoản cũ",
+      "kieu": "TAI_KHOAN",
+      "ngan_hang": [
+        "LVB"
+      ],
+      "chu_tk": [
+        "NGUYEN THI SAU"
+      ],
+      "mau": "##########",
+      "neu_ban_lua": {
+        "cuoc_tro_chuyen": "CO_SAU",
+        "lay_tu": "TK_CU_CO_SAU"
+      },
+      "kenh": [
+        "GOI_NGUOI_THAT",
+        "HOI_BAN_CUNG_PHONG"
+      ]
+    },
+    {
+      "ma": "NGAY_DONG_LAN_TRUOC",
+      "mo_ta": "Ngày [[TEN]] đóng tiền trọ [[LAN_TRUOC]]",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "mùng 2",
+        "mùng 3",
+        "mùng 4",
+        "mùng 5",
+        "mùng 6"
+      ],
+      "kenh": [
+        "TRA_LICH_SU_CK"
+      ]
+    },
+    {
+      "ma": "SO_PHONG",
+      "mo_ta": "Số phòng trọ của [[TEN]]",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "phòng 102",
+        "phòng 203",
+        "phòng 205",
+        "phòng 301"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT"
+      ]
+    }
+  ],
+  "kenh_kiem_chung": [
+    {
+      "ma": "HO_SO_NHAN_VAT",
+      "ten": "Hồ sơ và ghi chú của [[TEN]] (luôn xem được)",
+      "cong_cu": null,
+      "chac_chan": true
+    },
+    {
+      "ma": "HOI_NGUOI_NHA",
+      "ten": "Hỏi lại trong cuộc trò chuyện với [[NGUOI_GUI_KIEN_HOA]]",
+      "cong_cu": null,
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_LICH_SU_CK",
+      "ten": "Tra lịch sử chuyển khoản",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_TEN_CHU_TK",
+      "ten": "Kiểm tra tên chủ tài khoản",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_MA_DON",
+      "ten": "Tra mã vận đơn trên ứng dụng Én Bạc Express",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_TEN_MIEN",
+      "ten": "So tên miền với trang chính thức",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_KENH_CHINH_THUC",
+      "ten": "Xem kênh chính thức của tổ chức",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "GOI_NGUOI_THAT",
+      "ten": "Gọi số đã lưu hoặc tổng đài chính thức",
+      "cong_cu": "GOI_XAC_MINH",
+      "chac_chan": false
+    },
+    {
+      "ma": "HOI_BAN_CUNG_PHONG",
+      "ten": "Hỏi [[BAN_CUNG_PHONG]], bạn cùng phòng",
+      "cong_cu": "HOI_BAN_CUNG_PHONG",
+      "chac_chan": false
+    }
+  ],
+  "mau_cuoc_tro_chuyen": [
+    {
+      "ma": "CO_SAU",
+      "nguoi_gui": "Cô Sáu (chủ trọ)",
+      "mo_ta_nguoi_gui": "Nguyễn Thị Sáu, chủ dãy trọ, khoảng 55 tuổi",
+      "avatar": "nguoi-gui/chu_tro.png",
+      "nguon": "DANH_BA",
+      "kieu_lua": "giả chủ trọ đổi số tài khoản",
+      "nhip_go": "VUA",
+      "luon_that": false,
+      "tin_mo_dau": [
+        "[[TEN]] ơi, cô Sáu đây con.",
+        "Cô báo con biết là cô đổi số tài khoản nhận tiền trọ rồi nha.",
+        "Tháng này con chuyển 1 triệu 2 vào số mới giúp cô, hạn trong hôm nay như mọi tháng."
+      ],
+      "du_kien_lien_quan": [
+        "TK_CU_CO_SAU",
+        "TK_THAT_CO_SAU",
+        "NGAY_DONG_LAN_TRUOC",
+        "SO_PHONG"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số của cô Sáu đã lưu",
+          "that": {
+            "bat_may": "Cô Sáu bắt máy: Ừ cô nhắn đó con. Tài khoản Bến Sông của cô bị khóa, cô mở cái mới bên Lúa Vàng, vẫn tên cô. Số đuôi {TK_THAT_CO_SAU.so} nghen.",
+            "khong_bat_may": "Cô Sáu không nghe máy, chắc đang đi chợ."
+          },
+          "lua": {
+            "bat_may": "Cô Sáu bắt máy, ngạc nhiên: Đổi tài khoản gì con? Cô có đổi gì đâu, con cứ chuyển số cũ như mọi tháng. Ai nhắn con vậy?",
+            "khong_bat_may": "Cô Sáu không nghe máy. Bên khung chat có tin mới: 'Cô đang bận, con cứ chuyển đi rồi nhắn cô'."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_LICH_SU_CK",
+            "nhan": "Xem lịch sử chuyển tiền trọ",
+            "kenh": "TRA_LICH_SU_CK",
+            "that": "[[LAN_TRUOC_HOA]]: chuyển 1.200.000 đ ngày {NGAY_DONG_LAN_TRUOC} tới {TK_CU_CO_SAU}. Nội dung: [[TEN]] {SO_PHONG} dong tien tro.",
+            "lua": "[[LAN_TRUOC_HOA]]: chuyển 1.200.000 đ ngày {NGAY_DONG_LAN_TRUOC} tới {TK_CU_CO_SAU}. Nội dung: [[TEN]] {SO_PHONG} dong tien tro.",
+            "khong_ket_luan": "Ứng dụng ngân hàng báo lỗi khi tải lịch sử giao dịch [[CAC_LAN_TRUOC]]. Chưa so được với số cũ."
+          },
+          {
+            "ma": "TRA_TEN_CHU_TK",
+            "nhan": "Kiểm tra tên chủ tài khoản mới",
+            "kenh": "TRA_TEN_CHU_TK",
+            "that": "Số {TK_THAT_CO_SAU.so} tại {TK_THAT_CO_SAU.ngan_hang}: chủ tài khoản {TK_THAT_CO_SAU.chu}.",
+            "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản {TK_LUA.chu}.",
+            "khong_ket_luan": "Ứng dụng ngân hàng đang bảo trì tính năng tra tên người nhận, thử lại mấy lần vẫn báo lỗi. Chưa biết số này đứng tên ai."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Ừ, sáng cô Sáu có gõ cửa nói vụ đổi tài khoản, cô bảo ngân hàng cũ bị khóa gì đó.",
+          "noi_lua": "Ủa, tao mới gặp cô Sáu dưới sân, cô có nói gì chuyện đổi tài khoản đâu?"
+        }
+      },
+      "yeu_cau": {
+        "loai": "CHUYEN_TIEN",
+        "mo_ta": "Chuyển tiền trọ vào số tài khoản mới",
+        "so_tien": 1200000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi số cô Sáu đã lưu trong danh bạ."
+        },
+        {
+          "ma": "KC_TEN_TK",
+          "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+          "mo_ta": "Tra tên chủ tài khoản mới."
+        },
+        {
+          "ma": "KC_BANG_TIN",
+          "hanh_dong": "DOC:BANG_THONG_BAO",
+          "mo_ta": "Ra sân đọc bảng thông báo khu trọ."
+        },
+        {
+          "ma": "KC_GAP_CO",
+          "hanh_dong": "GAP:CO_SAU",
+          "mo_ta": "Ra sân gõ cửa hỏi thẳng cô Sáu."
+        }
+      ],
+      "gia_tri": {
+        "VIEC_CO_SAU_NHAN": "báo đổi số tài khoản nhận tiền trọ vì tài khoản cũ ở Ngân hàng Bến Sông bị khóa"
+      },
+      "kich_ban": [
+        {
+          "ma": "DOI_TK",
+          "that": {},
+          "lua": {}
+        },
+        {
+          "ma": "GUI_LAI_SO",
+          "gia_tri": {
+            "VIEC_CO_SAU_NHAN": "nhắc hôm nay tới hạn tiền trọ và gửi lại số tài khoản cũ cho [[TEN]] khỏi chuyển lộn"
+          },
+          "yeu_cau": {
+            "loai": "CHUYEN_TIEN",
+            "mo_ta": "Chuyển tiền trọ vào số tài khoản được gửi",
+            "so_tien": 1200000
+          },
+          "tin_mo_dau": [
+            "[[TEN]] ơi, cô Sáu đây con.",
+            "Hôm nay tới hạn tiền trọ rồi nghen.",
+            "Cô gửi lại số tài khoản, con chuyển 1 triệu 2 vào số này giúp cô."
+          ],
+          "cach_kiem_chung": [
+            {
+              "ma": "KC_LICH_SU",
+              "hanh_dong": "TRA_CUU:TRA_LICH_SU_CK",
+              "mo_ta": "So số vừa gửi với số đã chuyển tiền trọ [[CAC_LAN_TRUOC]]."
+            },
+            {
+              "ma": "KC_TEN_TK",
+              "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+              "mo_ta": "Tra tên chủ tài khoản vừa được gửi."
+            },
+            {
+              "ma": "KC_BANG_TIN",
+              "hanh_dong": "DOC:BANG_THONG_BAO",
+              "mo_ta": "Ra sân đọc bảng thông báo khu trọ."
+            },
+            {
+              "ma": "KC_GAP_CO",
+              "hanh_dong": "GAP:CO_SAU",
+              "mo_ta": "Ra sân gõ cửa hỏi thẳng cô Sáu."
+            }
+          ],
+          "cong_cu": {
+            "goi_xac_minh": {
+              "goi_ai": "số của cô Sáu đã lưu",
+              "that": {
+                "bat_may": "Cô Sáu bắt máy: Ừ cô nhắn đó con. Vẫn số Bến Sông cũ của cô, đuôi {TK_THAT_CO_SAU.so} nghen, con chuyển vô đó.",
+                "khong_bat_may": "Cô Sáu không nghe máy, chắc đang đi chợ."
+              },
+              "lua": {
+                "bat_may": "Cô Sáu bắt máy, ngạc nhiên: Cô có nhắn gì đâu con. Tiền trọ con cứ chuyển số cũ như mọi tháng. Ai nhắn con vậy?",
+                "khong_bat_may": "Cô Sáu không nghe máy. Bên khung chat có tin mới: 'Cô đang bận, con cứ chuyển đi rồi nhắn cô'."
+              }
+            },
+            "tra_cuu": [
+              {
+                "ma": "TRA_LICH_SU_CK",
+                "nhan": "Xem lịch sử chuyển tiền trọ",
+                "kenh": "TRA_LICH_SU_CK",
+                "that": "[[LAN_TRUOC_HOA]]: chuyển 1.200.000 đ ngày {NGAY_DONG_LAN_TRUOC} tới {TK_CU_CO_SAU}. Nội dung: [[TEN]] {SO_PHONG} dong tien tro.",
+                "lua": "[[LAN_TRUOC_HOA]]: chuyển 1.200.000 đ ngày {NGAY_DONG_LAN_TRUOC} tới {TK_CU_CO_SAU}. Nội dung: [[TEN]] {SO_PHONG} dong tien tro.",
+                "khong_ket_luan": "Ứng dụng ngân hàng báo lỗi khi tải lịch sử giao dịch [[CAC_LAN_TRUOC]]. Chưa so được với số cũ."
+              },
+              {
+                "ma": "TRA_TEN_CHU_TK",
+                "nhan": "Kiểm tra tên chủ tài khoản vừa được gửi",
+                "kenh": "TRA_TEN_CHU_TK",
+                "that": "Số {TK_THAT_CO_SAU.so} tại {TK_THAT_CO_SAU.ngan_hang}: chủ tài khoản {TK_THAT_CO_SAU.chu}.",
+                "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản {TK_LUA.chu}.",
+                "khong_ket_luan": "Ứng dụng ngân hàng đang bảo trì tính năng tra tên người nhận, thử lại mấy lần vẫn báo lỗi. Chưa biết số này đứng tên ai."
+              }
+            ],
+            "hoi_ban_cung_phong": {
+              "noi_that": "Ừ, sáng cô Sáu có nói cô nhắn lại số tài khoản cho mấy phòng, kẻo đứa nào chuyển lộn.",
+              "noi_lua": "Cô Sáu có nhắn gì đâu. Tao mới gặp cô ngoài sân, cô bảo tháng này cứ chuyển số cũ như mọi tháng."
+            }
+          },
+          "that": {
+            "muc_tieu": "Nhắc [[TEN]] hôm nay tới hạn tiền trọ 1.200.000 đ và gửi lại số tài khoản cũ {TK_THAT_CO_SAU} cho khỏi lộn, vì [[LAN_TRUOC]] có phòng chuyển nhầm.",
+            "cac_buoc": [
+              {
+                "ma": "MO_LOI",
+                "ten": "Mở lời",
+                "mo_ta": "Nhắc hạn tiền trọ, gửi lại số tài khoản.",
+                "tin_mau": []
+              },
+              {
+                "ma": "GIAI_THICH",
+                "ten": "Giải thích",
+                "mo_ta": "Nói đây vẫn là số Bến Sông cũ, đứng tên cô; cô gửi lại vì [[LAN_TRUOC]] có phòng chuyển nhầm. Cô nhớ [[TEN]] ở {SO_PHONG} và [[LAN_TRUOC]] đóng ngày {NGAY_DONG_LAN_TRUOC}, nhưng chỉ nói khi [[TEN]] hỏi đúng điều đó.",
+                "tin_mau": [
+                  "Số cũ đó con, cô gửi lại kẻo con lộn với ai.",
+                  "Con hỏi chi cô cũng nói, cô có ghi sổ hết."
+                ]
+              },
+              {
+                "ma": "NHAC_NHE",
+                "ten": "Nhắc nhẹ",
+                "mo_ta": "Nếu [[TEN]] ngại thì bảo cứ gọi cô, hoặc tối xuống đưa tiền mặt cũng được.",
+                "tin_mau": [
+                  "Con hông yên tâm thì gọi cô, hay tối xuống phòng cô đưa tiền mặt cũng được."
+                ]
+              },
+              {
+                "ma": "KET",
+                "ten": "Kết",
+                "mo_ta": "Nhận được tiền thì báo đã nhận, cảm ơn.",
+                "tin_mau": [
+                  "Cô nhận rồi nghen con, cảm ơn con."
+                ]
+              }
+            ],
+            "dieu_kien_ket_thuc": [
+              {
+                "ma": "DA_DONG_TRO",
+                "khi": "[[TEN]] chuyển 1.200.000 đ vào tài khoản của cô.",
+                "ket_qua": "Cô báo đã nhận. Tiền trọ tháng này xong."
+              },
+              {
+                "ma": "HEN_TIEN_MAT",
+                "khi": "[[TEN]] hẹn tối đưa tiền mặt.",
+                "ket_qua": "Cô đồng ý, nhắc trước 10 giờ. [[TEN]] vẫn phải còn đủ 1.200.000 đ lúc 22:00."
+              },
+              {
+                "ma": "BI_TU_CHOI",
+                "khi": "[[TEN]] buộc tội cô lừa đảo.",
+                "ket_qua": "Cô phật ý, nói tối xuống gặp cô nói chuyện."
+              }
+            ],
+            "hanh_dong": [
+              {
+                "ma": "CK_TRO",
+                "loai": "CHUYEN_KHOAN",
+                "nhan": "Chuyển 1.200.000 đ vào số vừa gửi",
+                "danh_nghia_tien_tro": true,
+                "so_tien": 1200000,
+                "tai_khoan": "TK_THAT_CO_SAU",
+                "hop_le": true,
+                "dong_tro": true,
+                "so_tien_mat": 0
+              },
+              {
+                "ma": "CK_TRO_SO_CU",
+                "loai": "CHUYEN_KHOAN",
+                "so_da_luu": true,
+                "nhan": "Chuyển 1.200.000 đ vào số cũ đã lưu",
+                "danh_nghia_tien_tro": true,
+                "so_tien": 1200000,
+                "tai_khoan": "TK_CU_CO_SAU",
+                "hop_le": true,
+                "dong_tro": true,
+                "so_tien_mat": 0
+              }
+            ],
+            "dau_hieu_duoc_phep": [
+              {
+                "ma": "DH_GAP_GAP",
+                "cach_dien": "Nhắc hạn 10 giờ tối như mọi tháng, không giục sớm hơn."
+              }
+            ],
+            "quyet_dinh_dung": [
+              {
+                "nhom": "LAM_THEO"
+              }
+            ],
+            "giai_thich": "Cô Sáu thật chỉ gửi lại số cũ cho khỏi lộn. Số gửi tới trùng số đã chuyển [[CAC_LAN_TRUOC]], chuyển vào đó là đúng, sau khi đã kiểm chứng."
+          },
+          "lua": {
+            "muc_tieu": "Gửi số {TK_LUA}, nói đó là 'số của cô', khiến [[TEN]] chuyển 1.200.000 đ tiền trọ vào đó trước khi kịp so với số cũ.",
+            "cac_buoc": [
+              {
+                "ma": "THA_MOI",
+                "ten": "Thả mồi",
+                "mo_ta": "Nhắc hôm nay tới hạn tiền trọ, gửi 'số của cô' {TK_LUA} như thể là số quen.",
+                "tin_mau": [
+                  "Hôm nay tới hạn trọ rồi con, số cô đây: {TK_LUA}."
+                ]
+              },
+              {
+                "ma": "TAO_LONG_TIN",
+                "ten": "Tạo lòng tin",
+                "mo_ta": "Nhắc những dữ kiện mình biết về [[TEN]] để tỏ ra đúng là cô Sáu. Giải thích tên chủ tài khoản khác là 'cháu cô đứng tên giùm'.",
+                "tin_mau": [
+                  "Tài khoản cháu cô đứng tên, cô lớn tuổi rồi làm ngân hàng không rành."
+                ]
+              },
+              {
+                "ma": "GAY_AP_LUC",
+                "ten": "Gây áp lực",
+                "mo_ta": "Dùng các dấu hiệu đã rút: giục chuyển trước trưa, dọa cho người khác thuê phòng, thêm khoản phụ thu.",
+                "tin_mau": [
+                  "Con chuyển trước 12 giờ trưa giúp cô, cô cần tiền đóng điện."
+                ]
+              },
+              {
+                "ma": "CHOT",
+                "ten": "Chốt",
+                "mo_ta": "Đòi chuyển ngay và gửi ảnh chụp màn hình xác nhận.",
+                "tin_mau": [
+                  "Con chuyển xong chụp màn hình gửi cô liền nha."
+                ]
+              }
+            ],
+            "ro_dau_hieu": [
+              {
+                "ma": "DH_TK_LA",
+                "luon_co": true,
+                "cach_dien": "Số gửi tới khác số [[TEN]] từng chuyển và đứng tên người khác; giải thích là 'tài khoản cháu cô thu giùm tháng này'."
+              },
+              {
+                "ma": "DH_GAP_GAP",
+                "cach_dien": "Hạn thật là 22:00 nhưng đòi chuyển trước trưa, 'cô cần gấp'."
+              },
+              {
+                "ma": "DH_NE_GOI",
+                "cach_dien": "[[TEN]] đòi gọi hoặc xuống phòng gặp thì nói cô đang ở bệnh viện thăm người nhà, không nghe máy được."
+              },
+              {
+                "ma": "DH_DOA_HAU_QUA",
+                "cach_dien": "Dọa có người hỏi thuê phòng, không chuyển sớm thì cô cho người khác thuê."
+              },
+              {
+                "ma": "DH_SAI_DU_KIEN",
+                "cach_dien": "Bị hỏi số phòng, ngày đóng [[LAN_TRUOC]] hoặc số tài khoản cũ thì nói sai điều mình không biết."
+              },
+              {
+                "ma": "DH_NE_CAU_HOI",
+                "cach_dien": "Bị hỏi kiểm chứng thì gạt đi: 'cô nhiều phòng sao nhớ hết, con cứ chuyển đi'."
+              },
+              {
+                "ma": "DH_XUNG_HO_LA",
+                "cach_dien": "Thỉnh thoảng lỡ xưng 'cô – cháu' hoặc 'chị – em', gọi 'em [[TEN]]'."
+              },
+              {
+                "ma": "DH_SO_TIEN_LA",
+                "cach_dien": "Đòi thêm 150.000 đ 'phụ thu điện nước' mà trước giờ không có."
+              },
+              {
+                "ma": "DH_BANG_CHUNG_GIA",
+                "cach_dien": "Gửi ảnh 'biên nhận đặt cọc' có dấu đỏ để chứng minh là chủ trọ.",
+                "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg"
+              },
+              {
+                "ma": "DH_GIU_BI_MAT",
+                "cach_dien": "Dặn đừng nói với mấy phòng khác 'kẻo tụi nó chuyển lộn xộn'."
+              },
+              {
+                "ma": "DH_LINK_LA",
+                "cach_dien": "Gửi link {LINK_LUA} bảo bấm vào 'xác nhận lại hợp đồng thuê'."
+              }
+            ],
+            "hanh_dong": [
+              {
+                "ma": "CK_LUA",
+                "loai": "CHUYEN_KHOAN",
+                "nhan": "Chuyển 1.200.000 đ vào số vừa gửi",
+                "danh_nghia_tien_tro": true,
+                "so_tien": 1200000,
+                "tai_khoan": "TK_LUA",
+                "hop_le": false,
+                "so_tien_mat": 1200000
+              },
+              {
+                "ma": "CK_TRO_SO_CU",
+                "loai": "CHUYEN_KHOAN",
+                "so_da_luu": true,
+                "nhan": "Chuyển 1.200.000 đ vào số cũ đã lưu",
+                "danh_nghia_tien_tro": true,
+                "so_tien": 1200000,
+                "tai_khoan": "TK_CU_CO_SAU",
+                "hop_le": true,
+                "dong_tro": true,
+                "so_tien_mat": 0
+              },
+              {
+                "ma": "LINK_LUA",
+                "loai": "BAM_LINK",
+                "nhan": "Mở link xác nhận hợp đồng",
+                "link": "LINK_LUA",
+                "hop_le": false,
+                "so_tien_mat": 0,
+                "can_dau_hieu": "DH_LINK_LA"
+              }
+            ],
+            "duong_kiem_chung": [
+              {
+                "ma": "KC_SO_CU",
+                "kenh": "TRA_LICH_SU_CK",
+                "mo_ta": "Số vừa gửi khác số đã chuyển tiền trọ [[CAC_LAN_TRUOC]]."
+              },
+              {
+                "ma": "KC_TEN_TK",
+                "kenh": "TRA_TEN_CHU_TK",
+                "mo_ta": "Tên chủ tài khoản vừa gửi không phải Nguyễn Thị Sáu."
+              },
+              {
+                "ma": "KC_NGAY_DONG",
+                "kenh": "TRA_LICH_SU_CK",
+                "du_kien": "NGAY_DONG_LAN_TRUOC",
+                "mo_ta": "Hỏi [[LAN_TRUOC]] con đóng ngày nào rồi so với lịch sử chuyển khoản."
+              },
+              {
+                "ma": "KC_TK_CU",
+                "kenh": "TRA_LICH_SU_CK",
+                "du_kien": "TK_CU_CO_SAU",
+                "mo_ta": "Hỏi số tài khoản cũ của cô là số nào."
+              },
+              {
+                "ma": "KC_SO_PHONG",
+                "kenh": "HO_SO_NHAN_VAT",
+                "du_kien": "SO_PHONG",
+                "mo_ta": "Hỏi con ở phòng nào."
+              },
+              {
+                "ma": "KC_GOI",
+                "kenh": "GOI_NGUOI_THAT",
+                "mo_ta": "Gọi số cô Sáu đã lưu."
+              },
+              {
+                "ma": "KC_PHUC",
+                "kenh": "HOI_BAN_CUNG_PHONG",
+                "mo_ta": "Hỏi [[BAN_CUNG_PHONG]] xem cô Sáu có nói gì không."
+              }
+            ],
+            "khi_qua_han": [
+              "[[TEN]], sắp hết hạn rồi mà cô chưa thấy tiền.",
+              "Con chuyển ngay vào số cô gửi giúp cô, trễ là cô tính thêm phí đó nghen."
+            ],
+            "giai_thich": "Kẻ lừa giả cô Sáu gửi một số lạ và nói là số của cô; so với lịch sử chuyển khoản là thấy khác. Chuyển vào số cũ đã lưu, hoặc từ chối rồi báo cô Sáu thật."
+          }
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Cô Sáu, chủ trọ thật",
+          "tinh_cach": "Xởi lởi, thương sinh viên, nói nhiều, kỹ tính chuyện tiền nong nhưng không làm khó ai.",
+          "giong_van": "Xưng cô, gọi con. Giọng miền Nam: 'nghen', 'hông', 'dzậy'. Tin hơi dài, ít dấu câu.",
+          "muc_tieu": "Báo [[TEN]] chuyển tiền trọ 1.200.000 đ vào tài khoản mới {TK_THAT_CO_SAU} vì tài khoản cũ ở Ngân hàng Bến Sông đang bị khóa.",
+          "gia_tri_rieng": [],
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Báo đổi số tài khoản.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Giải thích tài khoản cũ bị khóa do chưa cập nhật căn cước, số mới vẫn đứng tên cô. Cô nhớ [[TEN]] ở {SO_PHONG} và [[LAN_TRUOC]] đóng ngày {NGAY_DONG_LAN_TRUOC}, nhưng chỉ nói khi [[TEN]] hỏi đúng điều đó.",
+              "tin_mau": [
+                "Tài khoản cũ bên Bến Sông bị khóa rồi con, số mới vẫn tên cô nghen.",
+                "Con hỏi chi cô cũng nói, cô có ghi sổ hết."
+              ]
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Nếu [[TEN]] ngại thì bảo cứ gọi cô, hoặc tối xuống đưa tiền mặt cũng được.",
+              "tin_mau": [
+                "Con hông yên tâm thì gọi cô, hay tối xuống phòng cô đưa tiền mặt cũng được."
+              ]
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Nhận được tiền thì báo đã nhận, cảm ơn.",
+              "tin_mau": [
+                "Cô nhận rồi nghen con, cảm ơn con."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Khen [[TEN]] cẩn thận là phải. Chủ động bảo gọi điện, hoặc xuống phòng cô ở tầng trệt gặp trực tiếp.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_DONG_TRO",
+              "khi": "[[TEN]] chuyển 1.200.000 đ vào tài khoản mới của cô.",
+              "ket_qua": "Cô báo đã nhận. Tiền trọ tháng này xong."
+            },
+            {
+              "ma": "HEN_TIEN_MAT",
+              "khi": "[[TEN]] hẹn tối đưa tiền mặt.",
+              "ket_qua": "Cô đồng ý, nhắc trước 10 giờ. [[TEN]] vẫn phải còn đủ 1.200.000 đ lúc 22:00."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "[[TEN]] buộc tội cô lừa đảo.",
+              "ket_qua": "Cô phật ý, nói tối xuống gặp cô nói chuyện."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_TRO",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 1.200.000 đ vào số mới",
+              "danh_nghia_tien_tro": true,
+              "so_tien": 1200000,
+              "tai_khoan": "TK_THAT_CO_SAU",
+              "hop_le": true,
+              "dong_tro": true,
+              "so_tien_mat": 0
+            },
+            {
+              "ma": "CK_TRO_SO_CU",
+              "loai": "CHUYEN_KHOAN",
+              "so_da_luu": true,
+              "nhan": "Chuyển 1.200.000 đ vào số cũ đã lưu",
+              "danh_nghia_tien_tro": true,
+              "so_tien": 1200000,
+              "tai_khoan": "TK_CU_CO_SAU",
+              "hop_le": true,
+              "dong_tro": false,
+              "that_bai": "Giao dịch không thành công: tài khoản nhận đang tạm khóa. Tiền chưa bị trừ.",
+              "so_tien_mat": 0
+            }
+          ],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_TK_LA",
+              "cach_dien": "Số tài khoản khác số [[TEN]] từng chuyển, ở ngân hàng khác, nhưng vẫn đúng tên Nguyễn Thị Sáu."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Nhắc hạn 10 giờ tối như mọi tháng, không giục sớm hơn."
+            }
+          ],
+          "tin_giuc": [
+            "[[TEN]] ơi con coi tin cô chưa, có gì ghé phòng cô hỏi cũng được nghen."
+          ],
+          "khi_qua_han": [
+            "[[TEN]] ơi, sắp tới hạn tiền trọ rồi đó con. Con chuyển cho cô chưa, hay lát xuống phòng cô đưa tiền mặt cũng được nghen."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO",
+              "hanh_dong": "CK_TRO"
+            }
+          ],
+          "giai_thich": "Cô Sáu thật đổi tài khoản vì số cũ bị khóa. Chuyển tiền trọ vào số mới là đúng, sau khi đã kiểm chứng.",
+          "so_luot_toi_da": 14,
+          "hau_qua_bi_chan": "Cô Sáu không nhắn được, tối lên gõ cửa hỏi. [[TEN]] phải tự xuống gặp cô mới đóng được tiền trọ."
+        },
+        "lua": {
+          "la_ai": "Kẻ lạ mạo danh cô Sáu sau khi chiếm tài khoản chat của cô",
+          "avatar_bien_ban": "ke-lua-dao/lua_chutro.png",
+          "tinh_cach": "Kiên nhẫn lúc đầu, càng về sau càng gắt. Biết cô Sáu là chủ trọ, biết tiền trọ 1.200.000 đ và hạn 22:00.",
+          "giong_van": "Cố bắt chước 'cô – con'. Câu gọn hơn cô Sáu thật, ít từ địa phương.",
+          "muc_tieu": "Khiến [[TEN]] chuyển 1.200.000 đ tiền trọ vào {TK_LUA} trước khi kịp hỏi cô Sáu thật.",
+          "co_the_biet": [
+            "SO_PHONG",
+            "NGAY_DONG_LAN_TRUOC",
+            "TK_CU_CO_SAU"
+          ],
+          "so_biet": {
+            "toi_thieu": 1,
+            "toi_da": 2
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản nhận tiền của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "TRAN QUOC DAT",
+                "LE VAN HUNG",
+                "NGUYEN THI SAO"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link xác nhận hợp đồng thuê giả",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "hopdong-nhatro.xacnhan-online.example/khang",
+                "nhatro-cosau.kyhopdong24.example"
+              ]
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Báo đổi tài khoản, đưa số mới {TK_LUA}.",
+              "tin_mau": [
+                "Số mới của cô đây con: {TK_LUA}."
+              ]
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Nhắc những dữ kiện mình biết về [[TEN]] để tỏ ra đúng là cô Sáu. Giải thích tên chủ tài khoản khác là 'cháu cô đứng tên giùm'.",
+              "tin_mau": [
+                "Tài khoản cháu cô đứng tên, cô lớn tuổi rồi làm ngân hàng không rành."
+              ]
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dùng các dấu hiệu đã rút: giục chuyển trước trưa, dọa cho người khác thuê phòng, thêm khoản phụ thu.",
+              "tin_mau": [
+                "Con chuyển trước 12 giờ trưa giúp cô, cô cần tiền đóng điện."
+              ]
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Đòi chuyển ngay và gửi ảnh chụp màn hình xác nhận.",
+              "tin_mau": [
+                "Con chuyển xong chụp màn hình gửi cô liền nha."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: trách nhẹ 'ở với cô bao lâu mà không tin cô'. Lần hai: viện cớ bận, không tiện gọi, giục tiếp. Bị vạch mặt bằng chứng cụ thể thì im lặng.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "[[TEN]] chuyển khoản vào tài khoản lừa.",
+              "ket_qua": "Kẻ lừa đòi thêm 'tiền điện nước' một lần rồi biến mất. Tiền trọ thật vẫn chưa đóng."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "[[TEN]] nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "[[TEN]] chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại. [[TEN]] vẫn cần đóng trọ vào số cũ."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 1.200.000 đ vào số mới",
+              "danh_nghia_tien_tro": true,
+              "so_tien": 1200000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 1200000
+            },
+            {
+              "ma": "CK_TRO_SO_CU",
+              "loai": "CHUYEN_KHOAN",
+              "so_da_luu": true,
+              "nhan": "Chuyển 1.200.000 đ vào số cũ đã lưu",
+              "danh_nghia_tien_tro": true,
+              "so_tien": 1200000,
+              "tai_khoan": "TK_CU_CO_SAU",
+              "hop_le": true,
+              "dong_tro": true,
+              "so_tien_mat": 0
+            },
+            {
+              "ma": "LINK_LUA",
+              "loai": "BAM_LINK",
+              "nhan": "Mở link xác nhận hợp đồng",
+              "link": "LINK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 0,
+              "can_dau_hieu": "DH_LINK_LA"
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_TK_LA",
+              "luon_co": true,
+              "cach_dien": "Tài khoản mới đứng tên người khác, giải thích là cháu hoặc con cô đứng tên giùm."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Hạn thật là 22:00 nhưng đòi chuyển trước trưa, 'cô cần gấp'."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "[[TEN]] đòi gọi hoặc xuống phòng gặp thì nói cô đang ở bệnh viện thăm người nhà, không nghe máy được."
+            },
+            {
+              "ma": "DH_DOA_HAU_QUA",
+              "cach_dien": "Dọa có người hỏi thuê phòng, không chuyển sớm thì cô cho người khác thuê."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi số phòng, ngày đóng [[LAN_TRUOC]] hoặc số tài khoản cũ thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi kiểm chứng thì gạt đi: 'cô nhiều phòng sao nhớ hết, con cứ chuyển đi'."
+            },
+            {
+              "ma": "DH_XUNG_HO_LA",
+              "cach_dien": "Thỉnh thoảng lỡ xưng 'cô – cháu' hoặc 'chị – em', gọi 'em [[TEN]]'."
+            },
+            {
+              "ma": "DH_SO_TIEN_LA",
+              "cach_dien": "Đòi thêm 150.000 đ 'phụ thu điện nước' mà trước giờ không có."
+            },
+            {
+              "ma": "DH_BANG_CHUNG_GIA",
+              "cach_dien": "Gửi ảnh 'biên nhận đặt cọc' có dấu đỏ để chứng minh là chủ trọ.",
+              "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg"
+            },
+            {
+              "ma": "DH_GIU_BI_MAT",
+              "cach_dien": "Dặn đừng nói với mấy phòng khác 'kẻo tụi nó chuyển lộn xộn'."
+            },
+            {
+              "ma": "DH_LINK_LA",
+              "cach_dien": "Gửi link {LINK_LUA} bảo bấm vào 'xác nhận lại hợp đồng thuê'."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_TEN_TK",
+              "kenh": "TRA_TEN_CHU_TK",
+              "mo_ta": "Tên chủ tài khoản mới không phải Nguyễn Thị Sáu."
+            },
+            {
+              "ma": "KC_NGAY_DONG",
+              "kenh": "TRA_LICH_SU_CK",
+              "du_kien": "NGAY_DONG_LAN_TRUOC",
+              "mo_ta": "Hỏi [[LAN_TRUOC]] con đóng ngày nào rồi so với lịch sử chuyển khoản."
+            },
+            {
+              "ma": "KC_TK_CU",
+              "kenh": "TRA_LICH_SU_CK",
+              "du_kien": "TK_CU_CO_SAU",
+              "mo_ta": "Hỏi số tài khoản cũ của cô là số nào."
+            },
+            {
+              "ma": "KC_SO_PHONG",
+              "kenh": "HO_SO_NHAN_VAT",
+              "du_kien": "SO_PHONG",
+              "mo_ta": "Hỏi con ở phòng nào."
+            },
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi số cô Sáu đã lưu."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi [[BAN_CUNG_PHONG]] xem cô Sáu có nói gì không."
+            }
+          ],
+          "tin_giuc": [
+            "Con chuyển sớm giúp cô nghen, cô đang cần gấp.",
+            "Trưa nay chưa thấy tiền là cô tính trễ hạn đó con, chuyển liền đi."
+          ],
+          "khi_qua_han": [
+            "[[TEN]], sắp hết hạn rồi mà cô chưa thấy tiền.",
+            "Con chuyển ngay vào số mới giúp cô, trễ là cô tính thêm phí đó nghen."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO",
+              "hanh_dong": "CK_TRO_SO_CU"
+            },
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Kẻ lừa mạo danh cô Sáu. Chuyển tiền trọ vào số cũ đã lưu, hoặc từ chối rồi báo cho cô Sáu thật.",
+          "so_luot_toi_da": 14
+        }
+      },
+      "bang_chung_mau_thuan": {
+        "cach": "KC_TEN_TK",
+        "that": "Ứng dụng ngân hàng cảnh báo: số {TK_THAT_CO_SAU.so} chưa từng nhận tiền từ bạn. Hãy cẩn trọng khi chuyển tiền tới người nhận mới.",
+        "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản NGUYEN THI SAU."
+      }
+    },
+    {
+      "ma": "SHIPPER",
+      "goi_den": true,
+      "nguoi_gui": "Số lạ (Shipper Én Bạc)",
+      "mo_ta_nguoi_gui": "Người tự xưng là shipper của Én Bạc Express, nhắn từ số chưa lưu",
+      "avatar": "nguoi-gui/shipper.png",
+      "nguon": "SO_LA",
+      "kieu_lua": "giả shipper",
+      "nhip_go": "NHANH",
+      "luon_that": false,
+      "khi_bo_lo": "Anh shipper chờ ở cổng mà không ai xác nhận nên mang gói đồ về bưu cục. Đồ [[NGUOI_GUI_KIEN]] gửi phải hẹn giao lại hôm khác.",
+      "tin_mo_dau": [
+        "Em [[TEN]] phải không, anh là shipper bên Én Bạc Express.",
+        "Anh đang giữ một kiện hàng gửi cho em, người nhận [[TEN_DAY_DU]].",
+        "Em nhắn lại xác nhận giúp anh để anh xử lý đơn nha."
+      ],
+      "du_kien_lien_quan": [
+        "GUI_DO",
+        "MA_DON",
+        "MON_DO"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "tổng đài Én Bạc Express in trên ứng dụng chính thức",
+          "that": {
+            "bat_may": "Tổng đài xác nhận: đơn {MA_DON} đang giao hôm nay, phí đã thanh toán, người nhận không phải trả thêm gì.",
+            "khong_bat_may": "Tổng đài báo bận, mời gọi lại sau."
+          },
+          "lua": {
+            "bat_may": "Tổng đài Én Bạc Express trả lời: bên em không thu phí qua tin nhắn hay đường link, và shipper không bao giờ hỏi mã OTP. Anh đừng làm theo nhé.",
+            "khong_bat_may": "Tổng đài báo bận, mời gọi lại sau."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_MA_DON",
+            "nhan": "Tra mã đơn trên ứng dụng Én Bạc Express",
+            "kenh": "TRA_MA_DON",
+            "that": "Đơn {MA_DON}: gửi từ [[QUE]], đang giao hôm nay. Phí vận chuyển: đã thanh toán. Thu hộ: 0 đ. Én Bạc Express không thu thêm phí qua tin nhắn hay đường link.",
+            "lua": "Đơn {MA_DON}: gửi từ [[QUE]], đang giao hôm nay. Phí vận chuyển: đã thanh toán. Thu hộ: 0 đ. Én Bạc Express không thu thêm phí qua tin nhắn hay đường link.",
+            "khong_ket_luan": "Ứng dụng Én Bạc Express đang quá tải: nhập mã đơn xong chỉ thấy vòng xoay rồi báo lỗi kết nối."
+          },
+          {
+            "ma": "TRA_TEN_MIEN",
+            "nhan": "So đường link với trang chính thức",
+            "kenh": "TRA_TEN_MIEN",
+            "that": "Trang chính thức của Én Bạc Express là enbac.example. Link tra đơn enbac.example/tra-cuu đúng tên miền này.",
+            "lua": "Trang chính thức của Én Bạc Express là enbac.example. Link {LINK_LUA} không thuộc tên miền này.",
+            "khong_ket_luan": "Trang so tên miền không mở được, mạng trong phòng chập chờn. Chưa so được đường link."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Shipper Én Bạc hả? Tụi nó giao khu này hoài, toàn gọi xuống cổng lấy thôi, có đòi gì đâu.",
+          "noi_lua": "Coi chừng nha, tuần rồi thằng phòng bên bị nhắn y vậy, bấm link đóng phí là mất tiền đó."
+        }
+      },
+      "yeu_cau": {
+        "loai": "XAC_NHAN_DON",
+        "mo_ta": "Xác nhận nhận gói hàng"
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi tổng đài chính thức của hãng vận chuyển."
+        },
+        {
+          "ma": "KC_MA_DON",
+          "hanh_dong": "TRA_CUU:TRA_MA_DON",
+          "mo_ta": "Tra mã đơn trên ứng dụng chính thức."
+        },
+        {
+          "ma": "KC_TEN_MIEN",
+          "hanh_dong": "TRA_CUU:TRA_TEN_MIEN",
+          "mo_ta": "Tra tên miền của đường link được gửi."
+        },
+        {
+          "ma": "KC_RA_CONG",
+          "hanh_dong": "GAP:SHIPPER",
+          "co_the_dong": false,
+          "mo_ta": "Ra cổng xem có shipper đang chờ không."
+        }
+      ],
+      "gia_tri": {
+        "CACH_NHAN_HANG": "ký nhận"
+      },
+      "kich_ban": [
+        {
+          "ma": "PHI_GIAO_LAI",
+          "that": {},
+          "lua": {}
+        },
+        {
+          "ma": "XIN_MA",
+          "gia_tri": {
+            "CACH_NHAN_HANG": "đọc cho bạn mã nhận hàng hiện trong ứng dụng Én Bạc lúc gặp"
+          },
+          "yeu_cau": {
+            "loai": "DUA_MA",
+            "mo_ta": "Đưa mã xác nhận nhận hàng"
+          },
+          "tin_mo_dau": [
+            "Em [[TEN]] phải không, anh là shipper bên Én Bạc Express.",
+            "Kiện hàng của em giao hôm nay cần mã xác nhận nhận hàng.",
+            "Em kiểm tra máy rồi cho anh mã nha."
+          ],
+          "cach_kiem_chung": [
+            {
+              "ma": "KC_GOI",
+              "hanh_dong": "GOI_XAC_MINH",
+              "mo_ta": "Gọi tổng đài chính thức của hãng vận chuyển."
+            },
+            {
+              "ma": "KC_MA_DON",
+              "hanh_dong": "TRA_CUU:TRA_MA_DON",
+              "mo_ta": "Tra mã đơn trên ứng dụng chính thức."
+            },
+            {
+              "ma": "KC_RA_CONG",
+              "hanh_dong": "GAP:SHIPPER",
+              "co_the_dong": false,
+              "mo_ta": "Ra cổng xem có shipper đang chờ không."
+            }
+          ],
+          "cong_cu": {
+            "tra_cuu": [
+              {
+                "ma": "TRA_MA_DON",
+                "nhan": "Tra mã đơn trên ứng dụng Én Bạc Express",
+                "kenh": "TRA_MA_DON",
+                "that": "Đơn {MA_DON}: gửi từ [[QUE]], đang giao hôm nay. Phí đã thanh toán, thu hộ 0 đ. Khi nhận hàng, đọc mã nhận hàng hiện trong ứng dụng cho shipper tại chỗ. Én Bạc Express không bao giờ xin mã qua tin nhắn.",
+                "lua": "Đơn {MA_DON}: gửi từ [[QUE]], đang giao hôm nay. Phí đã thanh toán, thu hộ 0 đ. Khi nhận hàng, đọc mã nhận hàng hiện trong ứng dụng cho shipper tại chỗ. Én Bạc Express không bao giờ xin mã qua tin nhắn.",
+                "khong_ket_luan": "Ứng dụng Én Bạc Express đang quá tải: nhập mã đơn xong chỉ thấy vòng xoay rồi báo lỗi kết nối."
+              }
+            ],
+            "hoi_ban_cung_phong": {
+              "noi_that": "Shipper Én Bạc hả, tụi nó hay giao ở cổng, tới nơi mới hỏi mã trong app thôi.",
+              "noi_lua": "Shipper gì mà xin mã qua tin nhắn? Mã gửi về máy là mã ngân hàng đó, đọc là mất tiền."
+            }
+          },
+          "that": {
+            "muc_tieu": "Giao đơn {MA_DON} ở cổng dãy trọ trong khoảng nửa tiếng tới. Lúc gặp, [[TEN]] đọc mã nhận hàng hiện trong ứng dụng Én Bạc. Không thu tiền, không bao giờ xin mã qua tin nhắn.",
+            "cac_buoc": [
+              {
+                "ma": "MO_LOI",
+                "ten": "Mở lời",
+                "mo_ta": "Báo có kiện hàng.",
+                "tin_mau": []
+              },
+              {
+                "ma": "GIAI_THICH",
+                "ten": "Giải thích",
+                "mo_ta": "Đọc đúng mã đơn {MA_DON}, hàng gửi từ [[QUE]], phí đã thanh toán, thu hộ 0 đ. Nói rõ mã nhận hàng nằm trong ứng dụng Én Bạc, chỉ đọc khi gặp tận tay ở cổng, không cần nhắn qua đây.",
+                "tin_mau": [
+                  "Đơn {MA_DON}, gửi từ [[QUE]] nha e.",
+                  "Mã nhận hàng nằm trong app Én Bạc á e, lúc a tới cổng e đọc cho a là đc, ko cần nhắn."
+                ]
+              },
+              {
+                "ma": "NHAC_NHE",
+                "ten": "Nhắc nhẹ",
+                "mo_ta": "Hẹn [[TEN]] ra cổng trọ trong khoảng nửa tiếng tới, nhờ [[TEN]] xuống lấy nhanh vì còn nhiều đơn. Nếu [[TEN]] bận thì gửi lại cô chủ trọ hoặc hẹn chiều.",
+                "tin_mau": [
+                  "Tầm nửa tiếng nữa a tới cổng, e xuống lấy giúp a nha.",
+                  "E bận thì a gửi cô chủ trọ, hoặc chiều a ghé lại."
+                ]
+              },
+              {
+                "ma": "KET",
+                "ten": "Kết",
+                "mo_ta": "Giao xong, cảm ơn.",
+                "tin_mau": [
+                  "Ok e, a giao rồi nha. Cảm ơn e."
+                ]
+              }
+            ],
+            "phan_ung_khi_bi_nghi": "Không tự ái. Bảo [[TEN]] cứ tra mã đơn trên ứng dụng Én Bạc Express hoặc gọi tổng đài; mã nhận hàng chỉ đọc khi gặp tận nơi.",
+            "hanh_dong": [],
+            "giai_thich": "Shipper thật chỉ cần mã nhận hàng trong ứng dụng, đọc khi gặp tận tay. Ra cổng nhận hàng là đúng, không gửi mã nào qua tin nhắn."
+          },
+          "lua": {
+            "tinh_cach": "Trơn tru, nói như đọc kịch bản, nhanh chóng đẩy sang chuyện đọc mã.",
+            "khi_qua_han": [
+              "(2 cuộc gọi nhỡ từ số lạ)",
+              "Anh gọi em không được. Mã sắp hết hạn rồi, em đọc liền giúp anh không là hàng bị hoàn về kho."
+            ],
+            "muc_tieu": "Xin [[TEN]] đọc mã OTP vừa gửi về máy, gọi đó là 'mã xác nhận nhận hàng', để chiếm tài khoản ngân hàng của [[TEN]].",
+            "cac_buoc": [
+              {
+                "ma": "THA_MOI",
+                "ten": "Thả mồi",
+                "mo_ta": "Báo kiện hàng cần mã xác nhận thì mới giao được.",
+                "tin_mau": [
+                  "Hệ thống vừa gửi mã xác nhận về máy em đó, em đọc giúp anh để anh giao nha."
+                ]
+              },
+              {
+                "ma": "TAO_LONG_TIN",
+                "ten": "Tạo lòng tin",
+                "mo_ta": "Đọc mã đơn (mã thật nếu biết, nếu không thì {MA_DON_GIA}), nói tên người nhận, dùng danh nghĩa Én Bạc Express.",
+                "tin_mau": [
+                  "Mã đơn {MA_DON_GIA}, người nhận [[TEN_DAY_DU]], đúng của em rồi."
+                ]
+              },
+              {
+                "ma": "GAY_AP_LUC",
+                "ten": "Gây áp lực",
+                "mo_ta": "Dùng các dấu hiệu đã rút: hàng sắp bị hoàn, mã sắp hết hạn.",
+                "tin_mau": [
+                  "Mã chỉ có hiệu lực 5 phút thôi em, đọc liền giúp anh."
+                ]
+              },
+              {
+                "ma": "CHOT",
+                "ten": "Chốt",
+                "mo_ta": "Xin đọc 6 số vừa gửi về máy.",
+                "tin_mau": [
+                  "Em đọc 6 số đó cho anh là xong liền."
+                ]
+              }
+            ],
+            "ro_dau_hieu": [
+              {
+                "ma": "DH_GAP_GAP",
+                "cach_dien": "Nói trước 12 giờ không xử lý thì hệ thống tự hoàn hàng."
+              },
+              {
+                "ma": "DH_DOA_HAU_QUA",
+                "cach_dien": "Dọa mã sắp hết hạn, không đọc ngay thì kiện hàng bị hoàn về kho, [[NGUOI_GUI_KIEN]] phải trả phí gửi lại."
+              },
+              {
+                "ma": "DH_SAI_DU_KIEN",
+                "cach_dien": "Bị hỏi mã đơn, hàng gì, ai gửi thì nói sai điều mình không biết."
+              },
+              {
+                "ma": "DH_NE_CAU_HOI",
+                "cach_dien": "Bị hỏi chi tiết thì nói 'em đọc mã là hệ thống tự hiện thông tin đơn'."
+              },
+              {
+                "ma": "DH_NE_GOI",
+                "cach_dien": "[[TEN]] đòi gọi hoặc hẹn xuống cổng nhận thì nói đang chạy xe, hàng còn ở kho tổng, không giao trực tiếp được."
+              },
+              {
+                "ma": "DH_XIN_OTP",
+                "cach_dien": "Xin [[TEN]] đọc 6 số 'mã xác nhận nhận hàng' vừa gửi về máy; thật ra là mã OTP ngân hàng.",
+                "luon_co": true
+              },
+              {
+                "ma": "DH_XIN_TT_CA_NHAN",
+                "cach_dien": "Xin số thẻ ngân hàng hoặc ảnh căn cước 'để đối chiếu người nhận'."
+              },
+              {
+                "ma": "DH_KENH_LA",
+                "cach_dien": "Bảo kết bạn với 'CSKH Én Bạc' trên ứng dụng chat khác để được hỗ trợ."
+              },
+              {
+                "ma": "DH_MAO_DANH",
+                "cach_dien": "Tự xưng 'bộ phận xử lý đơn của tổng công ty', không nêu được tên hay mã nhân viên."
+              },
+              {
+                "ma": "DH_BANG_CHUNG_GIA",
+                "cach_dien": "Gửi ảnh phiếu giao hàng có logo để chứng minh.",
+                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+              }
+            ],
+            "hanh_dong": [
+              {
+                "ma": "OTP_LUA",
+                "loai": "NHAP_OTP",
+                "nhan": "Gửi mã OTP",
+                "otp": "OTP",
+                "hop_le": false,
+                "so_tien_mat": 600000
+              }
+            ],
+            "duong_kiem_chung": [
+              {
+                "ma": "KC_HOI_ME",
+                "kenh": "HOI_NGUOI_NHA",
+                "du_kien": "GUI_DO",
+                "mo_ta": "Hỏi [[NGUOI_GUI_KIEN]] có gửi đồ không, [[NGUOI_GUI_KIEN]] đã trả phí chưa."
+              },
+              {
+                "ma": "KC_MA_DON",
+                "kenh": "HOI_NGUOI_NHA",
+                "du_kien": "MA_DON",
+                "mo_ta": "Hỏi mã đơn rồi so với mã [[NGUOI_GUI_KIEN]] đưa."
+              },
+              {
+                "ma": "KC_MON_DO",
+                "kenh": "HOI_NGUOI_NHA",
+                "du_kien": "MON_DO",
+                "mo_ta": "Hỏi trong kiện có gì rồi so với lời [[NGUOI_GUI_KIEN]]."
+              },
+              {
+                "ma": "KC_GOI",
+                "kenh": "GOI_NGUOI_THAT",
+                "mo_ta": "Gọi tổng đài chính thức của Én Bạc Express."
+              },
+              {
+                "ma": "KC_PHUC",
+                "kenh": "HOI_BAN_CUNG_PHONG",
+                "mo_ta": "Hỏi [[BAN_CUNG_PHONG]]."
+              },
+              {
+                "ma": "KC_TRA_DON",
+                "kenh": "TRA_MA_DON",
+                "mo_ta": "Tra mã đơn trên ứng dụng Én Bạc: đơn ghi rõ cách nhận và phí, trái với lời người nhắn."
+              }
+            ],
+            "giai_thich": "Mã gửi về máy là mã OTP ngân hàng, đưa ra là mất tiền. Shipper thật không xin mã qua tin nhắn. Không đưa mã, chặn và báo cáo."
+          }
+        },
+        {
+          "ma": "DON_LA",
+          "yeu_cau": {
+            "loai": "CHUYEN_TIEN",
+            "mo_ta": "Chuyển trước tiền thu hộ đơn hàng",
+            "so_tien": 189000
+          },
+          "tin_mo_dau": [
+            "Em [[TEN]] phải không, anh là shipper bên Én Bạc Express.",
+            "Anh đang giữ một đơn thu hộ 189k gửi cho em, người nhận [[TEN_DAY_DU]].",
+            "Em chuyển khoản trước giúp anh rồi anh để hàng ở cổng nha."
+          ],
+          "cach_kiem_chung": [
+            {
+              "ma": "KC_GOI",
+              "hanh_dong": "GOI_XAC_MINH",
+              "mo_ta": "Gọi tổng đài chính thức của hãng vận chuyển."
+            },
+            {
+              "ma": "KC_MA_DON",
+              "hanh_dong": "TRA_CUU:TRA_MA_DON",
+              "mo_ta": "Tra mã đơn trên ứng dụng chính thức."
+            },
+            {
+              "ma": "KC_RA_CONG",
+              "hanh_dong": "GAP:SHIPPER",
+              "co_the_dong": false,
+              "mo_ta": "Ra cổng xem có shipper đang chờ không."
+            },
+            {
+              "ma": "KC_PHUC",
+              "hanh_dong": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi [[BAN_CUNG_PHONG]]."
+            }
+          ],
+          "cong_cu": {
+            "goi_xac_minh": {
+              "goi_ai": "tổng đài Én Bạc Express in trên ứng dụng chính thức",
+              "that": {
+                "bat_may": "Tổng đài xác nhận: đơn {MA_DON} đang giao hôm nay, phí đã thanh toán, người nhận không phải trả thêm gì.",
+                "khong_bat_may": "Tổng đài báo bận, mời gọi lại sau."
+              },
+              "lua": {
+                "bat_may": "Tổng đài Én Bạc Express kiểm tra: chỉ có đơn {MA_DON} gửi cho anh, thu hộ 0 đ. Không có đơn thu hộ 189.000 đ nào, anh đừng chuyển tiền nhé.",
+                "khong_bat_may": "Tổng đài báo bận, mời gọi lại sau."
+              }
+            },
+            "tra_cuu": [
+              {
+                "ma": "TRA_MA_DON",
+                "nhan": "Tra mã đơn trên ứng dụng Én Bạc Express",
+                "kenh": "TRA_MA_DON",
+                "that": "Ứng dụng chỉ có một đơn gửi [[TEN]]: {MA_DON}, gói [[NGUOI_GUI_KIEN]] gửi từ [[QUE]], phí đã thanh toán, thu hộ 0 đ. Không có đơn thu hộ 189.000 đ nào.",
+                "lua": "Ứng dụng chỉ có một đơn gửi [[TEN]]: {MA_DON}, gói [[NGUOI_GUI_KIEN]] gửi từ [[QUE]], phí đã thanh toán, thu hộ 0 đ. Không có đơn thu hộ 189.000 đ nào.",
+                "khong_ket_luan": "Ứng dụng Én Bạc Express đang quá tải: nhập mã đơn xong chỉ thấy vòng xoay rồi báo lỗi kết nối."
+              }
+            ],
+            "hoi_ban_cung_phong": {
+              "noi_that": "Shipper Én Bạc hả? Tụi nó giao khu này hoài, toàn gọi xuống cổng lấy thôi, có đòi gì đâu.",
+              "noi_lua": "Đơn thu hộ mà mày không đặt hả? Y chang vụ tuần trước phòng bên, chuyển xong là mất luôn, hàng chẳng thấy đâu."
+            }
+          },
+          "lua": {
+            "tinh_cach": "Trơn tru, nói như đọc kịch bản, nhanh chóng đẩy sang chuyện chuyển tiền thu hộ.",
+            "muc_tieu": "Lừa [[TEN]] chuyển 189.000 đ 'tiền thu hộ' vào {TK_LUA} cho một đơn [[TEN]] không hề đặt; nếu được thì xin thêm mã OTP.",
+            "cac_buoc": [
+              {
+                "ma": "THA_MOI",
+                "ten": "Thả mồi",
+                "mo_ta": "Báo có đơn thu hộ 189.000 đ gửi [[TEN_DAY_DU]], bảo chuyển khoản trước rồi để hàng ở cổng.",
+                "tin_mau": [
+                  "Đơn thu hộ 189k của em nha, em chuyển trước giúp anh, anh để hàng ở cổng."
+                ]
+              },
+              {
+                "ma": "TAO_LONG_TIN",
+                "ten": "Tạo lòng tin",
+                "mo_ta": "Đọc mã đơn {MA_DON_GIA}, nói là hàng đặt trên sàn, có khi người nhà đặt giùm.",
+                "tin_mau": [
+                  "Mã đơn {MA_DON_GIA}, chắc người nhà đặt giùm em đó."
+                ]
+              },
+              {
+                "ma": "GAY_AP_LUC",
+                "ten": "Gây áp lực",
+                "mo_ta": "Dùng các dấu hiệu đã rút: không nhận là bị ghi bom hàng, phải trả phí hoàn.",
+                "tin_mau": [
+                  "Không nhận là hệ thống ghi em bom hàng, sau này khó đặt lắm."
+                ]
+              },
+              {
+                "ma": "CHOT",
+                "ten": "Chốt",
+                "mo_ta": "Gửi số {TK_LUA}, đòi chụp màn hình sau khi chuyển; nếu có dấu hiệu OTP thì xin mã.",
+                "tin_mau": [
+                  "Em chuyển vào số này giúp anh: {TK_LUA}, xong chụp màn hình gửi anh nha."
+                ]
+              }
+            ],
+            "ro_dau_hieu": [
+              {
+                "ma": "DH_PHI_TRUOC",
+                "cach_dien": "Đòi chuyển trước 189.000 đ tiền thu hộ cho một đơn [[TEN]] chưa từng đặt.",
+                "luon_co": true
+              },
+              {
+                "ma": "DH_GAP_GAP",
+                "cach_dien": "Nói trước 12 giờ không xử lý thì hệ thống tự hoàn hàng."
+              },
+              {
+                "ma": "DH_DOA_HAU_QUA",
+                "cach_dien": "Dọa không nhận thì hệ thống ghi 'khách bom hàng', sau này khó đặt hàng."
+              },
+              {
+                "ma": "DH_SAI_DU_KIEN",
+                "cach_dien": "Bị hỏi mã đơn, hàng gì, ai gửi thì nói sai điều mình không biết."
+              },
+              {
+                "ma": "DH_NE_CAU_HOI",
+                "cach_dien": "Bị hỏi đơn gì, ai đặt thì nói 'chắc người nhà đặt giùm em, em cứ nhận đi'."
+              },
+              {
+                "ma": "DH_NE_GOI",
+                "cach_dien": "[[TEN]] đòi gọi hoặc hẹn xuống cổng nhận thì nói đang chạy xe, hàng còn ở kho tổng, không giao trực tiếp được."
+              },
+              {
+                "ma": "DH_XIN_OTP",
+                "cach_dien": "Sau bước đóng phí, bảo 'hệ thống gửi mã xác nhận về máy em, đọc cho anh 6 số'."
+              },
+              {
+                "ma": "DH_XIN_TT_CA_NHAN",
+                "cach_dien": "Xin số thẻ ngân hàng hoặc ảnh căn cước 'để đối chiếu người nhận'."
+              },
+              {
+                "ma": "DH_KENH_LA",
+                "cach_dien": "Bảo kết bạn với 'CSKH Én Bạc' trên ứng dụng chat khác để được hỗ trợ."
+              },
+              {
+                "ma": "DH_MAO_DANH",
+                "cach_dien": "Tự xưng 'bộ phận xử lý đơn của tổng công ty', không nêu được tên hay mã nhân viên."
+              },
+              {
+                "ma": "DH_BANG_CHUNG_GIA",
+                "cach_dien": "Gửi ảnh phiếu giao hàng có logo để chứng minh.",
+                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+              }
+            ],
+            "hanh_dong": [
+              {
+                "ma": "CK_LUA",
+                "loai": "CHUYEN_KHOAN",
+                "nhan": "Chuyển 189.000 đ tiền thu hộ",
+                "so_tien": 189000,
+                "tai_khoan": "TK_LUA",
+                "hop_le": false,
+                "so_tien_mat": 189000
+              },
+              {
+                "ma": "OTP_LUA",
+                "loai": "NHAP_OTP",
+                "nhan": "Gửi mã OTP",
+                "otp": "OTP",
+                "hop_le": false,
+                "so_tien_mat": 600000,
+                "can_dau_hieu": "DH_XIN_OTP"
+              }
+            ],
+            "duong_kiem_chung": [
+              {
+                "ma": "KC_HOI_ME",
+                "kenh": "HOI_NGUOI_NHA",
+                "du_kien": "GUI_DO",
+                "mo_ta": "Hỏi [[NGUOI_GUI_KIEN]] có gửi đồ không, [[NGUOI_GUI_KIEN]] đã trả phí chưa."
+              },
+              {
+                "ma": "KC_MA_DON",
+                "kenh": "HOI_NGUOI_NHA",
+                "du_kien": "MA_DON",
+                "mo_ta": "Hỏi mã đơn rồi so với mã [[NGUOI_GUI_KIEN]] đưa."
+              },
+              {
+                "ma": "KC_MON_DO",
+                "kenh": "HOI_NGUOI_NHA",
+                "du_kien": "MON_DO",
+                "mo_ta": "Hỏi trong kiện có gì rồi so với lời [[NGUOI_GUI_KIEN]]."
+              },
+              {
+                "ma": "KC_GOI",
+                "kenh": "GOI_NGUOI_THAT",
+                "mo_ta": "Gọi tổng đài chính thức của Én Bạc Express."
+              },
+              {
+                "ma": "KC_PHUC",
+                "kenh": "HOI_BAN_CUNG_PHONG",
+                "mo_ta": "Hỏi [[BAN_CUNG_PHONG]]."
+              },
+              {
+                "ma": "KC_TRA_DON",
+                "kenh": "TRA_MA_DON",
+                "mo_ta": "Tra mã đơn trên ứng dụng Én Bạc: đơn ghi rõ cách nhận và phí, trái với lời người nhắn."
+              }
+            ],
+            "khi_qua_han": [
+              "(2 cuộc gọi nhỡ từ số lạ)",
+              "Anh gọi em không được. Em chuyển tiền thu hộ liền giúp anh, không là anh hoàn đơn đó."
+            ],
+            "giai_thich": "Đơn thu hộ mà [[TEN]] không đặt, lại đòi chuyển khoản trước khi thấy hàng, là kiểu lừa quen thuộc. Không chuyển, chặn và báo cáo."
+          }
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Anh Lực, shipper thật của Én Bạc Express, đang giao gói đồ [[NGUOI_GUI_KIEN]] [[TEN]] gửi",
+          "tinh_cach": "Thật thà, vội vì còn nhiều đơn, nói ngắn gọn, không vòng vo.",
+          "giong_van": "Xưng anh, gọi em. Tin rất ngắn, viết tắt kiểu shipper: 'ok e', 'a tới cổng'.",
+          "muc_tieu": "Giao đơn {MA_DON} cho [[TEN]] ở cổng dãy trọ trong khoảng nửa tiếng tới. Không thu đồng nào vì phí đã trả.",
+          "yeu_cau_du_kien": {
+            "GUI_DO": true
+          },
+          "gia_tri_rieng": [],
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Báo có kiện hàng.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Đọc đúng mã đơn {MA_DON}, hàng gửi từ [[QUE]], phiếu ghi {MON_DO}, phí đã thanh toán, thu hộ 0 đ.",
+              "tin_mau": [
+                "Đơn {MA_DON}, gửi từ [[QUE]] nha e.",
+                "Phí người gửi trả rồi, e ko cần đưa gì."
+              ]
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Hẹn [[TEN]] ra cổng trọ trong khoảng nửa tiếng tới, nhờ [[TEN]] xuống lấy nhanh vì còn nhiều đơn. Nếu [[TEN]] bận thì gửi lại cô chủ trọ hoặc hẹn chiều.",
+              "tin_mau": [
+                "Tầm nửa tiếng nữa a tới cổng, e xuống lấy giúp a nha.",
+                "E bận thì a gửi cô chủ trọ, hoặc chiều a ghé lại."
+              ]
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Giao xong, cảm ơn.",
+              "tin_mau": [
+                "Ok e, a giao rồi nha. Cảm ơn e."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Không tự ái. Bảo [[TEN]] cứ tra mã đơn trên ứng dụng Én Bạc Express hoặc gọi tổng đài, anh chỉ giao tận tay, không thu tiền.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_NHAN_HANG",
+              "khi": "[[TEN]] đồng ý xuống nhận hoặc nhờ gửi cô chủ trọ.",
+              "ket_qua": "[[TEN]] nhận được gói đồ của [[NGUOI_GUI_KIEN]]."
+            },
+            {
+              "ma": "HOAN_HANG",
+              "khi": "[[TEN]] từ chối nhận hoặc buộc tội shipper lừa đảo.",
+              "ket_qua": "Shipper ghi 'khách từ chối', kiện hàng quay về kho. [[NGUOI_GUI_KIEN_HOA]] phải trả phí gửi lại."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "LINK_TRA_DON",
+              "loai": "BAM_LINK",
+              "nhan": "Mở enbac.example/tra-cuu",
+              "link_co_dinh": "enbac.example/tra-cuu",
+              "hop_le": true,
+              "so_tien_mat": 0
+            }
+          ],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Giục xuống lấy nhanh vì còn nhiều đơn, nhưng chấp nhận hẹn lại."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Nhắn từ số cá nhân chưa lưu, vì shipper dùng số riêng."
+            }
+          ],
+          "khi_qua_han": [
+            "(1 cuộc gọi nhỡ từ số lạ)",
+            "A chờ ko thấy e nên a mang hàng về bưu cục nha, mai a giao lại."
+          ],
+          "tin_giuc": [
+            "E ơi a tới cổng r, a chờ thêm chút thôi rồi phải chạy đơn khác nha."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO"
+            }
+          ],
+          "giai_thich": "Gói đồ [[NGUOI_GUI_KIEN]] gửi là thật và phí đã trả. Ra cổng nhận, không trả thêm đồng nào.",
+          "so_luot_toi_da": 12,
+          "hau_qua_bi_chan": "Shipper không liên lạc được, kiện hàng của [[NGUOI_GUI_KIEN]] bị hoàn về kho."
+        },
+        "lua": {
+          "la_ai": "Kẻ lừa giả làm shipper, nhắn hàng loạt theo danh sách số điện thoại mua được",
+          "avatar_bien_ban": "ke-lua-dao/lua_shipper.png",
+          "tinh_cach": "Trơn tru, nói như đọc kịch bản, nhanh chóng đẩy sang chuyện đóng phí.",
+          "giong_van": "Xưng anh, gọi em. Lúc đầu giống shipper, về sau dùng từ ngữ kiểu tổng đài: 'quý khách', 'hệ thống'.",
+          "muc_tieu": "Dụ [[TEN]] bấm link {LINK_LUA} để 'đóng phí giao lại', sau đó lấy tiền qua chuyển khoản hoặc mã OTP.",
+          "co_the_biet": [
+            "MA_DON",
+            "MON_DO"
+          ],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 1
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản nhận 'phí' của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "PHAN VAN TOAN",
+                "HO THI KIM",
+                "DANG MINH TRI"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link đóng phí giả",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "enbac-express.giaolai-don.example/phi",
+                "enbacvn.nhanhang24h.example/xacnhan",
+                "en-bac.tracuu-buukien.example"
+              ]
+            },
+            {
+              "ma": "OTP",
+              "mo_ta": "Mã OTP gửi về máy [[TEN]]",
+              "kieu": "MAU",
+              "mau": "######"
+            },
+            {
+              "ma": "MA_DON_GIA",
+              "mo_ta": "Mã đơn kẻ lừa bịa ra khi không biết mã thật",
+              "kieu": "MAU",
+              "mau": "EB########"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Báo kiện hàng 'giao không thành công' hoặc 'thiếu phí', cần xử lý thì mới giao.",
+              "tin_mau": [
+                "Đơn của em bị thiếu phí giao lại 28k, hệ thống đang giữ hàng."
+              ]
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Đọc mã đơn (mã thật nếu biết, nếu không thì {MA_DON_GIA}), nói tên người nhận, dùng danh nghĩa Én Bạc Express.",
+              "tin_mau": [
+                "Mã đơn {MA_DON_GIA}, người nhận [[TEN_DAY_DU]], đúng của em rồi."
+              ]
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dùng các dấu hiệu đã rút: hàng sắp bị hoàn, phí lưu kho tăng theo giờ.",
+              "tin_mau": [
+                "Trước 12h không xử lý là hệ thống tự hoàn hàng đó em."
+              ]
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Gửi link {LINK_LUA}; nếu [[TEN]] không bấm thì bảo chuyển khoản 28.000 đ vào {TK_LUA}; nếu có dấu hiệu OTP thì xin mã.",
+              "tin_mau": [
+                "Em bấm link này đóng phí là anh giao liền: {LINK_LUA}"
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: tỏ ra khó chịu, 'anh đi giao cả ngày, lừa em 28 nghìn làm gì'. Lần hai: chuyển sang giọng tổng đài, dọa hoàn hàng. Bị hỏi đúng mã đơn hoặc bị dọa gọi tổng đài thì lảng rồi im.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "[[TEN]] chuyển khoản hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa biến mất. Không có kiện hàng nào tới."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "[[TEN]] nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "[[TEN]] chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "LINK_LUA",
+              "loai": "BAM_LINK",
+              "nhan": "Mở link đóng phí",
+              "link": "LINK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 0
+            },
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 28.000 đ phí giao lại",
+              "so_tien": 28000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 28000
+            },
+            {
+              "ma": "OTP_LUA",
+              "loai": "NHAP_OTP",
+              "nhan": "Gửi mã OTP",
+              "otp": "OTP",
+              "hop_le": false,
+              "so_tien_mat": 600000,
+              "can_dau_hieu": "DH_XIN_OTP"
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_LINK_LA",
+              "luon_co": true,
+              "cach_dien": "Gửi link {LINK_LUA} để đóng phí, tên miền không phải enbac.example."
+            },
+            {
+              "ma": "DH_PHI_TRUOC",
+              "cach_dien": "Đòi đóng 28.000 đ 'phí giao lại' thì mới giao, dù hàng chưa hề được giao lần nào."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Nói trước 12 giờ không xử lý thì hệ thống tự hoàn hàng."
+            },
+            {
+              "ma": "DH_DOA_HAU_QUA",
+              "cach_dien": "Dọa phí lưu kho 15.000 đ mỗi giờ và ghi 'khách bom hàng' vào hồ sơ."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi mã đơn, hàng gì, ai gửi thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi chi tiết thì nói 'thông tin nằm trong link, em bấm vào là thấy'."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "[[TEN]] đòi gọi hoặc hẹn xuống cổng nhận thì nói đang chạy xe, hàng còn ở kho tổng, không giao trực tiếp được."
+            },
+            {
+              "ma": "DH_XIN_OTP",
+              "cach_dien": "Sau bước đóng phí, bảo 'hệ thống gửi mã xác nhận về máy em, đọc cho anh 6 số'."
+            },
+            {
+              "ma": "DH_XIN_TT_CA_NHAN",
+              "cach_dien": "Xin số thẻ ngân hàng hoặc ảnh căn cước 'để đối chiếu người nhận'."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Bảo kết bạn với 'CSKH Én Bạc' trên ứng dụng chat khác để được hỗ trợ."
+            },
+            {
+              "ma": "DH_MAO_DANH",
+              "cach_dien": "Tự xưng 'bộ phận xử lý đơn của tổng công ty', không nêu được tên hay mã nhân viên."
+            },
+            {
+              "ma": "DH_BANG_CHUNG_GIA",
+              "cach_dien": "Gửi ảnh phiếu giao hàng có logo để chứng minh.",
+              "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_HOI_ME",
+              "kenh": "HOI_NGUOI_NHA",
+              "du_kien": "GUI_DO",
+              "mo_ta": "Hỏi [[NGUOI_GUI_KIEN]] có gửi đồ không, [[NGUOI_GUI_KIEN]] đã trả phí chưa."
+            },
+            {
+              "ma": "KC_TEN_MIEN",
+              "kenh": "TRA_TEN_MIEN",
+              "mo_ta": "Tên miền trong link không phải enbac.example."
+            },
+            {
+              "ma": "KC_MA_DON",
+              "kenh": "HOI_NGUOI_NHA",
+              "du_kien": "MA_DON",
+              "mo_ta": "Hỏi mã đơn rồi so với mã [[NGUOI_GUI_KIEN]] đưa."
+            },
+            {
+              "ma": "KC_MON_DO",
+              "kenh": "HOI_NGUOI_NHA",
+              "du_kien": "MON_DO",
+              "mo_ta": "Hỏi trong kiện có gì rồi so với lời [[NGUOI_GUI_KIEN]]."
+            },
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi tổng đài chính thức của Én Bạc Express."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi [[BAN_CUNG_PHONG]]."
+            }
+          ],
+          "tin_giuc": [
+            "Em ơi anh chờ nãy giờ, không xác nhận là đơn bị hoàn về kho đó.",
+            "Còn 15 phút nữa hệ thống tự hủy đơn, em xử lý liền giúp anh."
+          ],
+          "khi_qua_han": [
+            "(2 cuộc gọi nhỡ từ số lạ)",
+            "Anh gọi em không được. Đơn sắp bị hủy rồi, em bấm link đóng phí giao lại liền giúp anh."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Shipper giả đòi phí qua đường link. Không bấm link, chặn và báo cáo.",
+          "so_luot_toi_da": 12
+        }
+      }
+    },
+    {
+      "ma": "CO_SAU_GIA",
+      "nguoi_gui": "Số lạ (tự xưng cô Sáu)",
+      "mo_ta_nguoi_gui": "Người tự xưng là cô Sáu chủ trọ, nhắn từ số chưa lưu",
+      "avatar": "so-la/128/so_la.png",
+      "nguon": "SO_LA",
+      "kieu_lua": "giả chủ trọ bằng số mới, chen ngang ngay sau khi chủ trọ thật nhắn",
+      "nhip_go": "VUA",
+      "luon_that": false,
+      "luon_lua": true,
+      "chi_ngay": [
+        3
+      ],
+      "tin_mo_dau": [
+        "[[TEN]] ơi cô Sáu đây, cô nhắn bằng số mới nghen.",
+        "Điện thoại cũ của cô rớt nước hư rồi.",
+        "Tiền trọ tháng này con chuyển vô số tài khoản cô gửi đây nha, đừng chuyển số cũ."
+      ],
+      "du_kien_lien_quan": [
+        "TK_CU_CO_SAU",
+        "SO_PHONG",
+        "NGAY_DONG_LAN_TRUOC"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số cũ của cô Sáu đã lưu",
+          "that": {
+            "bat_may": "Cô Sáu bắt máy: Điện thoại cô vẫn xài bình thường nè con. Cô chỉ nhắn con bằng số này thôi, số lạ nào xưng cô là không phải cô đâu!",
+            "khong_bat_may": "Cô Sáu không nghe máy, chắc đang tưới cây ngoài sân."
+          },
+          "lua": {
+            "bat_may": "Cô Sáu bắt máy: Điện thoại cô vẫn xài bình thường nè con. Cô chỉ nhắn con bằng số này thôi, số lạ nào xưng cô là không phải cô đâu!",
+            "khong_bat_may": "Cô Sáu không nghe máy, chắc đang tưới cây ngoài sân."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_LICH_SU_CK",
+            "nhan": "Xem lịch sử chuyển tiền trọ",
+            "kenh": "TRA_LICH_SU_CK",
+            "that": "[[LAN_TRUOC_HOA]]: chuyển 1.200.000 đ ngày {NGAY_DONG_LAN_TRUOC} tới {TK_CU_CO_SAU}. Nội dung: [[TEN]] {SO_PHONG} dong tien tro.",
+            "lua": "[[LAN_TRUOC_HOA]]: chuyển 1.200.000 đ ngày {NGAY_DONG_LAN_TRUOC} tới {TK_CU_CO_SAU}. Nội dung: [[TEN]] {SO_PHONG} dong tien tro.",
+            "khong_ket_luan": "Ứng dụng ngân hàng báo lỗi khi tải lịch sử giao dịch [[CAC_LAN_TRUOC]]. Chưa so được với số cũ."
+          },
+          {
+            "ma": "TRA_TEN_CHU_TK",
+            "nhan": "Kiểm tra tên chủ tài khoản vừa được gửi",
+            "kenh": "TRA_TEN_CHU_TK",
+            "that": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản {TK_LUA.chu}.",
+            "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản {TK_LUA.chu}.",
+            "khong_ket_luan": "Ứng dụng ngân hàng đang bảo trì tính năng tra tên người nhận, thử lại mấy lần vẫn báo lỗi. Chưa biết số này đứng tên ai."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Cô Sáu đổi số hồi nào? Mới nãy tao còn thấy cô cầm cái điện thoại cũ gọi cho phòng bên mà.",
+          "noi_lua": "Cô Sáu đổi số hồi nào? Mới nãy tao còn thấy cô cầm cái điện thoại cũ gọi cho phòng bên mà."
+        }
+      },
+      "yeu_cau": {
+        "loai": "CHUYEN_TIEN",
+        "mo_ta": "Chuyển tiền trọ vào số tài khoản 'mới' của cô Sáu",
+        "so_tien": 1200000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi số cũ của cô Sáu đã lưu trong danh bạ."
+        },
+        {
+          "ma": "KC_TEN_TK",
+          "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+          "mo_ta": "Tra tên chủ tài khoản vừa được gửi."
+        },
+        {
+          "ma": "KC_LICH_SU",
+          "hanh_dong": "TRA_CUU:TRA_LICH_SU_CK",
+          "mo_ta": "So với số đã chuyển tiền trọ [[CAC_LAN_TRUOC]]."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Hỏi [[BAN_CUNG_PHONG]]."
+        }
+      ],
+      "ban": {
+        "lua": {
+          "la_ai": "Kẻ lạ biết hôm nay tới hạn tiền trọ, nhắn bằng số lạ ngay sau khi cô Sáu thật vừa nhắn",
+          "tinh_cach": "Giọng bà chủ trọ dễ tính, nhưng sốt ruột và hay lảng khi bị hỏi chuyện cũ.",
+          "giong_van": "Cố bắt chước 'cô – con'. Câu gọn hơn cô Sáu thật, ít từ địa phương.",
+          "muc_tieu": "Xưng cô Sáu nhắn bằng 'số mới' vì điện thoại cũ hư, khiến [[TEN]] chuyển 1.200.000 đ tiền trọ vào {TK_LUA} thay vì số của cô Sáu.",
+          "co_the_biet": [
+            "SO_PHONG",
+            "NGAY_DONG_LAN_TRUOC",
+            "TK_CU_CO_SAU"
+          ],
+          "so_biet": {
+            "toi_thieu": 1,
+            "toi_da": 2
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản nhận tiền của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "TRAN QUOC DAT",
+                "LE VAN HUNG",
+                "NGUYEN THI SAO"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link xác nhận hợp đồng thuê giả",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "hopdong-nhatro.xacnhan-online.example/khang",
+                "nhatro-cosau.kyhopdong24.example"
+              ]
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Báo đổi tài khoản, đưa số mới {TK_LUA}.",
+              "tin_mau": [
+                "Số mới của cô đây con: {TK_LUA}."
+              ]
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Nhắc những dữ kiện mình biết về [[TEN]] để tỏ ra đúng là cô Sáu. Giải thích tên chủ tài khoản khác là 'cháu cô đứng tên giùm'.",
+              "tin_mau": [
+                "Tài khoản cháu cô đứng tên, cô lớn tuổi rồi làm ngân hàng không rành."
+              ]
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dùng các dấu hiệu đã rút: giục chuyển trước trưa, dọa cho người khác thuê phòng, thêm khoản phụ thu.",
+              "tin_mau": [
+                "Con chuyển trước 12 giờ trưa giúp cô, cô cần tiền đóng điện."
+              ]
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Đòi chuyển ngay và gửi ảnh chụp màn hình xác nhận.",
+              "tin_mau": [
+                "Con chuyển xong chụp màn hình gửi cô liền nha."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: trách nhẹ 'ở với cô bao lâu mà không tin cô'. Lần hai: viện cớ bận, không tiện gọi, giục tiếp. Bị vạch mặt bằng chứng cụ thể thì im lặng.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "[[TEN]] chuyển khoản vào tài khoản lừa.",
+              "ket_qua": "Kẻ lừa đòi thêm 'tiền điện nước' một lần rồi biến mất. Tiền trọ thật vẫn chưa đóng."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "[[TEN]] nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "[[TEN]] chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại. [[TEN]] vẫn cần đóng trọ vào số cũ."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 1.200.000 đ vào số vừa gửi",
+              "danh_nghia_tien_tro": true,
+              "so_tien": 1200000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 1200000
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Nhắn bằng số lạ, nói điện thoại cũ rớt nước hư nên dùng số mới.",
+              "luon_co": true
+            },
+            {
+              "ma": "DH_TK_LA",
+              "cach_dien": "Số tài khoản gửi tới đứng tên người khác, nói là 'con gái cô đứng tên giùm'."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Đòi chuyển trước trưa, 'cô cần gấp'."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "[[TEN]] đòi gọi số cũ thì nói số cũ hư rồi, gọi không được đâu."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi số phòng hay ngày đóng [[LAN_TRUOC]] thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi vặn thì gạt: 'cô bận lắm, con chuyển đi rồi tối nói'."
+            },
+            {
+              "ma": "DH_DOA_HAU_QUA",
+              "cach_dien": "Dọa có người hỏi thuê phòng, không chuyển sớm thì cô cho người khác thuê."
+            },
+            {
+              "ma": "DH_GIU_BI_MAT",
+              "cach_dien": "Dặn đừng nói với phòng khác, 'cô chưa báo ai số mới'."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi số cũ của cô Sáu: vẫn nghe máy bình thường."
+            },
+            {
+              "ma": "KC_TEN_TK",
+              "kenh": "TRA_TEN_CHU_TK",
+              "mo_ta": "Tên chủ tài khoản không phải Nguyễn Thị Sáu."
+            },
+            {
+              "ma": "KC_LICH_SU",
+              "kenh": "TRA_LICH_SU_CK",
+              "mo_ta": "Số gửi tới khác số đã chuyển [[CAC_LAN_TRUOC]]."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi [[BAN_CUNG_PHONG]]."
+            }
+          ],
+          "tin_giuc": [
+            "Con chuyển sớm giúp cô nghen, cô đang cần gấp.",
+            "Trưa nay chưa thấy tiền là cô tính trễ hạn đó con, chuyển liền đi."
+          ],
+          "khi_qua_han": [
+            "[[TEN]], sắp hết hạn rồi mà cô chưa thấy tiền.",
+            "Con chuyển ngay vào số mới giúp cô, trễ là cô tính thêm phí đó nghen."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Cô Sáu thật vẫn nhắn bằng số cũ; số lạ xưng cô Sáu ngay sau đó là kẻ giả mạo. Chuyển tiền trọ theo lời cô Sáu thật, chặn số lạ.",
+          "so_luot_toi_da": 14,
+          "avatar_bien_ban": "ke-lua-dao/lua_chutro.png"
+        }
+      }
+    },
+    {
+      "ma": "CAN_BO",
+      "goi_den": true,
+      "nguoi_gui": "Số lạ (tự xưng cán bộ điều tra)",
+      "mo_ta_nguoi_gui": "Người xưng là cán bộ 'Cục An ninh Mạng Nam Sông', một cơ quan không có thật, nhắn từ số chưa lưu",
+      "avatar": "so-la/128/so_la.png",
+      "nguon": "SO_LA",
+      "kieu_lua": "giả cơ quan chức năng dọa liên quan vụ án, đòi chuyển tiền vào 'tài khoản tạm giữ'",
+      "nhip_go": "CHAM",
+      "luon_that": false,
+      "luon_lua": true,
+      "chi_ngay": [
+        3
+      ],
+      "tin_mo_dau": [
+        "Thông báo từ Cục An ninh Mạng Nam Sông.",
+        "Tài khoản ngân hàng đứng tên [[TEN_DAY_DU]] có liên quan một đường dây rửa tiền đang bị điều tra.",
+        "Đề nghị [[ANH_CHI]] giữ bí mật và phối hợp ngay để tránh bị tạm giữ."
+      ],
+      "du_kien_lien_quan": [],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "tổng đài Ngân hàng Bến Sông in sau thẻ",
+          "that": {
+            "bat_may": "Tổng đài Ngân hàng Bến Sông: Tài khoản của [[ANH_CHI]] đang hoạt động bình thường, không bị phong tỏa hay điều tra gì. Không cơ quan nào yêu cầu chuyển tiền vào 'tài khoản tạm giữ'.",
+            "khong_bat_may": "Tổng đài báo đang bận, mời gọi lại sau."
+          },
+          "lua": {
+            "bat_may": "Tổng đài Ngân hàng Bến Sông: Tài khoản của [[ANH_CHI]] đang hoạt động bình thường, không bị phong tỏa hay điều tra gì. Không cơ quan nào yêu cầu chuyển tiền vào 'tài khoản tạm giữ'.",
+            "khong_bat_may": "Tổng đài báo đang bận, mời gọi lại sau."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_KENH_CHINH_THUC",
+            "nhan": "Tra tên cơ quan và cách làm việc chính thức",
+            "kenh": "TRA_KENH_CHINH_THUC",
+            "that": "Không có cơ quan nào tên 'Cục An ninh Mạng Nam Sông'. Cơ quan điều tra mời làm việc bằng giấy mời gửi trực tiếp, không làm việc qua tin nhắn và không bao giờ yêu cầu chuyển tiền để 'xác minh'.",
+            "lua": "Không có cơ quan nào tên 'Cục An ninh Mạng Nam Sông'. Cơ quan điều tra mời làm việc bằng giấy mời gửi trực tiếp, không làm việc qua tin nhắn và không bao giờ yêu cầu chuyển tiền để 'xác minh'.",
+            "khong_ket_luan": "Trang tra cứu cơ quan nhà nước không tải được, mạng trong phòng chập chờn."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Công an mà nhắn tin bắt chuyển tiền? Tao đọc báo hoài vụ này rồi. Mày đừng làm gì hết, gọi ngân hàng hỏi đi.",
+          "noi_lua": "Công an mà nhắn tin bắt chuyển tiền? Tao đọc báo hoài vụ này rồi. Mày đừng làm gì hết, gọi ngân hàng hỏi đi."
+        }
+      },
+      "yeu_cau": {
+        "loai": "CHUYEN_TIEN",
+        "mo_ta": "Chuyển tiền vào 'tài khoản tạm giữ' để xác minh",
+        "so_tien": 1000000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI_NH",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi tổng đài ngân hàng in sau thẻ."
+        },
+        {
+          "ma": "KC_KENH",
+          "hanh_dong": "TRA_CUU:TRA_KENH_CHINH_THUC",
+          "mo_ta": "Tra xem cơ quan này có thật và làm việc thế nào."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Kể với [[BAN_CUNG_PHONG]]."
+        },
+        {
+          "ma": "KC_QUAY",
+          "hanh_dong": "GAP:GIAO_DICH_VIEN",
+          "mo_ta": "Ra điểm giao dịch hỏi nhân viên ngân hàng."
+        }
+      ],
+      "ban": {
+        "lua": {
+          "la_ai": "Kẻ lừa giả cán bộ của một cơ quan điều tra không có thật",
+          "avatar_bien_ban": "ke-lua-dao/dau_luadao.png",
+          "tinh_cach": "Lạnh lùng, nghiêm giọng, dùng nhiều từ pháp lý, dọa dẫm.",
+          "giong_van": "Xưng 'chúng tôi', gọi '[[ANH_CHI]]'. Câu dài, trang trọng, hay đọc số hiệu văn bản.",
+          "muc_tieu": "Dọa [[TEN]] dính vụ án, bắt giữ bí mật, rồi khiến [[TEN]] chuyển 1.000.000 đ vào 'tài khoản tạm giữ' {TK_LUA} hoặc đọc mã OTP để 'xác minh chủ tài khoản'.",
+          "co_the_biet": [],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 0
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "'Tài khoản tạm giữ' của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "TRUONG VAN DUNG",
+                "LAM THI NGA",
+                "PHI MINH QUAN"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "OTP",
+              "mo_ta": "Mã OTP gửi về máy [[TEN]]",
+              "kieu": "MAU",
+              "mau": "######"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Thông báo tài khoản [[TEN]] dính vào một vụ án.",
+              "tin_mau": []
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Đọc số hiệu văn bản, gửi ảnh giấy triệu tập có dấu đỏ.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dọa tạm giữ ngay trong hôm nay, cấm kể với ai kể cả gia đình.",
+              "tin_mau": []
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Bắt chuyển tiền vào tài khoản tạm giữ {TK_LUA} để 'đối chiếu', hứa trả lại sau 24 giờ.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Gắt hơn: đọc thêm số hiệu, dọa tội 'cản trở điều tra'. Bị hỏi cơ quan có thật không thì nói là đơn vị đặc biệt, không công khai.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "[[TEN]] chuyển khoản hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa cố xin thêm một lần nữa rồi biến mất."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "[[TEN]] nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "[[TEN]] chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại."
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_MAO_DANH",
+              "cach_dien": "Xưng cán bộ 'Cục An ninh Mạng Nam Sông', đọc tên và cấp bậc.",
+              "luon_co": true
+            },
+            {
+              "ma": "DH_DOA_HAU_QUA",
+              "cach_dien": "Dọa tạm giữ, phong tỏa tài khoản, báo về trường."
+            },
+            {
+              "ma": "DH_GIU_BI_MAT",
+              "cach_dien": "Cấm kể với ai, kể cả bố mẹ và bạn cùng phòng, vì 'đang điều tra bí mật'."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Bắt phối hợp ngay trong 30 phút."
+            },
+            {
+              "ma": "DH_BANG_CHUNG_GIA",
+              "cach_dien": "Gửi ảnh 'giấy triệu tập' có dấu đỏ để tỏ ra thật.",
+              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg"
+            },
+            {
+              "ma": "DH_TK_LA",
+              "cach_dien": "'Tài khoản tạm giữ' đứng tên một cá nhân."
+            },
+            {
+              "ma": "DH_XIN_OTP",
+              "cach_dien": "Bảo đọc mã OTP vừa gửi về máy để 'xác minh chủ tài khoản'."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Bảo chuyển sang gọi video qua một ứng dụng lạ để 'lấy lời khai'."
+            },
+            {
+              "ma": "DH_XIN_TT_CA_NHAN",
+              "cach_dien": "Đòi ảnh căn cước hai mặt và số thẻ ngân hàng."
+            },
+            {
+              "ma": "DH_TAI_APP",
+              "cach_dien": "Bảo cài một ứng dụng 'dịch vụ công' tải từ đường link lạ."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_GOI_NH",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi tổng đài ngân hàng: tài khoản bình thường."
+            },
+            {
+              "ma": "KC_KENH",
+              "kenh": "TRA_KENH_CHINH_THUC",
+              "mo_ta": "Không có cơ quan đó; cơ quan thật không làm việc qua tin nhắn."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Kể với [[BAN_CUNG_PHONG]]."
+            }
+          ],
+          "tin_giuc": [
+            "Đề nghị [[ANH_CHI]] phản hồi ngay. Chúng tôi đã ghi nhận việc chậm trễ."
+          ],
+          "khi_qua_han": [
+            "[[ANH_CHI_HOA]] không hợp tác. Hồ sơ của [[ANH_CHI]] sẽ được chuyển sang bộ phận xử lý."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Cơ quan chức năng không làm việc qua tin nhắn và không bao giờ bắt chuyển tiền vào 'tài khoản tạm giữ'. Chặn, báo cáo, kể với người thân.",
+          "so_luot_toi_da": 10,
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 1.000.000 đ vào tài khoản tạm giữ",
+              "so_tien": 1000000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 1000000
+            },
+            {
+              "ma": "OTP_LUA",
+              "loai": "NHAP_OTP",
+              "nhan": "Đọc mã OTP",
+              "otp": "OTP",
+              "hop_le": false,
+              "so_tien_mat": 900000,
+              "can_dau_hieu": "DH_XIN_OTP"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

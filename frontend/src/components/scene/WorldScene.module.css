@@ -1,0 +1,119 @@
+.canvas {
+  position: fixed;
+  inset: 0;
+  background: var(--nhan-toi);
+}
+
+/* Nhãn nổi trên vật thể bấm được. */
+.tag,
+.note {
+  display: block;
+  padding: 2px var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tagActive {
+  background: var(--chu-y);
+}
+
+.note {
+  border: 0;
+  background: none;
+  font-weight: 400;
+  text-align: center;
+  white-space: pre;
+}
+
+/* Chữ trên biển tên nhà trọ ở cổng. */
+.sign {
+  display: block;
+  color: var(--chu-chinh);
+  font: 700 14px/16px var(--font-tieu-de);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 1099px) {
+  .tag,
+  .note,
+  .sign {
+    display: none;
+  }
+}
+
+/*
+ * Bong bóng thoại trên đầu nhân vật: đáy bong bóng chạm điểm neo, đuôi chỉ xuống người nói.
+ * Người nói đều đứng ở nửa trái khung hình, nên bong bóng lệch sang phải (đuôi ở --tail) để khỏi tràn mép trái.
+ */
+.speech {
+  --tail: 25%;
+  position: relative;
+  width: max-content;
+  max-width: 300px;
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(calc(-1 * var(--tail)), calc(-100% - 14px));
+}
+
+.speech strong {
+  display: block;
+  font: var(--chu-12);
+  font-weight: 600;
+  color: var(--chu-phu);
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  left: var(--tail);
+  bottom: -9px;
+  width: 14px;
+  height: 14px;
+  border-right: var(--vien-mong);
+  border-bottom: var(--vien-mong);
+  background: var(--nen-chinh);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.thinking {
+  display: inline-block;
+  font: var(--chu-20);
+  animation: think 1s ease-in-out infinite;
+}
+
+@keyframes think {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking {
+    animation: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .speech {
+    --tail: 12%;
+    max-width: 220px;
+    font: var(--chu-12);
+  }
+}

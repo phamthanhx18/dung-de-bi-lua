@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-wifi">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M8.4,21.4
+			c8.57-8.62,22.5-8.65,31.11-0.09c0.03,0.03,0.06,0.06,0.09,0.09"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M13.4,26.4
+			c5.86-5.85,15.34-5.85,21.2,0"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M18.3,31.3
+			c3.1-3.15,8.17-3.19,11.31-0.09c0.03,0.03,0.06,0.06,0.09,0.09"/>
+		<circle fill="currentColor" cx="24" cy="37" r="2.6"/>
+	</g>
+</g>
+</svg>

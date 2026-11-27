@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-thong-bao">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10,36c3-3,3-6,3-14
+			c0-6.08,4.92-11,11-11s11,4.92,11,11c0,8,0,11,3,14H10z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M24,7v4"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20,40
+			c2.67,3.33,5.33,3.33,8,0"/>
+	</g>
+</g>
+</svg>

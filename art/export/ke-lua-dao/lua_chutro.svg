@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="lua_x5F_chutro" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <defs>
+    <clipPath id="clippath">
+      <circle cx="256" cy="256" r="240" fill="none"/>
+    </clipPath>
+  </defs>
+  <g id="lua_x5F_chutro1" data-name="lua_x5F_chutro">
+    <g id="nen">
+      <circle cx="256" cy="256" r="240" fill="#f2e8d5"/>
+    </g>
+    <g id="hinh">
+      <g clip-path="url(#clippath)">
+        <g>
+          <rect y="384" width="512" height="140" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+          <path d="M0,384h512" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+        </g>
+      </g>
+      <rect x="148" y="96" width="216" height="160" rx="6" ry="6" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M256,96v160M148,176h216" fill="none" stroke="#f2e8d5" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+      <rect x="148" y="96" width="216" height="160" rx="6" ry="6" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+      <rect x="80" y="282" width="28" height="112" rx="6" ry="6" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <rect x="100" y="326" width="216" height="46" rx="10" ry="10" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <rect x="116" y="304" width="62" height="28" rx="12" ry="12" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <rect x="196" y="318" width="124" height="56" rx="10" ry="10" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M112,374v24M304,374v24" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+      <ellipse cx="392" cy="286" rx="11" ry="28" transform="translate(-90.48 234.32) rotate(-30)" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <ellipse cx="412" cy="300" rx="28" ry="11" transform="translate(-10.82 584.55) rotate(-70)" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <ellipse cx="380" cy="310" rx="11" ry="28" transform="translate(-91.9 443.47) rotate(-55)" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <ellipse cx="420" cy="326" rx="28" ry="11" transform="translate(-111.29 346.24) rotate(-40)" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <ellipse cx="398" cy="262" rx="11" ry="28" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M374,332h52l-10,52h-32l-10-52Z" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    </g>
+    <g id="dauhieu">
+      <path d="M196,118l5.04,12.96,12.96,5.04-12.96,5.04-5.04,12.96-5.04-12.96-12.96-5.04,12.96-5.04,5.04-12.96Z" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+      <path d="M318,199l3.64,9.36,9.36,3.64-9.36,3.64-3.64,9.36-3.64-9.36-9.36-3.64,9.36-3.64,3.64-9.36Z" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+      <path d="M410,150l4.48,11.52,11.52,4.48-11.52,4.48-4.48,11.52-4.48-11.52-11.52-4.48,11.52-4.48,4.48-11.52Z" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+      <path d="M112,182l3.92,10.08,10.08,3.92-10.08,3.92-3.92,10.08-3.92-10.08-10.08-3.92,10.08-3.92,3.92-10.08Z" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+      <path d="M238,282l2.8,7.2,7.2,2.8-7.2,2.8-2.8,7.2-2.8-7.2-7.2-2.8,7.2-2.8,2.8-7.2Z" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </g>
+  </g>
+</svg>

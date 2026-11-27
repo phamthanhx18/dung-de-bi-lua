@@ -1,0 +1,67 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kc-12);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  padding: var(--kc-8) var(--kc-16) var(--kc-8) var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  animation: drop 0.25s ease-out;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  color: var(--chu-chinh);
+}
+
+.badgeGain {
+  background: var(--an-toan);
+}
+
+.badgeLoss {
+  background: var(--nguy-hiem);
+  color: var(--nen-chinh);
+}
+
+.points,
+.pointsLoss {
+  font: var(--chu-20);
+  line-height: 1;
+}
+
+.pointsLoss {
+  color: var(--nguy-hiem);
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+/* Màn hình hẹp: thông báo nổi phía trên điện thoại. */
+@media (max-width: 1099px) {
+  .stack {
+    position: fixed;
+    top: 72px;
+    right: var(--kc-12);
+    left: var(--kc-12);
+    z-index: 10;
+    pointer-events: none;
+  }
+}

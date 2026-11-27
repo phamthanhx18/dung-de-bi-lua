@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="quy_x5F_chuan" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 48 48">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <g id="icon-danh-ba">
+    <rect width="48" height="48" style="fill: none;"/>
+    <rect x="11" y="6" width="28" height="36" rx="4" ry="4" style="fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3px;"/>
+    <circle cx="25" cy="19" r="5" style="fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3px;"/>
+    <polyline points="17 34 17 31 20 28 28 28 31 31 31 34" style="fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3px;"/>
+    <line x1="8" y1="14" x2="13" y2="14" style="fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3px;"/>
+    <line x1="8" y1="24" x2="13" y2="24" style="fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3px;"/>
+    <line x1="8" y1="34" x2="13" y2="34" style="fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3px;"/>
+  </g>
+</svg>

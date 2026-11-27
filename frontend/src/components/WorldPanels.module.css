@@ -1,0 +1,370 @@
+/* Giao diện gắn với vật thể 3D: màn hình laptop, bong bóng thoại, bản đồ đi nhanh. */
+.laptop,
+.map {
+  display: flex;
+  flex-direction: column;
+  width: min(480px, 100%);
+  max-height: 100%;
+  overflow: hidden;
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--kc-12);
+  height: 64px;
+  padding: 0 var(--kc-16);
+  border-bottom: var(--vien-mong);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+}
+
+.bar h2 {
+  flex: 1;
+}
+
+.cost {
+  font: var(--chu-12);
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  padding: var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+}
+
+.close:hover {
+  background: var(--chu-y);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-16);
+  min-height: 200px;
+  padding: var(--kc-16);
+  overflow-y: auto;
+}
+
+.caption {
+  display: block;
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+  min-height: 44px;
+  padding: var(--kc-8) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  text-align: left;
+}
+
+.choice:hover:not(:disabled) {
+  background: var(--nhan-hover);
+  color: var(--nen-chinh);
+}
+
+.choice:disabled {
+  background: var(--nen-chim);
+  color: var(--chu-phu);
+}
+
+.choiceLabel {
+  flex: 1;
+}
+
+.done {
+  flex: none;
+  padding: 0 var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y-nhat);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.notice {
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y-nhat);
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+/* Lời người đối diện nói: chữ 16px màu chính. */
+.say {
+  font: var(--chu-16);
+  font-weight: 400;
+}
+
+.places {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  margin: 0;
+  padding: var(--kc-16);
+  overflow-y: auto;
+  list-style: none;
+}
+
+.places li {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  padding: var(--kc-8) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+}
+
+.here {
+  background: var(--chu-y-nhat);
+}
+
+.mapBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.counterIntro {
+  margin: 0;
+  padding: var(--kc-12) var(--kc-16) 0;
+  color: var(--chu-phu);
+  font: var(--chu-14);
+}
+
+.counterList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-12);
+  margin: 0;
+  padding: var(--kc-12) var(--kc-16) var(--kc-16);
+  list-style: none;
+}
+
+.counterItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-12);
+  padding: var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+}
+
+.counterText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  font: var(--chu-14);
+}
+
+.counterText strong {
+  font: var(--chu-16);
+  font-weight: 600;
+}
+
+.counterAccount {
+  white-space: nowrap;
+}
+
+.counterWarn {
+  color: var(--nguy-hiem);
+  font-weight: 600;
+}
+
+.counterConfirm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kc-8);
+}
+
+.mapGroup {
+  margin: 0;
+  padding: var(--kc-12) var(--kc-16) 0;
+  color: var(--chu-phu);
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+.mapBody .places {
+  padding-top: var(--kc-8);
+  overflow: visible;
+}
+
+.mapFooter {
+  flex: none;
+  padding: var(--kc-12) var(--kc-16) var(--kc-16);
+  border-top: var(--vien-mong);
+  background: var(--nen-phu);
+}
+
+.placeText {
+  flex: 1;
+  min-width: 0;
+}
+
+.go {
+  flex: none;
+  min-height: 40px;
+  padding: var(--kc-4) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nhan);
+  color: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+.go:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.go:disabled {
+  background: var(--nen-chim);
+  color: var(--chu-phu);
+  box-shadow: none;
+}
+
+/* Nói chuyện trực tiếp: lời hai bên xếp như bong bóng thoại. */
+.portrait {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nen-avatar);
+  object-fit: cover;
+  object-position: top;
+}
+
+.lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kc-8);
+  min-height: 180px;
+  padding: var(--kc-16);
+  overflow-y: auto;
+}
+
+.mine,
+.theirs {
+  max-width: 85%;
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  font: var(--chu-16);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.theirs {
+  align-self: flex-start;
+  border-radius: var(--bo-vua) var(--bo-vua) var(--bo-vua) 0;
+  background: var(--nen-phu);
+}
+
+.mine {
+  align-self: flex-end;
+  border-radius: var(--bo-vua) var(--bo-vua) 0 var(--bo-vua);
+  background: var(--nhan);
+  color: var(--nen-chinh);
+}
+
+.read {
+  display: flex;
+  width: min(480px, 100%);
+  max-height: 100%;
+}
+
+/* Cần gạt ảo, chỉ hiện trên thiết bị chạm. */
+.stick {
+  position: fixed;
+  left: var(--kc-16);
+  bottom: 96px;
+  z-index: 2;
+  display: none;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nen-phu);
+  touch-action: none;
+}
+
+.knob {
+  width: 48px;
+  height: 48px;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nhan);
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .stick {
+    display: grid;
+  }
+}
+
+/* Lựa chọn vừa hỏi: lời đáp đang hiện trên đầu nhân vật. */
+.choiceActive {
+  background: var(--chu-y-nhat);
+}
+
+/* Nhật ký nói chuyện thu gọn; lời đáp mới nhất đã nằm trong bong bóng thoại. */
+.log summary {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.log .lines {
+  min-height: 0;
+  max-height: 220px;
+  padding: var(--kc-8) 0 0;
+}
+
+/* Bảng chỉ để chọn hoặc gõ câu hỏi; lời đáp nằm trong bong bóng thoại nên không cần chừa chỗ. */
+.compact .page {
+  min-height: 0;
+}
+
+/* Nút nhận hàng tận tay (shipper ở cổng), nằm ngay trên ô hỏi. */
+.receive {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-8) var(--kc-16);
+  border-top: var(--vien-mong);
+  background: var(--nen-chinh);
+  font: var(--chu-14);
+  font-weight: 600;
+}

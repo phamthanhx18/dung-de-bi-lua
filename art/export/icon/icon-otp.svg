@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-otp">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M16,22v-7
+			c0-4.42,3.58-8,8-8s8,3.58,8,8v7"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M13,22h22
+			c2.21,0,4,1.79,4,4v12c0,2.21-1.79,4-4,4H13c-2.21,0-4-1.79-4-4V26C9,23.79,10.79,22,13,22z"/>
+		<circle fill="currentColor" cx="17" cy="32" r="2.2"/>
+		<circle fill="currentColor" cx="24" cy="32" r="2.2"/>
+		<circle fill="currentColor" cx="31" cy="32" r="2.2"/>
+	</g>
+</g>
+</svg>

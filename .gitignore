@@ -1,0 +1,65 @@
+# Khóa và cấu hình riêng
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# File nguồn Illustrator (chỉ commit bản xuất trong art/export/)
+*.ai
+*.ait
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Backend
+backend/build/
+backend/.gradle/
+
+# Frontend
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/public/art/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+
+# File sinh ra từ design/palette.json và của Next.js
+frontend/src/styles/palette.generated.css
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
+frontend/src/styles/palette.generated.ts
+
+# Khóa LLM khi chạy ở máy
+backend/src/main/resources/application-local.properties
+
+# Cơ sở dữ liệu H2 khi chạy ở máy
+backend/data/
+/data/
+frontend/src/lib/art-manifest.generated.ts
+frontend/src/lib/sound/audio-manifest.generated.ts
+
+# Tài liệu, ghi chú làm việc: chặn mọi file .md, chỉ cho README
+*.md
+!README.md
+
+# Editor, công cụ AI
+.vs/
+.fleet/
+.cursor/
+.claude/
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Log
+*.log
+npm-debug.log*
+
+# Công cụ viết kịch bản theo mảnh (chỉ dùng ở máy; days/*.json đã ghép sẵn)
+backend/tools/

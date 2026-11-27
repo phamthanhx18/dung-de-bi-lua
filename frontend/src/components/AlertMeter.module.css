@@ -1,0 +1,67 @@
+.meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--kc-8);
+  font: var(--chu-16);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  height: 24px;
+  overflow: hidden;
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chim);
+}
+
+.fill {
+  height: 100%;
+  border-right: var(--vien-mong);
+  transition: width 0.4s ease;
+}
+
+.low {
+  background: var(--nguy-hiem);
+}
+
+.medium {
+  background: var(--chu-y);
+}
+
+.high {
+  background: var(--an-toan);
+}
+
+.level {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+@media (max-width: 1099px) {
+  .meter {
+    flex: 1;
+    gap: var(--kc-4);
+    padding: var(--kc-8) var(--kc-12);
+    box-shadow: none;
+  }
+
+  .heading {
+    font: var(--chu-12);
+    font-weight: 600;
+  }
+
+  .track {
+    height: 16px;
+  }
+}

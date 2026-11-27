@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-laptop">
+	<g>
+		<rect fill="none" width="48" height="48"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="
+			M10,27V13c0-1.65,1.35-3,3-3h22c1.65,0,3,1.35,3,3v14c0,1.65-1.35,3-3,3H13C11.35,30,10,28.65,10,27z"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="5" y1="37" x2="43" y2="37"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="10" y1="30" x2="7" y2="37"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="38" y1="30" x2="41" y2="37"/>
+	</g>
+</g>
+</svg>

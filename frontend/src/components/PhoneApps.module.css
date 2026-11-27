@@ -1,0 +1,180 @@
+/* Các màn "ứng dụng" trong điện thoại: cuộc gọi, ngân hàng, mã OTP, trình duyệt. */
+.app {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--nen-chinh);
+}
+
+.call {
+  align-items: center;
+  gap: var(--kc-16);
+  padding: var(--kc-32) var(--kc-16) var(--kc-16);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+  text-align: center;
+}
+
+.call .caption {
+  color: var(--chu-y-nhat);
+}
+
+.caption {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.callButtons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kc-12);
+  width: 100%;
+  margin-top: auto;
+}
+
+.ringing {
+  animation: ring 0.9s ease-in-out infinite;
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(8deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  width: 100%;
+  padding: var(--kc-12) var(--kc-16);
+  overflow-y: auto;
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  text-align: left;
+}
+
+.bottom {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-8);
+  margin-top: auto;
+}
+
+.bankBar,
+.addressBar {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--kc-12);
+  height: 64px;
+  padding: 0 var(--kc-16);
+  border-bottom: var(--vien-mong);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+}
+
+.addressBar {
+  background: var(--nen-chim);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+}
+
+.addressBar span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kc-16);
+  min-height: 0;
+  padding: var(--kc-24) var(--kc-16);
+  overflow-y: auto;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+}
+
+.amount {
+  font: var(--chu-32);
+  font-variant-numeric: tabular-nums;
+}
+
+.footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kc-12);
+  padding: var(--kc-12) var(--kc-16) var(--kc-16);
+  border-top: var(--vien-mong);
+  background: var(--nen-phu);
+}
+
+/* Cảnh báo trước khi chuyển: tiền trọ sẽ thiếu. */
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--kc-8);
+  padding: var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nguy-hiem);
+  color: var(--nen-chinh);
+  font: var(--chu-14);
+}
+
+/* Chi tiết lệnh chuyển: nhãn bên trái, giá trị bên phải; số tài khoản và số tiền to để soát. */
+.transfer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--kc-8) var(--kc-12);
+  margin: 0;
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  font: var(--chu-14);
+}
+
+.transfer dt {
+  color: var(--chu-phu);
+}
+
+.transfer dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.transferNumber {
+  font: var(--chu-20);
+  font-variant-numeric: tabular-nums;
+  /* Số tài khoản không bao giờ bị ngắt giữa chừng. */
+  white-space: nowrap;
+}

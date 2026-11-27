@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-song-manh">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="currentColor" d="M8,32h2c1.1,0,2,0.9,2,2v4c0,1.1-0.9,2-2,2H8c-1.1,0-2-0.9-2-2v-4C6,32.9,6.9,32,8,32z"/>
+		<path fill="currentColor" d="M18,25h2c1.1,0,2,0.9,2,2v11c0,1.1-0.9,2-2,2h-2c-1.1,0-2-0.9-2-2V27C16,25.9,16.9,25,18,25z"/>
+		<path fill="currentColor" d="M28,18h2c1.1,0,2,0.9,2,2v18c0,1.1-0.9,2-2,2h-2c-1.1,0-2-0.9-2-2V20C26,18.9,26.9,18,28,18z"/>
+		<path fill="currentColor" d="M38,11h2c1.1,0,2,0.9,2,2v25c0,1.1-0.9,2-2,2h-2c-1.1,0-2-0.9-2-2V13C36,11.9,36.9,11,38,11z"/>
+	</g>
+</g>
+</svg>

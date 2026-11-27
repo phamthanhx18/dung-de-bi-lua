@@ -1,0 +1,154 @@
+/* Viền 3px, bo 16px, đệm 12/16, rộng tối đa 264px, chữ 14; giờ gửi 12 chữ mờ cách bong bóng 4px. */
+.line {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--kc-8);
+}
+
+.lineOutgoing {
+  justify-content: flex-end;
+}
+
+.avatarSlot {
+  display: flex;
+  flex: none;
+  width: 32px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--kc-4);
+  max-width: 264px;
+}
+
+.columnOutgoing {
+  align-items: flex-end;
+}
+
+.bubble {
+  max-width: 264px;
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.incoming {
+  background: var(--nen-phu);
+}
+
+.outgoing {
+  background: var(--nhan);
+  color: var(--nen-chinh);
+}
+
+.exposed {
+  background: var(--nguy-hiem-nhat);
+}
+
+.pending {
+  opacity: 0.6;
+}
+
+.time {
+  color: var(--chu-mo);
+  font: var(--chu-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.system {
+  align-self: center;
+  max-width: 90%;
+  padding: var(--kc-4) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.attachment {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--kc-8);
+  background: var(--nen-chinh);
+}
+
+.typing {
+  display: inline-flex;
+  gap: var(--kc-4);
+  padding: var(--kc-16);
+}
+
+.typing span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--chu-mo);
+  animation: blink 1.2s infinite ease-in-out;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Thẻ thông tin chuyển khoản trong bong bóng tin đến: nhãn nhỏ, số tài khoản to dễ soát. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  white-space: normal;
+}
+
+.cardCaption {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.cardRows {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--kc-4) var(--kc-12);
+  margin: 0;
+  font: var(--chu-14);
+}
+
+.cardRows dt {
+  color: var(--chu-phu);
+}
+
+.cardRows dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cardNumber {
+  font: var(--chu-16);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  /* Số tài khoản không bao giờ bị ngắt giữa chừng. */
+  white-space: nowrap;
+}

@@ -1,0 +1,115 @@
+/* Avatar 48px, tên 16/600, xem trước 14 một dòng, giờ 12 chữ mờ, đệm 12/16, kẻ dưới 3px nen-chim. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  width: 100%;
+  padding: var(--kc-12) var(--kc-16);
+  border: 0;
+  border-bottom: var(--vien-ke);
+  background: none;
+  color: var(--chu-chinh);
+  text-align: left;
+}
+
+.row:hover {
+  background: var(--nen-phu);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kc-4);
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+  min-width: 0;
+  font: var(--chu-16);
+}
+
+.sender,
+.preview,
+.previewUnread {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview {
+  color: var(--chu-phu);
+}
+
+.scamTag {
+  flex: none;
+  padding: 0 var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nguy-hiem);
+  color: var(--nen-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--kc-8);
+}
+
+.time {
+  color: var(--chu-mo);
+  font: var(--chu-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.dot,
+.noDot {
+  width: 16px;
+  height: 16px;
+}
+
+.dot {
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--chu-y);
+}
+
+/* Hạn người gửi còn chờ câu trả lời. */
+.deadline {
+  font: var(--chu-12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Vòng đếm ngược quanh avatar 48px. */
+.avatarWrap {
+  position: relative;
+  display: flex;
+  flex: none;
+}
+
+.ring {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  fill: none;
+  stroke: var(--chu-y);
+  pointer-events: none;
+}
+
+.ringTrack {
+  stroke: var(--nen-chim);
+}
+
+.ringSoon,
+.deadlineSoon {
+  stroke: var(--nguy-hiem);
+  color: var(--nguy-hiem);
+}

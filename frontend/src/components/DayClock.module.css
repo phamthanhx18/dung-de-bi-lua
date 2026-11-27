@@ -1,0 +1,13 @@
+.clock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--kc-8);
+  font: var(--chu-12);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekday {
+  color: var(--chu-y-nhat);
+  font-weight: 400;
+}

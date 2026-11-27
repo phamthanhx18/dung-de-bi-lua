@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve">
+<g id="con-dau-to-chuc">
+	<g>
+		
+			<circle fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="330,22,170,27,440,20" cx="256" cy="256" r="216"/>
+		
+			<circle fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="240,11,120,10,380,13" cx="256" cy="256" r="197"/>
+		
+			<circle fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="210,13,150,11,300,14" cx="256" cy="256" r="132"/>
+		<polygon fill="currentColor" points="93.97,223.89 103.34,239.95 90.83,253.72 81.46,237.66 		"/>
+		<polygon fill="currentColor" points="421.17,258.28 
+			430.54,274.34 418.03,288.11 408.66,272.05 		"/>
+		<circle fill="currentColor" cx="154.22" cy="76.38" r="2.2"/>
+		<circle fill="currentColor" cx="390.54" cy="410.91" r="1.8"/>
+		<circle fill="currentColor" cx="336.16" cy="67.35" r="1.6"/>
+	</g>
+</g>
+</svg>

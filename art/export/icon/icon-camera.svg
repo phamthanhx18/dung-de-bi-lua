@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-camera">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10,14h28
+			c2.76,0,5,2.24,5,5v16c0,2.76-2.24,5-5,5H10c-2.76,0-5-2.24-5-5V19C5,16.24,7.24,14,10,14z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M17,14l3-5h8l3,5"/>
+		<circle fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" cx="24" cy="27" r="7"/>
+	</g>
+</g>
+</svg>

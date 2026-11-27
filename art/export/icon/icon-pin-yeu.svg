@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-pin-yeu">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M9,14h25
+			c2.21,0,4,1.79,4,4v12c0,2.21-1.79,4-4,4H9c-2.21,0-4-1.79-4-4V18C5,15.79,6.79,14,9,14z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M42,20v8"/>
+		<path fill="currentColor" d="M10.5,18.5H12c0.55,0,1,0.45,1,1v9c0,0.55-0.45,1-1,1h-1.5c-0.55,0-1-0.45-1-1v-9
+			C9.5,18.95,9.95,18.5,10.5,18.5z"/>
+	</g>
+</g>
+</svg>

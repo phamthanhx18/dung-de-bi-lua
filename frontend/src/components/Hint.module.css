@@ -1,0 +1,35 @@
+/* Gợi ý ván đầu: nằm trong dòng chảy cạnh thứ nó chỉ, không đè lên chữ cần đọc. */
+.hint {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-8) var(--kc-12, var(--kc-8));
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y-nhat);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+  text-align: left;
+  cursor: pointer;
+}
+
+.text {
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--kc-8);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  text-decoration: underline;
+  cursor: pointer;
+}

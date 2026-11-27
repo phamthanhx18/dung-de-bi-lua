@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-dinh-kem">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M35.27,23.01L24.34,36.04
+			c-2.84,3.38-7.89,3.83-11.27,0.99s-3.83-7.89-0.99-11.27l13.5-16.09c1.78-2.12,4.93-2.39,7.04-0.62s2.39,4.93,0.62,7.04
+			L20.39,31.41c-0.71,0.85-1.97,0.96-2.82,0.25s-0.96-1.97-0.25-2.82l9.64-11.49"/>
+	</g>
+</g>
+</svg>

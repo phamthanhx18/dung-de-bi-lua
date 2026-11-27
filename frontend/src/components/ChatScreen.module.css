@@ -1,0 +1,374 @@
+.chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  flex: none;
+  padding: var(--kc-8) var(--kc-16);
+  border-bottom: var(--vien-mong);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+}
+
+.back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: calc(-1 * var(--kc-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--bo-vua);
+  background: none;
+  color: var(--nen-chinh);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sender {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  color: var(--chu-y-nhat);
+  font: var(--chu-12);
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kc-12);
+  min-height: 0;
+  padding: var(--kc-16);
+  overflow-y: auto;
+}
+
+.stamp {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--kc-8) var(--kc-8) var(--kc-12);
+}
+
+/* Bảng lựa chọn phía trên ô nhập: nút bấm hành động, câu hỏi xác nhận, mục tra cứu. */
+.panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kc-8);
+  padding: var(--kc-12) var(--kc-16) 0;
+  border-top: var(--vien-mong);
+  background: var(--nen-phu);
+}
+
+.panel + form {
+  border-top: 0;
+}
+
+.question {
+  font: var(--chu-14);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-8);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-8);
+  min-height: 44px;
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  text-align: left;
+}
+
+.choice:hover:not(:disabled) {
+  background: var(--nhan-hover);
+  color: var(--nen-chinh);
+}
+
+.choicePrimary {
+  background: var(--nhan);
+  color: var(--nen-chinh);
+  font-weight: 600;
+}
+
+.choice:disabled {
+  background: var(--nen-chim);
+  color: var(--chu-phu);
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+}
+
+.evidence {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--kc-8);
+  padding: var(--kc-4) var(--kc-12);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  white-space: nowrap;
+  border-bottom: var(--vien-mong);
+  background: var(--chu-y-nhat);
+}
+
+.evidenceCaption {
+  flex: none;
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-4);
+  padding: var(--kc-4) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.chip {
+  flex: none;
+}
+
+/* Bằng chứng chưa ra kết quả: nét mờ hơn, không có dấu đã xác minh. */
+.chipOpen {
+  background: var(--nen-phu);
+  color: var(--chu-phu);
+}
+
+.chip:hover {
+  background: var(--chu-y);
+}
+
+/* Thẻ bằng chứng mở đè lên khung chat. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--kc-16);
+  background: var(--nen-phu);
+}
+
+/* Gợi ý việc tiếp theo khi cuộc này đã xong. */
+.next {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--kc-12);
+  padding: var(--kc-8) var(--kc-12);
+  border-top: var(--vien-mong);
+  background: var(--chu-y-nhat);
+}
+
+.next p {
+  flex: 1;
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+.next .choice {
+  flex: none;
+}
+
+/* Thẻ tình huống ngay dưới tiêu đề: yêu cầu, hạn chót, trạng thái quyết định. */
+/* Thẻ tình huống gọn: một dòng yêu cầu và một dòng hạn, trạng thái; chạm để xem số việc đã làm. */
+.situation {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-4) var(--kc-12);
+  border-bottom: var(--vien-mong);
+  background: var(--nen-chinh);
+}
+
+.situationSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.situationSummary::-webkit-details-marker {
+  display: none;
+}
+
+.request {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+.situation[open] .request {
+  -webkit-line-clamp: unset;
+}
+
+.situationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kc-8);
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.pending,
+.decidedState {
+  padding: 0 var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.pending {
+  background: var(--chu-y-nhat);
+}
+
+.decidedState {
+  background: var(--nen-phu);
+}
+
+/* Thanh năm nút: biểu tượng trên, chữ dưới, cùng chiều rộng. */
+.bar {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--kc-4);
+  padding: var(--kc-4) var(--kc-8);
+  border-bottom: var(--vien-mong);
+  background: var(--nen-phu);
+}
+
+.barButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px;
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+}
+
+.barButton:hover:not(:disabled) {
+  background: var(--chu-y);
+}
+
+.barActive {
+  background: var(--chu-y-nhat);
+  transform: translate(2px, 2px);
+}
+
+.barButton:disabled {
+  opacity: 0.45;
+  background: var(--nen-chim);
+}
+
+.barIcon {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--nhan);
+  color: var(--nen-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+  line-height: 18px;
+}
+
+/* Bảng chọn gọn: hai cột, để khung tin nhắn vẫn còn chỗ. */
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kc-8);
+  padding-bottom: var(--kc-12);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--kc-4) var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+  line-height: 15px;
+  text-align: left;
+}
+
+.option > :first-child {
+  flex: none;
+}
+
+.option small {
+  display: block;
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.option:hover {
+  background: var(--chu-y-nhat);
+}
+
+/* Cuộc làm quen: chưa có gì phải chốt, thanh nút mờ đi. */
+.barQuiet {
+  opacity: 0.45;
+}

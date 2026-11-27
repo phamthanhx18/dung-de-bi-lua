@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-link-la">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5.93,31.59l5.66-5.66
+			c2.34-2.34,6.14-2.34,8.49,0l0,0c2.34,2.34,2.34,6.14,0,8.49l-5.66,5.66c-2.34,2.34-6.14,2.34-8.49,0l0,0
+			C3.59,37.73,3.59,33.93,5.93,31.59z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14.93,22.59l5.66-5.66
+			c2.34-2.34,6.14-2.34,8.49,0l0,0c2.34,2.34,2.34,6.14,0,8.49l-5.66,5.66c-2.34,2.34-6.14,2.34-8.49,0l0,0
+			C12.59,28.73,12.59,24.93,14.93,22.59z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M41,6v9"/>
+		<circle fill="currentColor" cx="41" cy="21.5" r="2"/>
+	</g>
+</g>
+</svg>

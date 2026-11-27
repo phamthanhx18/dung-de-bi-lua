@@ -1,0 +1,46 @@
+plugins {
+	id 'java'
+	id 'org.springframework.boot' version '3.5.16'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'vn.dungdebilua'
+version = '0.1.0'
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(21)
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	// Bảng kết quả và bảng xếp hạng: MySQL khi triển khai; chưa đặt DB_URL thì dùng H2 chế độ MySQL để chạy ở máy.
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.flywaydb:flyway-core'
+	implementation 'org.flywaydb:flyway-mysql'
+	runtimeOnly 'com.mysql:mysql-connector-j'
+	runtimeOnly 'com.h2database:h2'
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+}
+
+// File jar chạy được: build/libs/dung-de-bi-lua-backend.jar
+tasks.named('bootJar') {
+	archiveFileName = 'dung-de-bi-lua-backend.jar'
+	// Khóa riêng của máy không được nằm trong file jar đem đi triển khai.
+	exclude '**/application-local.properties'
+}
+
+// Không cần file -plain.jar
+tasks.named('jar') {
+	enabled = false
+}

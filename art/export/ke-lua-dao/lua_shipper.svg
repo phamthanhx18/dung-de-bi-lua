@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="lua_x5F_shipper" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 512 512">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <g id="lua_x5F_shipper1" data-name="lua_x5F_shipper">
+    <g id="nen">
+      <circle cx="256" cy="256" r="237" fill="#f2e8d5" stroke="#1e1b18" stroke-width="6"/>
+    </g>
+    <g id="hinh">
+      <path d="M56,236h52M40,282h64M62,328h50" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+      <path d="M112,412h308" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M286,356l18-120h22l-12,120h-28Z" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M290,232l54-10" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+      <circle cx="334" cy="256" r="12" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M296,302c44,0,74,18,90,54h-90v-54Z" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M136,356c0-38.67,22.67-58,68-58h76l12,58h-156Z" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M245,282h48c4.97,0,9,4.03,9,9h0c0,4.97-4.03,9-9,9h-48c-4.97,0-9-4.03-9-9h0c0-4.97,4.03-9,9-9Z" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <circle cx="186" cy="372" r="42" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <circle cx="186" cy="372" r="14" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <circle cx="354" cy="372" r="42" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <circle cx="354" cy="372" r="14" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    </g>
+    <g id="dauhieu">
+      <rect x="128" y="176" width="124" height="118" rx="6" ry="6" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <rect x="176" y="176" width="28" height="118" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M128,206h124" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+/* Thẻ bằng chứng: khung dày, chữ nội dung 16px màu chính, dữ kiện then chốt 20px trên nền vàng. */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  border: var(--vien-day);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  box-shadow: var(--bong-khoi);
+  text-align: left;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: var(--kc-12);
+  padding: var(--kc-8) var(--kc-12);
+  border-bottom: var(--vien-mong);
+  background: var(--chu-y-nhat);
+}
+
+.heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.heading h3 {
+  font: var(--chu-16);
+}
+
+.caption {
+  display: block;
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  padding: var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+}
+
+.close:hover {
+  background: var(--chu-y);
+}
+
+.text {
+  padding: var(--kc-16);
+  overflow-y: auto;
+  font: var(--chu-16);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.key {
+  padding: 0 var(--kc-4);
+  border-radius: var(--kc-4);
+  background: var(--chu-y-nhat);
+  font: var(--chu-20);
+  white-space: nowrap;
+}

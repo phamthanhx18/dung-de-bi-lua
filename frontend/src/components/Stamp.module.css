@@ -1,0 +1,27 @@
+.stamp {
+  display: block;
+  flex: none;
+  animation: press 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+/* Con dấu vẽ bằng currentColor được tô màu mực qua mask. */
+.inked {
+  background-color: var(--nhan);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.danger {
+  background-color: var(--nguy-hiem);
+}
+
+@keyframes press {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}

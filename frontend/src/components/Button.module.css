@@ -1,0 +1,36 @@
+.button {
+  flex: none;
+  width: calc(100% - var(--kc-4));
+  min-height: 56px;
+  padding: var(--kc-8) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  box-shadow: var(--bong-khoi);
+  font: var(--chu-16);
+}
+
+.primary {
+  background: var(--nhan);
+  color: var(--nen-chinh);
+}
+
+.secondary {
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--nhan-hover);
+  color: var(--nen-chinh);
+}
+
+.button:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.button:disabled {
+  background: var(--nen-chim);
+  box-shadow: none;
+  color: var(--chu-phu);
+}

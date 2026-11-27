@@ -1,0 +1,93 @@
+/* Trang minh họa chương trình thi đua: cùng khung thẻ lớn với bảng xếp hạng. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-16);
+  width: min(560px, 100%);
+  max-height: 100%;
+  padding: var(--kc-24);
+  overflow-y: auto;
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+}
+
+@media (max-width: 479px) {
+  .card {
+    padding: var(--kc-16);
+  }
+}
+
+.card h1 {
+  margin: 0;
+  text-align: center;
+}
+
+.card p {
+  margin: 0;
+}
+
+/* Dải nhãn cố định đầu trang: dính trên cùng khi cuộn, không có nút tắt. */
+.banner {
+  position: sticky;
+  top: calc(-1 * var(--kc-24));
+  z-index: 1;
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+}
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+}
+
+.board h2 {
+  margin: 0;
+  font: var(--chu-20);
+}
+
+.prizes,
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules {
+  padding-left: var(--kc-16);
+  list-style: disc;
+}
+
+.prize {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+}
+
+.prizeText {
+  display: flex;
+  flex-direction: column;
+}
+
+.caption {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+/* Số tiền thưởng: chữ tiêu đề như các số tiền lớn khác. */
+.cash {
+  font: var(--chu-20);
+}

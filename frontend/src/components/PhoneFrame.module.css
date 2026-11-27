@@ -1,0 +1,69 @@
+/* 348×700 (thu nhỏ từ khuôn 390×844 để không che cảnh 3D), viền dày 6px, bo 24px, bóng khối. Trên màn hình hẹp, khung chiếm trọn chỗ còn lại. */
+.phone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 348px;
+  height: min(700px, calc(100dvh - 2 * var(--kc-32)));
+  overflow: hidden;
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+}
+
+@media (max-width: 1099px) {
+  .phone {
+    flex: 1;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    min-height: 0;
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+.statusBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  height: 44px;
+  padding: 0 var(--kc-24);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+}
+
+.statusIcons {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-8);
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Nút cất máy trên thanh trạng thái: có ở mọi màn trong máy, một lần bấm là xong. */
+.stow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-4);
+  padding: 2px var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.stow:hover {
+  background: var(--chu-y);
+}

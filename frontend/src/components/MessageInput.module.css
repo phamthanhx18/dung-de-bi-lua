@@ -1,0 +1,71 @@
+/* Thanh nền phụ, viền trên 3px, đệm 12/16. Ô nhập cao 48px; nút gửi 48×48 nền nhấn có bóng khối. */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+  flex: none;
+  padding: var(--kc-12) var(--kc-16);
+  border-top: var(--vien-mong);
+  background: var(--nen-phu);
+}
+
+.hiddenLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.input,
+.locked {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+}
+
+.input {
+  background: var(--nen-chinh);
+}
+
+.input::placeholder {
+  color: var(--chu-mo);
+}
+
+.locked {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--nen-chim);
+  color: var(--chu-phu);
+  white-space: nowrap;
+}
+
+.send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-right: var(--kc-4);
+  padding: 0;
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nhan);
+  box-shadow: var(--bong-khoi);
+  color: var(--nen-chinh);
+}
+
+.send:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.send:disabled {
+  background: var(--nen-chim);
+  box-shadow: none;
+  color: var(--chu-phu);
+}

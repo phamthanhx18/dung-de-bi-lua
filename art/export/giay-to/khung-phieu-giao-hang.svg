@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 800 1100" enable-background="new 0 0 800 1100" xml:space="preserve">
+<g id="khung-phieu-giao-hang">
+	<g id="o_trong">
+		
+			<rect id="o_tieu_de" x="80" y="76" fill="none" width="400" height="110"/>
+		<rect id="o_ma_don" x="520" y="164" fill="none" width="200" height="28"/>
+		<rect id="o_nguoi_gui" x="96" y="260" fill="none" width="276" height="158"/>
+		<rect id="o_nguoi_nhan" x="428" y="260" fill="none" width="276" height="158"/>
+		
+			<rect id="o_than" x="80" y="462" fill="none" width="640" height="300"/>
+		<rect id="o_thu_ho" x="96" y="846" fill="none" width="188" height="158"/>
+		
+			<rect id="o_con_dau" x="330" y="845" fill="none" width="160" height="160"/>
+		
+			<rect id="o_chu_ky" x="520" y="830" fill="none" width="200" height="150"/>
+	</g>
+	<g id="khung">
+		
+			<path id="vien_ngoai" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M40,1036V64c0-13.2,10.8-24,24-24h672c13.2,0,24,10.8,24,24v972c0,13.2-10.8,24-24,24H64C50.8,1060,40,1049.2,40,1036z"/>
+		<rect id="ma_vach" x="520" y="80" fill="currentColor" width="5" height="78"/>
+		
+			<rect id="ma_vach" x="528" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="533" y="80" fill="currentColor" width="7" height="78"/>
+		
+			<rect id="ma_vach" x="542" y="80" fill="currentColor" width="3" height="78"/>
+		
+			<rect id="ma_vach" x="549" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="553" y="80" fill="currentColor" width="6" height="78"/>
+		
+			<rect id="ma_vach" x="562" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="569" y="80" fill="currentColor" width="4" height="78"/>
+		
+			<rect id="ma_vach" x="575" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="580" y="80" fill="currentColor" width="7" height="78"/>
+		
+			<rect id="ma_vach" x="590" y="80" fill="currentColor" width="3" height="78"/>
+		
+			<rect id="ma_vach" x="595" y="80" fill="currentColor" width="5" height="78"/>
+		
+			<rect id="ma_vach" x="604" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="609" y="80" fill="currentColor" width="6" height="78"/>
+		
+			<rect id="ma_vach" x="617" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="623" y="80" fill="currentColor" width="3" height="78"/>
+		
+			<rect id="ma_vach" x="629" y="80" fill="currentColor" width="7" height="78"/>
+		
+			<rect id="ma_vach" x="638" y="80" fill="currentColor" width="4" height="78"/>
+		
+			<rect id="ma_vach" x="645" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="649" y="80" fill="currentColor" width="5" height="78"/>
+		
+			<rect id="ma_vach" x="657" y="80" fill="currentColor" width="3" height="78"/>
+		
+			<rect id="ma_vach" x="662" y="80" fill="currentColor" width="6" height="78"/>
+		
+			<rect id="ma_vach" x="672" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="677" y="80" fill="currentColor" width="4" height="78"/>
+		
+			<rect id="ma_vach" x="683" y="80" fill="currentColor" width="7" height="78"/>
+		
+			<rect id="ma_vach" x="693" y="80" fill="currentColor" width="2" height="78"/>
+		
+			<rect id="ma_vach" x="698" y="80" fill="currentColor" width="5" height="78"/>
+		
+			<rect id="ma_vach" x="705" y="80" fill="currentColor" width="3" height="78"/>
+		
+			<rect id="ma_vach" x="712" y="80" fill="currentColor" width="6" height="78"/>
+		
+			<line id="ke_ngang" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="43" y1="216" x2="757" y2="216"/>
+		
+			<path id="khung_nguoi_gui" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M80,418V260c0-8.8,7.2-16,16-16h276c8.8,0,16,7.2,16,16v158c0,8.8-7.2,16-16,16H96C87.2,434,80,426.8,80,418z"/>
+		
+			<path id="khung_nguoi_nhan" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M412,418V260c0-8.8,7.2-16,16-16h276c8.8,0,16,7.2,16,16v158c0,8.8-7.2,16-16,16H428C419.2,434,412,426.8,412,418z"/>
+		
+			<path id="khung_bang" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M80,746V478c0-8.8,7.2-16,16-16h608c8.8,0,16,7.2,16,16v268c0,8.8-7.2,16-16,16H96C87.2,762,80,754.8,80,746z"/>
+		
+			<line id="ke_bang" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="80" y1="518" x2="720" y2="518"/>
+		
+			<line id="ke_bang" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="140" y1="462" x2="140" y2="762"/>
+		
+			<line id="ke_bang" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="560" y1="462" x2="560" y2="762"/>
+		
+			<line id="ke_bang" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="80" y1="579" x2="720" y2="579"/>
+		
+			<line id="ke_bang" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="80" y1="640" x2="720" y2="640"/>
+		
+			<line id="ke_bang" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="80" y1="701" x2="720" y2="701"/>
+		
+			<line id="duong_xe" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="14,10" x1="43" y1="796" x2="757" y2="796"/>
+		
+			<path id="khung_thu_ho" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M80,1004V846c0-8.8,7.2-16,16-16h188c8.8,0,16,7.2,16,16v158c0,8.8-7.2,16-16,16H96C87.2,1020,80,1012.8,80,1004z"/>
+		
+			<circle id="khung_con_dau" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="10,9" cx="410" cy="925" r="80"/>
+		
+			<line id="dong_ky" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="520" y1="992" x2="720" y2="992"/>
+	</g>
+</g>
+</svg>

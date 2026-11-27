@@ -1,0 +1,244 @@
+/* Thẻ lớn như các màn toàn trang khác; mỗi dòng là một ô viền 3px, bo 16px. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-16);
+  width: min(560px, 100%);
+  max-height: 100%;
+  padding: var(--kc-24);
+  overflow-y: auto;
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+}
+
+@media (max-width: 479px) {
+  .card {
+    padding: var(--kc-16);
+  }
+}
+
+.card h1 {
+  margin: 0;
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  gap: var(--kc-8);
+}
+
+.tab {
+  flex: 1;
+  min-height: 48px;
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  box-shadow: var(--bong-khoi);
+  font: var(--chu-16);
+  font-weight: 600;
+}
+
+.small {
+  min-height: 40px;
+  font: var(--chu-14);
+}
+
+.tab:hover {
+  background: var(--chu-y-nhat);
+}
+
+.tabActive {
+  background: var(--chu-y-nhat);
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+}
+
+.rank {
+  flex: none;
+  width: 32px;
+  font: var(--chu-20);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.who strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score {
+  flex: none;
+  font: var(--chu-20);
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.muted {
+  margin: 0;
+  color: var(--chu-phu);
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  color: var(--nguy-hiem);
+  text-align: center;
+}
+
+/* Bốn tab thời gian: màn hẹp xuống hai hàng. */
+.wrap {
+  flex-wrap: wrap;
+}
+
+.wrap > .tab {
+  flex: 1 1 calc(25% - var(--kc-8));
+  min-width: 96px;
+}
+
+/* Ba dòng đầu cao hơn một chút, có huy hiệu thay số thứ tự. */
+.top {
+  min-height: 72px;
+  background: var(--nen-chinh);
+}
+
+/* Dòng của người đang xem: nền vàng nhạt, viền dày hơn. */
+.mine {
+  border: var(--vien-day);
+  background: var(--chu-y-nhat);
+}
+
+/* Dòng "Bạn": dính ở đáy khung cuộn, luôn thấy hạng của mình dù đang xem tới đâu trong bảng. */
+.pinned {
+  position: sticky;
+  bottom: calc(-1 * var(--kc-24));
+  z-index: 1;
+  box-shadow: var(--bong-khoi);
+}
+
+@media (max-width: 479px) {
+  .pinned {
+    bottom: calc(-1 * var(--kc-16));
+  }
+}
+
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.top .rank {
+  width: 48px;
+}
+
+.nameLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kc-4) var(--kc-8);
+  min-width: 0;
+}
+
+.you {
+  flex: none;
+  padding: 0 var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nhan);
+  color: var(--nen-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.honor {
+  flex: none;
+  padding: 0 var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.noScore {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--kc-8);
+  padding: var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  text-align: center;
+}
+
+.noScore p {
+  margin: 0;
+}
+
+/* Điểm và tiền thưởng dự kiến xếp dọc ở cuối dòng. */
+.scoreBox {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.prize {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Dòng tóm tắt tiền thưởng phía trên bảng, bấm để mở trang thi đua. */
+.prizeNote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y-nhat);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}

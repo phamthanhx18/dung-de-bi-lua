@@ -1,0 +1,128 @@
+/* Thẻ đẩy thời gian: nền xanh mực đặc, chữ ngà, viền đen chì 3px, bóng khối 4px. Không bao giờ dùng màu đỏ. */
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--kc-8) var(--kc-16) var(--kc-8) var(--kc-8);
+  border: 3px solid var(--den-chi-dam);
+  border-radius: var(--bo-vua);
+  background: var(--xanh-muc-chuan);
+  box-shadow: var(--bong-khoi);
+  color: var(--nga-sang);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sleep {
+  background: var(--xanh-muc-toi);
+}
+
+/* Còn người đang chờ mà giờ tua tới vượt hạn: viền vàng đèn (bóng vẫn đen chì để giữ khối). */
+.urgent {
+  border-color: var(--vang-den-chuan);
+}
+
+.card:hover:not(:disabled) {
+  background: var(--xanh-muc-sang);
+}
+
+.sleep:hover:not(:disabled) {
+  background: var(--xanh-muc-chuan);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--vang-den-chuan);
+  outline-offset: 3px;
+}
+
+.card:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.card:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.badge {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.track {
+  fill: none;
+  stroke: var(--nga-sang);
+  stroke-opacity: 0.2;
+  stroke-width: 2;
+}
+
+.fill {
+  fill: none;
+  stroke: var(--vang-den-chuan);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  font: 700 20px/24px var(--font-tieu-de);
+  overflow-wrap: break-word;
+}
+
+.caption {
+  font: var(--chu-14);
+  overflow-wrap: break-word;
+}
+
+.key {
+  flex: none;
+  padding: 0 var(--kc-4);
+  border: 1px solid var(--nga-sang);
+  border-radius: 4px;
+  font: var(--chu-12);
+  opacity: 0.8;
+}
+
+/* Hết tình huống đang mở: nhấp nhẹ một lần để gợi ý bước kế. */
+.pulse {
+  animation: nudge 600ms ease-in-out 1;
+}
+
+@keyframes nudge {
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
+
+/* Màn cảm ứng không có bàn phím: bỏ nhãn phím tắt. */
+@media (hover: none) {
+  .key {
+    display: none;
+  }
+}

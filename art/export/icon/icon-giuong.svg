@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-giuong">
+	<g>
+		<rect fill="none" width="48" height="48"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="7" y1="12" x2="7" y2="39"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="7" y1="32" x2="41" y2="32"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="41" y1="24" x2="41" y2="39"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="
+			M11,26v-3c0-1.1,0.9-2,2-2h7c1.1,0,2,0.9,2,2v3c0,1.1-0.9,2-2,2h-7C11.9,28,11,27.1,11,26z"/>
+		
+			<line fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" x1="26" y1="24" x2="41" y2="24"/>
+	</g>
+</g>
+</svg>

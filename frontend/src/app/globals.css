@@ -1,0 +1,116 @@
+@import "../styles/palette.generated.css";
+
+/*
+ * Token theo hệ thống thiết kế "Đừng Để Bị Lừa" (tên token giữ nguyên như trong bản thiết kế).
+ * Giá trị màu luôn lấy từ biến sinh ra từ design/palette.json; không viết mã màu trực tiếp
+ * ở bất kỳ đâu trong frontend.
+ *
+ * Quy tắc màu:
+ * - Đỏ (nguy-hiem) chỉ dùng cho mất tiền, cảnh báo và kẻ lừa đã bị lộ.
+ * - Lá cây (an-toan) chỉ làm mảng màu, không làm màu chữ và không đặt chữ lên trên.
+ * - Chữ đỏ luôn đặt trên nen-chinh; chữ trên nền đỏ luôn là nen-chinh.
+ */
+:root {
+  /* Nền */
+  --nen-chinh: var(--nga-sang);
+  --nen-phu: var(--nga-chuan);
+  --nen-chim: var(--nga-toi);
+  /* Chữ và viền */
+  --chu-chinh: var(--den-chi-dam);
+  --chu-phu: var(--den-chi-chuan);
+  --chu-mo: var(--den-chi-sang);
+  --vien: var(--vien-chuan-mau);
+  /* Nhấn */
+  --nhan: var(--xanh-muc-chuan);
+  --nhan-hover: var(--xanh-muc-sang);
+  --nhan-toi: var(--xanh-muc-toi);
+  /* Trạng thái */
+  --nguy-hiem: var(--vai-tro-nguy-hiem);
+  --nguy-hiem-nhat: var(--do-sang);
+  --an-toan: var(--la-cay-chuan);
+  --chu-y: var(--vang-den-chuan);
+  --chu-y-nhat: var(--vang-den-sang);
+  --nen-avatar: var(--vai-tro-nen-avatar);
+
+  /* Khoảng cách, thang 4px */
+  --kc-4: 4px;
+  --kc-8: 8px;
+  --kc-12: 12px;
+  --kc-16: 16px;
+  --kc-24: 24px;
+  --kc-32: 32px;
+
+  /* Viền, bo góc, bóng khối */
+  --vien-day: var(--vien-chuan-do-day) solid var(--vien);
+  --vien-mong: 3px solid var(--vien);
+  --vien-ke: 3px solid var(--nen-chim);
+  --bo-lon: 24px;
+  --bo-vua: 16px;
+  --bong-khoi: 4px 4px 0 var(--vien);
+
+  /* Chữ */
+  --font-noi-dung: var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --font-tieu-de: var(--font-baloo-2), var(--font-be-vietnam-pro), system-ui, sans-serif;
+  --chu-12: 400 12px/16px var(--font-noi-dung);
+  --chu-14: 400 14px/21px var(--font-noi-dung);
+  --chu-16: 600 16px/24px var(--font-noi-dung);
+  --chu-20: 700 20px/24px var(--font-tieu-de);
+  --chu-32: 700 32px/32px var(--font-tieu-de);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* Màu nền trong lúc cảnh phòng trọ 3D đang tải (hoặc khi máy không có WebGL). */
+  background: var(--nhan-toi);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font: var(--chu-20);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--nhan-hover);
+  outline-offset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

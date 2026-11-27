@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 800 1100" enable-background="new 0 0 800 1100" xml:space="preserve">
+<g id="khung-bien-nhan-dat-coc">
+	<g id="o_trong">
+		
+			<rect id="o_tieu_de" x="120" y="100" fill="none" width="560" height="110"/>
+		
+			<rect id="o_than" x="100" y="280" fill="none" width="600" height="330"/>
+		<rect id="o_so_tien" x="118" y="654" fill="none" width="564" height="82"/>
+		<rect id="o_chu_ky_1" x="100" y="800" fill="none" width="250" height="150"/>
+		<rect id="o_chu_ky_2" x="450" y="800" fill="none" width="250" height="150"/>
+		
+			<rect id="o_con_dau" x="503" y="808" fill="none" width="144" height="144"/>
+	</g>
+	<g id="khung">
+		
+			<path id="vien_ngoai" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M40,1036V64c0-13.2,10.8-24,24-24h672c13.2,0,24,10.8,24,24v972c0,13.2-10.8,24-24,24H64C50.8,1060,40,1049.2,40,1036z"/>
+		
+			<path id="vien_trong" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M58,1030V70c0-6.6,5.4-12,12-12h660c6.6,0,12,5.4,12,12v960c0,6.6-5.4,12-12,12H70C63.4,1042,58,1036.6,58,1030z"/>
+		
+			<line id="hoa_tiet" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="290" y1="240" x2="376" y2="240"/>
+		
+			<line id="hoa_tiet" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="424" y1="240" x2="510" y2="240"/>
+		<polygon id="hinh_thoi" fill="currentColor" points="400,227 410,240 400,253 390,240 		"/>
+		
+			<path id="khung_so_tien" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M100,732v-74c0-9.9,8.1-18,18-18h564c9.9,0,18,8.1,18,18v74c0,9.9-8.1,18-18,18H118C108.1,750,100,741.9,100,732z"/>
+		
+			<line id="dong_ky" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="110" y1="962" x2="340" y2="962"/>
+		
+			<line id="dong_ky" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="460" y1="962" x2="690" y2="962"/>
+		
+			<circle id="khung_con_dau" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="10,9" cx="575" cy="880" r="72"/>
+	</g>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+{
+  "_ghi_chu": "Câu trêu dự phòng (đúng 4 câu, tối đa 25 từ, trêu hành động, không chê con người) và dòng nghiêm túc cố định cho từng danh hiệu. Dùng khi AI lỗi hoặc câu AI viết vi phạm luật.",
+  "danh_hieu": {
+    "SHARP_EYE": {
+      "cau_treu_du_phong": [
+        "Kẻ lừa hôm nay chắc đang ngồi xem lại kịch bản, vì bạn soi kỹ hơn cả cô Sáu soi đồng hồ điện.",
+        "Kiểm chứng xong mới quyết, kiểu này kẻ lừa phải đổi nghề sang bán trà đá thôi.",
+        "Bạn hỏi ngược một câu mà đối phương đứng hình, chắc họ đang tìm lại mật khẩu của chính mình.",
+        "Nhanh, gọn, có bằng chứng hẳn hoi; điện thoại của bạn chắc tự hào lắm."
+      ],
+      "loi_nghiem_tuc": "Ngoài đời cũng vậy: thấy lạ thì dừng lại, tự kiểm chứng qua một kênh bạn tự tìm, rồi mới quyết."
+    },
+    "CLEAR_HEADED": {
+      "cau_treu_du_phong": [
+        "Không vội, không hoảng, chỉ hơi chậm một nhịp; kẻ lừa vẫn ra về tay trắng.",
+        "Bạn cầm máy bình tĩnh như đang chờ xe buýt, và cái bình tĩnh đó cứu cả ví lẫn tiền trọ.",
+        "Kiểm chứng hơi lâu một chút, nhưng chậm mà chắc vẫn hơn nhanh mà mất tiền.",
+        "Bạn để thời gian trôi hơi nhiều, nhưng không để đồng nào trôi theo."
+      ],
+      "loi_nghiem_tuc": "Giữ thói quen này ngoài đời: mọi yêu cầu chuyển tiền, đưa mã hay bấm link đều đáng một lần kiểm chứng."
+    },
+    "CLOSE_CALL": {
+      "cau_treu_du_phong": [
+        "Bạn chọn đúng, nhưng theo kiểu nhắm mắt ném phi tiêu mà vẫn trúng hồng tâm.",
+        "Quyết định thì ổn, còn bằng chứng thì để quên đâu đó dưới gầm giường.",
+        "Lần này may mắn đứng về phía bạn; lần sau rủ thêm bằng chứng đi cùng nhé.",
+        "Bạn thoát trong gang tấc, nhanh như lúc chạy kịp chuyến xe cuối ngày."
+      ],
+      "loi_nghiem_tuc": "Suýt dính không phải lỗi của bạn: kẻ lừa được luyện để đánh lừa. Ngoài đời, nếu lỡ chuyển tiền hay đưa mã, hãy gọi ngay số hotline in trên thẻ để ngân hàng khóa giao dịch, rồi trình báo cơ quan công an gần nhất."
+    },
+    "VICTIM": {
+      "cau_treu_du_phong": [
+        "Bạn chuyển khoản nhanh hơn cả lúc đặt trà sữa, và kẻ lừa rất cảm ơn tốc độ đó.",
+        "Nút Xác nhận hôm nay bị bấm hơi nhiệt tình; lần sau để nó nghỉ một nhịp.",
+        "Kẻ lừa vừa có một ngày làm việc suôn sẻ, nhờ một cú bấm rất hào phóng.",
+        "Bạn tin người hơi sớm một bước; hôm nay bước đó tốn tiền thật."
+      ],
+      "loi_nghiem_tuc": "Bị lừa không phải lỗi của bạn: kẻ lừa làm việc này hằng ngày. Ngoài đời, việc cần làm ngay là gọi số hotline in trên thẻ để ngân hàng khóa giao dịch, rồi trình báo cơ quan công an gần nhất kèm ảnh chụp tin nhắn."
+    },
+    "BROKE": {
+      "cau_treu_du_phong": [
+        "Không ai lừa bạn cả; chỉ là ví và kế hoạch đi hai đường khác nhau.",
+        "Bạn chi tiêu rất tự tin, chỉ quên mất tiền trọ cũng là một khoản chi.",
+        "Kẻ lừa hôm nay thất nghiệp, nhưng tiền trọ thì vẫn thiếu một chút.",
+        "Bạn giữ ví khỏi kẻ lừa rất giỏi, chỉ chưa giữ được khỏi chính mình."
+      ],
+      "loi_nghiem_tuc": "Trước mỗi lần chuyển khoản, nhẩm lại khoản phải giữ lại cho tiền trọ và những việc bắt buộc trong tháng."
+    },
+    "PARANOID": {
+      "cau_treu_du_phong": [
+        "Bạn nghi cả người nhắn tin hỏi thăm; chắc cái bóng của bạn cũng phải trình giấy tờ.",
+        "Cẩn thận tới mức người thật cũng phải gửi kèm sao kê mới được tin.",
+        "Bạn chặn nhanh hơn cả lúc tắt chuông báo thức, kể cả với người quen.",
+        "Kẻ lừa không qua được cửa nhà bạn, và người thật cũng đứng ngoài luôn."
+      ],
+      "loi_nghiem_tuc": "Cẩn thận là tốt, nhưng nghi oan người thật cũng có giá. Kiểm chứng trước, rồi hãy kết luận."
+    }
+  }
+}

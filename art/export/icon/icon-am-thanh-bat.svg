@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 48 48" enable-background="new 0 0 48 48" xml:space="preserve">
+<g id="icon-am-thanh-bat">
+	<rect fill="none" width="48" height="48"/>
+	<g>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M7,19h8l10-9v28l-10-9H7
+			V19z"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M31,18
+			c3.31,2.92,3.63,7.98,0.71,11.29C31.49,29.54,31.25,29.78,31,30"/>
+		<path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M35,13
+			c6.08,4.78,7.12,13.59,2.34,19.66C36.66,33.53,35.87,34.32,35,35"/>
+	</g>
+</g>
+</svg>

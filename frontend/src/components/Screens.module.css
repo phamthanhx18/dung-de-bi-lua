@@ -1,0 +1,347 @@
+/* Thẻ lớn của các màn toàn trang: viền 6px, bo 24px, bóng khối, đè lên cảnh 3D. */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kc-16);
+  width: min(420px, 100%);
+  max-height: 100%;
+  padding: var(--kc-24);
+  overflow-y: auto;
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  text-align: center;
+}
+
+.wide {
+  width: min(720px, 100%);
+}
+
+.logo {
+  width: 260px;
+  max-width: 80%;
+  height: auto;
+}
+
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-4);
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.guide li {
+  display: flex;
+  gap: var(--kc-12);
+}
+
+.guide li > span:first-child {
+  flex: none;
+}
+
+.dayPicker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  width: 100%;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kc-8);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kc-4);
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  box-shadow: var(--bong-khoi);
+  font: var(--chu-16);
+}
+
+.day:hover:not(:disabled) {
+  background: var(--chu-y-nhat);
+}
+
+.dayActive {
+  background: var(--chu-y-nhat);
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.day:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kc-16);
+  width: 100%;
+  padding-right: var(--kc-4);
+}
+
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kc-8);
+  min-width: 0;
+  padding: var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  box-shadow: var(--bong-khoi);
+  font: var(--chu-16);
+}
+
+.character img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nen-avatar);
+  object-fit: cover;
+}
+
+.character:hover:not(:disabled) {
+  background: var(--chu-y-nhat);
+}
+
+.character:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.character:disabled {
+  background: var(--nen-chim);
+  box-shadow: none;
+  color: var(--chu-phu);
+}
+
+.character:disabled img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kc-12);
+  width: 100%;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+}
+
+.amount {
+  font: var(--chu-20);
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  width: 100%;
+  padding: var(--kc-8) var(--kc-16);
+  border-radius: var(--bo-vua);
+  background: var(--nguy-hiem);
+  color: var(--nen-chinh);
+}
+
+@media (max-width: 599px) {
+  .card {
+    padding: var(--kc-16);
+  }
+
+  .day {
+    padding: var(--kc-8) var(--kc-4);
+  }
+
+  .day .caption {
+    font: var(--chu-12);
+  }
+
+  .characters {
+    grid-template-columns: 1fr;
+  }
+
+  .character {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .character img {
+    width: 64px;
+  }
+
+  .figures {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Chọn chế độ chơi ở trang chủ: hai thẻ, thẻ đang chọn nền vàng nhạt và lún xuống. */
+.modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--kc-12);
+  width: 100%;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  box-shadow: var(--bong-khoi);
+  font: var(--chu-14);
+  text-align: left;
+}
+
+.mode strong {
+  font: var(--chu-16);
+  font-weight: 600;
+}
+
+.mode:hover {
+  background: var(--chu-y-nhat);
+}
+
+.modeActive {
+  background: var(--chu-y-nhat);
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+@media (max-width: 599px) {
+  .modes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ô biệt danh ở trang chủ: nhãn, ô nhập viền 3px cao 48px, dòng nhắc bên dưới. */
+.nickname {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  width: 100%;
+  text-align: left;
+}
+
+.nicknameLabel {
+  font: var(--chu-16);
+}
+
+.nicknameInput {
+  height: 48px;
+  padding: 0 var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  font: var(--chu-16);
+}
+
+.nicknameInput::placeholder {
+  color: var(--chu-mo);
+  font-weight: 400;
+}
+
+.nicknameError {
+  color: var(--nguy-hiem);
+  font: var(--chu-12);
+}
+
+/* Ván đang dở: nút Tiếp tục và một dòng nhân vật, ngày, giờ. */
+.resume {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--kc-4);
+  text-align: center;
+}
+
+
+
+/*
+ * Trang chủ trên màn thấp (laptop 768–900px): giữ nguyên bố cục và nội dung, chỉ thu khoảng trống để vừa một màn
+ * hình, không phải cuộn.
+ */
+@media (min-width: 600px) and (max-height: 900px) {
+  .home {
+    width: min(480px, 100%);
+    gap: var(--kc-12);
+    padding: var(--kc-16) var(--kc-24);
+  }
+
+  .home .logo {
+    width: 200px;
+  }
+
+  .home > p {
+    margin: 0;
+  }
+
+  .home .mode {
+    padding: var(--kc-8) var(--kc-12);
+  }
+
+  .home > button {
+    min-height: 48px;
+  }
+}
+
+/* Trang chủ rộng hơn các màn khác để chữ ít xuống dòng, vừa một màn hình. */
+.home {
+  width: min(600px, 100%);
+}
+
+/* Ba nút phụ (Hướng dẫn, Bảng xếp hạng, Chương trình thi đua) cùng một hàng. */
+.homeLinks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--kc-8);
+  width: 100%;
+}
+
+.homeLinks > button {
+  min-width: 0;
+  padding-inline: var(--kc-8);
+}
+
+@media (max-width: 479px) {
+  .homeLinks > button {
+    font: var(--chu-14);
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="lua_x5F_cskh" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 512 512">
+  <!-- Generator: Adobe Illustrator 29.5.1, SVG Export Plug-In . SVG Version: 2.1.0 Build 141)  -->
+  <g id="lua_x5F_cskh1" data-name="lua_x5F_cskh">
+    <g id="nen">
+      <circle cx="256" cy="256" r="237" fill="#f2e8d5" stroke="#1e1b18" stroke-width="6"/>
+    </g>
+    <g id="hinh">
+      <path d="M126,262c0-222,260-222,260,0" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/>
+      <path d="M256,104l116,42v112c0,82-60,134-116,158-56-24-116-76-116-158v-112l116-42Z" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M256,186l15,38,41,2-32,26,11,40-35-22-35,22,11-40-32-26,41-2,15-38Z" fill="#f2e8d5" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <rect x="104" y="226" width="46" height="84" rx="18" ry="18" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <rect x="362" y="226" width="46" height="84" rx="18" ry="18" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M126,306c2.67,46.67,27.33,74,74,82" fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="10"/>
+      <ellipse cx="210" cy="388" rx="16" ry="12" fill="#1e1b18" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+    </g>
+    <g id="dauhieu">
+      <path d="M350,326c36-10,60,20,52,50-4,32-38,42-62,32-26-10-28-44-18-62,6-12,16-17,28-20Z" fill="#1f3a8a" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+      <path d="M340,366l16,18,28-36" fill="none" stroke="#f2e8d5" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+    </g>
+  </g>
+</svg>

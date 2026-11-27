@@ -1,0 +1,762 @@
+/*
+ * Lớp HTML đè lên cảnh 3D. Màn hình rộng: chỉ số 317px bên trái, lớp phủ đang mở ở giữa,
+ * nút thay thế cho vật thể 285px bên phải. Chỗ trống để lọt chuột xuống cảnh 3D.
+ */
+.stage,
+.cover {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100dvh;
+  padding: var(--kc-32);
+  pointer-events: none;
+}
+
+.stage > *,
+.cover > * {
+  pointer-events: auto;
+}
+
+.cover {
+  align-items: center;
+  justify-content: center;
+}
+
+/* Màn thấp: lề dọc mỏng để thẻ toàn trang (trang chủ) đủ chỗ, không phải cuộn. */
+@media (min-width: 1100px) and (max-height: 900px) {
+  .cover {
+    padding-block: var(--kc-12);
+  }
+}
+
+.stage {
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kc-32);
+}
+
+.hud {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: var(--kc-16);
+  width: 317px;
+}
+
+.clock {
+  align-self: flex-start;
+  padding: var(--kc-8) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nhan-toi);
+  box-shadow: var(--bong-khoi);
+  color: var(--nen-chinh);
+}
+
+.center {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-12);
+  min-width: 0;
+  height: 100%;
+  pointer-events: none;
+}
+
+.center > * {
+  pointer-events: auto;
+}
+
+/* Biên bản dài hơn màn hình nên cuộn trong cột giữa. */
+.scroll {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-height: 100%;
+  padding: 0 var(--kc-8) var(--kc-8) 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.dock {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--kc-12);
+  width: 285px;
+  padding-right: var(--kc-4);
+}
+
+/* Điện thoại đang mở chiếm chỗ cột phải, phần giữa để trống cho cảnh 3D. */
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: var(--kc-4);
+}
+
+/* Lúc không mở gì: thông báo tin mới ở trên, thẻ việc tiếp theo ở dưới, giữa là căn phòng. */
+.idle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kc-12);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.idle > * {
+  pointer-events: auto;
+}
+
+/* Thông báo kiểu màn hình khóa: ai nhắn, nhắn gì, bấm để mở. */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  width: min(440px, 100%);
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-day);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  text-align: left;
+  animation: buzz 1.6s ease-in-out infinite;
+}
+
+.alert:hover {
+  background: var(--chu-y-nhat);
+}
+
+.alertText {
+  flex: 1;
+  min-width: 0;
+}
+
+.alertText strong {
+  display: block;
+  font: var(--chu-16);
+}
+
+.alertText span {
+  display: block;
+  overflow: hidden;
+  font: var(--chu-14);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alertOpen {
+  flex: none;
+  padding: var(--kc-4) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nhan);
+  color: var(--nen-chinh);
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+@keyframes buzz {
+  0%,
+  12%,
+  100% {
+    transform: translateX(0);
+  }
+  3%,
+  9% {
+    transform: translateX(-4px);
+  }
+  6% {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert {
+    animation: none;
+  }
+}
+
+/* Thẻ việc tiếp theo: luôn cho người chơi biết bước kế là gì. */
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-12);
+  width: min(440px, 100%);
+  margin-top: auto;
+  padding: var(--kc-12) var(--kc-16) var(--kc-16);
+  border: var(--vien-day);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+}
+
+.guide p {
+  font: var(--chu-16);
+  font-weight: 400;
+}
+
+.guideCaption {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.guideButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-12);
+}
+
+.guideButtons > * {
+  flex: 1;
+}
+
+/* Màn chuyển cảnh khi đi từ nơi này sang nơi khác. */
+.travel {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-8);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+  animation: fade 0.25s ease-out;
+}
+
+.travel strong {
+  font: var(--chu-32);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.mood {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  padding: var(--kc-8) var(--kc-16) var(--kc-8) var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  box-shadow: var(--bong-khoi);
+}
+
+.moodText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  min-width: 0;
+}
+
+.here {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.face {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--nen-avatar);
+  object-fit: cover;
+}
+
+/* Lớp phủ đang mở chiếm phần trên cột giữa; khi cầm máy, hàng nút vật thể nằm dưới cùng. */
+.centerMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-12);
+  width: 100%;
+  min-height: 0;
+  pointer-events: none;
+}
+
+.centerMain > * {
+  pointer-events: auto;
+}
+
+/* Lớp chờ (thông báo, thẻ Việc tiếp theo) phủ cả cột giữa: chỉ các thẻ bên trong nhận chuột, chỗ trống để lọt
+   xuống cảnh 3D. Phải viết sau quy tắc trên, vì .centerMain > * bật lại pointer-events cho cả lớp. */
+.centerMain > .idle {
+  pointer-events: none;
+}
+
+.dockRow {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--kc-8);
+  width: 100%;
+}
+
+.dockRow > * {
+  flex: 0 1 200px;
+}
+
+/* Màn hẹp: máy thu thành nút nổi, bấm là quay lại đúng cuộc đang chat. */
+.phoneBubble {
+  position: fixed;
+  right: var(--kc-16);
+  bottom: 168px;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: var(--kc-8);
+  padding: var(--kc-8) var(--kc-16) var(--kc-8) var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-lon);
+  background: var(--nhan);
+  box-shadow: var(--bong-khoi);
+  color: var(--nen-chinh);
+  font: var(--chu-14);
+  font-weight: 600;
+  text-align: left;
+}
+
+.phoneBubble small {
+  display: block;
+  font: var(--chu-12);
+}
+
+.phoneBubble:hover {
+  background: var(--nhan-hover);
+}
+
+.phoneBubble:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* Màn hình hẹp: chỉ số một hàng phía trên, lớp phủ chiếm phần giữa, nút vật thể một hàng phía dưới. */
+@media (max-width: 1099px) {
+  .stage {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0;
+  }
+
+  .cover {
+    padding: var(--kc-16);
+  }
+
+  .hud {
+    flex-direction: row;
+    align-self: center;
+    gap: var(--kc-8);
+    width: 100%;
+    max-width: 480px;
+    padding: var(--kc-8);
+  }
+
+  .mood {
+    display: none;
+  }
+
+  .center {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .dock {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--kc-4);
+    width: 100%;
+    max-width: 480px;
+    padding: var(--kc-8);
+  }
+
+  .dock > * {
+    flex: 1 1 30%;
+  }
+
+  /* Màn hình hẹp: điện thoại mở thì chiếm trọn phần dưới chỉ số. */
+  .side {
+    flex: 1;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .phoneOpen .center {
+    flex: none;
+    height: auto;
+  }
+
+  /* Màn hẹp không đủ chỗ cho hàng nút cạnh máy: cất máy hoặc dùng lối tắt trong khung chat. */
+  .dockRow {
+    display: none;
+  }
+
+  .phoneBubble {
+    display: flex;
+  }
+
+  .idle {
+    padding: var(--kc-8);
+  }
+}
+
+.error {
+  flex: none;
+  width: 100%;
+  max-width: 480px;
+  padding: var(--kc-8) var(--kc-16);
+  background: var(--nguy-hiem);
+  color: var(--nen-chinh);
+}
+
+/* Thanh tiêu đề cao 64px, viền dưới 3px. */
+.listHeader {
+  display: flex;
+  align-items: center;
+  flex: none;
+  height: 64px;
+  padding: 0 var(--kc-16);
+  border-bottom: var(--vien-mong);
+  background: var(--nhan-toi);
+  color: var(--nen-chinh);
+}
+
+.newBadge {
+  padding: var(--kc-4) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.listFooter {
+  flex: none;
+  padding: var(--kc-12) var(--kc-16) var(--kc-16);
+  border-top: var(--vien-mong);
+  background: var(--nen-phu);
+}
+
+.listHeader h1 {
+  flex: 1;
+}
+
+/* Nút về màn hình chính của điện thoại, góc trái thanh Tin nhắn. */
+.appsButton {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: var(--kc-12);
+  border: var(--vien-mong);
+  border-color: var(--nen-chinh);
+  border-radius: var(--bo-vua);
+  background: transparent;
+  color: var(--nen-chinh);
+  cursor: pointer;
+}
+
+/* Thông báo chúc mừng: thẻ lớn giữa phía trên màn hình, bật lên rồi tự tắt. Bấm để tắt sớm. */
+.cheer {
+  position: fixed;
+  top: var(--kc-32);
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--kc-16);
+  width: min(520px, calc(100vw - 2 * var(--kc-16)));
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--chu-y-nhat);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  text-align: left;
+  transform: translateX(-50%);
+  animation: cheer 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.cheerBadge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: var(--vien-mong);
+  border-radius: 50%;
+  background: var(--an-toan);
+  color: var(--chu-chinh);
+}
+
+.cheerText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--kc-4);
+  min-width: 0;
+}
+
+.cheerText strong {
+  font: var(--chu-20);
+}
+
+.cheerText span {
+  font: var(--chu-14);
+}
+
+/* Bộ đếm trung tính thay cho số điểm: chỉ đếm số việc đã có bằng chứng, không cộng trừ điểm trong ván. */
+.cheerCount {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cheerCount strong {
+  font: var(--chu-32);
+}
+
+.cheerCount small {
+  font: var(--chu-12);
+}
+
+@keyframes cheer {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-24px) scale(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheer {
+    animation: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .cheer {
+    top: var(--kc-8);
+    gap: var(--kc-8);
+  }
+
+  .cheerPoints {
+    font: var(--chu-20);
+  }
+}
+
+/* Đồng hồ và nút tạm dừng nằm cùng một hàng. */
+.clockRow {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+}
+
+.pauseButton {
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.pauseButton:hover {
+  background: var(--chu-y-nhat);
+}
+
+.pauseButton:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* Còn 60 phút tới hạn mà chưa đóng trọ: cảnh báo đỏ. */
+.rentWarning {
+  padding: var(--kc-8) var(--kc-12);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nguy-hiem);
+  color: var(--nen-chinh);
+  font: var(--chu-14);
+  font-weight: 600;
+}
+
+/* Menu tạm dừng phủ kín màn; nền tối mờ để cảnh 3D lùi lại phía sau. */
+/* Tạm dừng: phủ kín cảnh 3D, điện thoại và các thẻ; chỉ còn bảng tạm dừng đọc và bấm được. */
+.pauseLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--kc-16);
+}
+
+.pauseLayer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nhan-toi);
+  opacity: 0.94;
+}
+
+.pauseLayer > * {
+  position: relative;
+}
+
+.pauseCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kc-16);
+  width: min(360px, 100%);
+  padding: var(--kc-24);
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  text-align: center;
+}
+
+.pauseCard > button {
+  width: 100%;
+}
+
+/* Màn hẹp: đồng hồ luôn hiện, một hàng trên cùng phía trên số dư. */
+@media (max-width: 1099px) {
+  .hud {
+    flex-wrap: wrap;
+  }
+
+  .clockRow {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .rentWarning {
+    width: 100%;
+  }
+}
+
+/* Chuyển cảnh khi bấm Chờ: cảnh 3D vẫn hiện phía sau (kim đồng hồ quay, trời đổi), thẻ chú thích ở dưới. */
+.lapse {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--kc-32) var(--kc-16);
+  cursor: pointer;
+}
+
+.lapseCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--kc-4);
+  width: min(420px, 100%);
+  padding: var(--kc-16) var(--kc-24);
+  border: var(--vien-day);
+  border-radius: var(--bo-lon);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  text-align: center;
+  animation: rise 0.3s ease-out;
+}
+
+.lapseCard strong {
+  font: var(--chu-20);
+}
+
+.lapseCard small {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+}
+
+.lapseTime {
+  font: var(--chu-32);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lapseCard,
+  .travel {
+    animation: none;
+  }
+}
+
+/* Thẻ chờ: cụm riêng cuối cột nút, cách các nút vật thể một khoảng rõ. */
+.waitSlot {
+  margin-top: var(--kc-24);
+}
+
+/* Đang cầm máy: thẻ chờ nằm riêng dưới hàng nút, rộng chừng hai nút. */
+.waitRow {
+  flex: none;
+  width: min(416px, 100%);
+  margin: var(--kc-16) auto 0;
+}
+
+.lapseNarration {
+  font-style: italic;
+}
+
+@media (max-width: 1099px) {
+  /* Màn hẹp: thẻ chờ chiếm trọn hàng cuối, ngay vùng ngón cái. */
+  .dock > .waitSlot {
+    flex: 1 1 100%;
+    order: 99;
+    margin-top: var(--kc-12);
+  }
+
+  .waitRow {
+    display: none;
+  }
+}
+
+/* Tạm dừng: làm mờ hẳn màn chơi phía sau để không đọc được tin nhắn, số tài khoản trong lúc dừng. */
+.pausedLayer::before {
+  opacity: 0.85;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}

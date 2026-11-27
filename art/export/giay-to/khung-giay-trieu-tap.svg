@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 800 1100" enable-background="new 0 0 800 1100" xml:space="preserve">
+<g id="khung-giay-trieu-tap">
+	<g id="o_trong">
+		<rect id="o_dau_trang_trai" x="90" y="90" fill="none" width="280" height="96"/>
+		<rect id="o_dau_trang_phai" x="420" y="90" fill="none" width="290" height="96"/>
+		<rect id="o_so_hieu" x="90" y="214" fill="none" width="280" height="36"/>
+		
+			<rect id="o_tieu_de" x="100" y="290" fill="none" width="600" height="100"/>
+		
+			<rect id="o_than" x="90" y="440" fill="none" width="620" height="360"/>
+		<rect id="o_noi_nhan" x="90" y="840" fill="none" width="250" height="170"/>
+		
+			<rect id="o_chu_ky" x="430" y="830" fill="none" width="280" height="160"/>
+		
+			<rect id="o_con_dau" x="392" y="837" fill="none" width="156" height="156"/>
+	</g>
+	<g id="khung">
+		
+			<path id="vien_ngoai" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="
+			M40,1036V64c0-13.2,10.8-24,24-24h672c13.2,0,24,10.8,24,24v972c0,13.2-10.8,24-24,24H64C50.8,1060,40,1049.2,40,1036z"/>
+		
+			<polyline id="ke_goc" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+			100,66 66,66 66,100 		"/>
+		
+			<polyline id="ke_goc" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+			700,66 734,66 734,100 		"/>
+		
+			<polyline id="ke_goc" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+			100,1034 66,1034 66,1000 		"/>
+		
+			<polyline id="ke_goc" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" points="
+			700,1034 734,1034 734,1000 		"/>
+		
+			<line id="ke_dau_trang" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="170" y1="198" x2="290" y2="198"/>
+		
+			<line id="ke_dau_trang" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="495" y1="198" x2="635" y2="198"/>
+		
+			<line id="ke_tieu_de" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="270" y1="412" x2="530" y2="412"/>
+		
+			<line id="dong_ky" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" x1="450" y1="1000" x2="700" y2="1000"/>
+		
+			<circle id="khung_con_dau" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-dasharray="10,9" cx="470" cy="915" r="78"/>
+	</g>
+</g>
+</svg>

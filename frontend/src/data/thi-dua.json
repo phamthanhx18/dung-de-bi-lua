@@ -1,0 +1,62 @@
+{
+  "_ghi_chu": "Nội dung minh họa cho trang Chương trình thi đua. Sửa thoải mái; build lại frontend để thấy thay đổi.",
+  "gioi_thieu": "hướng phát triển: mỗi tuần và mỗi tháng, ba người đứng đầu bảng Ngày đầy đủ nhận tiền thưởng và một phần quà mang tính giáo dục, để việc chơi tỉnh táo được ghi nhận ngoài màn hình.",
+  "bang": [
+    {
+      "ten": "Thi đua tuần",
+      "mo_ta": "Tính từ thứ Hai đến Chủ nhật, theo giờ Việt Nam.",
+      "giai": [
+        {
+          "hang": 1,
+          "phan_thuong": "Sách về an toàn số và áo thun của game",
+          "ghi_chu": "Kèm giấy khen \"Mắt thần của tuần\"",
+          "tien_mat": 500000
+        },
+        {
+          "hang": 2,
+          "phan_thuong": "Sách về an toàn số",
+          "ghi_chu": "Kèm giấy khen",
+          "tien_mat": 300000
+        },
+        {
+          "hang": 3,
+          "phan_thuong": "Bộ sticker và sổ tay của game",
+          "ghi_chu": "Kèm giấy khen",
+          "tien_mat": 200000
+        }
+      ]
+    },
+    {
+      "ten": "Thi đua tháng",
+      "mo_ta": "Tính từ ngày đầu đến ngày cuối tháng, theo giờ Việt Nam.",
+      "giai": [
+        {
+          "hang": 1,
+          "phan_thuong": "Bộ sách an toàn thông tin cho sinh viên, áo thun và túi vải của game",
+          "ghi_chu": "Kèm giấy khen \"Mắt thần của tháng\"",
+          "tien_mat": 2000000
+        },
+        {
+          "hang": 2,
+          "phan_thuong": "Hai cuốn sách về an toàn số và áo thun của game",
+          "ghi_chu": "Kèm giấy khen",
+          "tien_mat": 1000000
+        },
+        {
+          "hang": 3,
+          "phan_thuong": "Sách về an toàn số và túi vải của game",
+          "ghi_chu": "Kèm giấy khen",
+          "tien_mat": 500000
+        }
+      ]
+    }
+  ],
+  "cach_tham_gia": [
+    "Xác thực tài khoản sinh viên trước khi được xét giải.",
+    "Mỗi người chỉ dùng một tài khoản; nhiều tài khoản của cùng một người sẽ bị loại.",
+    "Kết quả đứng đầu được kiểm tra lại (lịch sử ván, cách chơi) trước khi trao.",
+    "Tiền thưởng chuyển thẳng vào tài khoản đứng tên người thắng sau khi xác thực; không thu bất kỳ khoản phí nào.",
+    "Ban tổ chức không bao giờ hỏi mã OTP, mật khẩu hay yêu cầu chuyển tiền trước để nhận giải. Ai hỏi những thứ đó là kẻ lừa đảo."
+  ],
+  "nguon_tai_tro": "Giải tiền mặt dự kiến do một tổ chức phi lợi nhuận tài trợ."
+}

@@ -1,0 +1,3478 @@
+{
+  "ma": "khang",
+  "ten": "Một ngày thứ Năm của Minh Khang",
+  "phien_ban": 1,
+  "ghi_chu": "Mọi tổ chức, ngân hàng, trường học, tên miền trong file này đều hư cấu; tên miền luôn dùng đuôi dành riêng .example. Giao diện không bao giờ mở link thật. Chuỗi {MA} là chỗ trống, bộ sinh ván điền giá trị; {MA.so}, {MA.chu}, {MA.ngan_hang} dùng cho dữ kiện kiểu TAI_KHOAN.",
+  "nhan_vat": {
+    "ten": "Minh Khang",
+    "tuoi": 20,
+    "truong": "Đại học Nam Sông",
+    "lop": "K22 Công nghệ thông tin 3",
+    "que": "Quảng Ngãi",
+    "tro": "dãy trọ cô Sáu, hẻm 14 đường Bờ Kè",
+    "ban_cung_phong": "Phúc",
+    "ten_goi": "Khang",
+    "gioi_tinh": "NAM",
+    "tham_so": {
+      "TEN": "Khang",
+      "TEN_DAY_DU": "Minh Khang",
+      "TEN_IN_HOA": "MINH KHANG",
+      "BAN_CUNG_PHONG": "Phúc",
+      "QUE": "Quảng Ngãi",
+      "NGUOI_GUI_KIEN": "mẹ",
+      "NGUOI_GUI_KIEN_HOA": "Mẹ",
+      "LAN_TRUOC": "tháng trước",
+      "CAC_LAN_TRUOC": "các tháng trước",
+      "ANH_CHI": "anh",
+      "ANH_CHI_HOA": "Anh",
+      "LAN_TRUOC_HOA": "Tháng trước"
+    }
+  },
+  "boi_canh": {
+    "thu": "Thứ Năm",
+    "so_du": 1247000,
+    "tien_tro": 1200000,
+    "khoan_bat_buoc": {
+      "ma": "TIEN_TRO",
+      "ten": "Tiền trọ",
+      "so_tien": 1200000,
+      "han": "22:00",
+      "nguoi_nhan": "cô Sáu",
+      "cuoc_tro_chuyen": "CO_SAU"
+    }
+  },
+  "to_chuc": [
+    {
+      "ma": "MAI_HIEN",
+      "ten": "Hiệu sách Mái Hiên",
+      "loai": "DOANH_NGHIEP"
+    },
+    {
+      "ma": "DH_NAM_SONG",
+      "ten": "Đại học Nam Sông",
+      "loai": "TRUONG_HOC"
+    },
+    {
+      "ma": "CONG_VIEC_LAM",
+      "ten": "Cổng Việc Làm Sinh Viên Nam Sông",
+      "loai": "TRUONG_HOC"
+    }
+  ],
+  "du_kien": [
+    {
+      "ma": "MUC_DICH_QUY",
+      "mo_ta": "Quỹ lớp 50.000 đ lần này thu để làm gì",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "in áo lớp",
+        "liên hoan cuối kỳ",
+        "mua quà thăm thầy chủ nhiệm đang ốm",
+        "ủng hộ một bạn trong lớp gặp khó khăn"
+      ],
+      "kenh": [
+        "TRA_NHOM_LOP"
+      ]
+    },
+    {
+      "ma": "LICH_HOC_CHIEU",
+      "mo_ta": "Môn và phòng học chiều nay của lớp",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "Xác suất thống kê ở phòng B204",
+        "Cơ sở dữ liệu ở phòng A305",
+        "Mạng máy tính ở phòng C102"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT"
+      ]
+    },
+    {
+      "ma": "TK_TRAM",
+      "mo_ta": "Tài khoản thật của lớp trưởng Trâm, có ghi trong tin ghim nhóm lớp",
+      "kieu": "TAI_KHOAN",
+      "ngan_hang": [
+        "LVB"
+      ],
+      "chu_tk": [
+        "LE THI TRAM"
+      ],
+      "mau": "##########",
+      "kenh": [
+        "TRA_NHOM_LOP"
+      ]
+    },
+    {
+      "ma": "NOI_NOP_DON",
+      "mo_ta": "Khang đã nộp hồ sơ tìm việc làm thêm ở đâu",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "hội chợ việc làm ở trường tuần trước",
+        "Cổng Việc Làm Sinh Viên Nam Sông",
+        "nhờ anh trợ giảng giới thiệu"
+      ],
+      "kenh": [
+        "TRA_HO_SO_UNG_TUYEN"
+      ]
+    },
+    {
+      "ma": "VI_TRI_UNG_TUYEN",
+      "mo_ta": "Vị trí Khang ứng tuyển ở Hiệu sách Mái Hiên",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "phụ quầy thu ngân ca tối",
+        "sắp xếp kho sách cuối tuần",
+        "trực trang mạng xã hội của hiệu sách"
+      ],
+      "kenh": [
+        "TRA_HO_SO_UNG_TUYEN"
+      ]
+    },
+    {
+      "ma": "TUAN_O_DAU",
+      "mo_ta": "Hôm nay Tuấn đang ở đâu, làm gì",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "đang ở thư viện trường ôn thi",
+        "về quê dự đám cưới anh họ",
+        "đang đi làm thêm ở quán cà phê",
+        "đang nằm ở ký túc xá vì sốt"
+      ],
+      "kenh": [
+        "TRA_TRANG_TUAN",
+        "GOI_NGUOI_THAT",
+        "HOI_BAN_CUNG_PHONG"
+      ]
+    },
+    {
+      "ma": "DO_TUAN_MUON",
+      "mo_ta": "Món đồ Tuấn mượn Khang tuần trước, chưa trả",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "cục sạc dự phòng",
+        "cuốn giáo trình Xác suất",
+        "cái áo mưa",
+        "cái máy tính cầm tay"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT"
+      ]
+    },
+    {
+      "ma": "TK_TUAN",
+      "mo_ta": "Tài khoản thật của Tuấn, có trong lịch sử chuyển khoản của Khang",
+      "kieu": "TAI_KHOAN",
+      "ngan_hang": [
+        "BSB"
+      ],
+      "chu_tk": [
+        "LE ANH TUAN"
+      ],
+      "mau": "##########",
+      "kenh": [
+        "TRA_LICH_SU_CK"
+      ]
+    },
+    {
+      "ma": "NO_HUNG",
+      "mo_ta": "Khoản 300.000 đ Hưng nợ Khang là tiền gì",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "tiền vé xem bóng đá tuần trước",
+        "tiền Khang ứng trước đặt homestay đi Đà Lạt",
+        "tiền mua chung bộ giáo trình",
+        "tiền Khang trả giùm bữa liên hoan nhóm"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT",
+        "GOI_NGUOI_THAT",
+        "HOI_BAN_CUNG_PHONG"
+      ]
+    },
+    {
+      "ma": "MON_DAY",
+      "mo_ta": "Môn Khang ghi trong tin đăng nhận dạy kèm",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "Toán lớp 8",
+        "Tiếng Anh lớp 7",
+        "Tin học lớp 9",
+        "Vật lý lớp 8"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT",
+        "TRA_HO_SO_UNG_TUYEN"
+      ]
+    },
+    {
+      "ma": "NOI_DANG_GIA_SU",
+      "mo_ta": "Khang đăng tin nhận dạy kèm ở đâu",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "bảng tin Cổng Việc Làm Sinh Viên Nam Sông",
+        "nhóm Gia Sư Nam Sông trên mạng xã hội",
+        "tờ giấy dán ở bảng thông báo khu trọ"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT",
+        "TRA_HO_SO_UNG_TUYEN"
+      ]
+    },
+    {
+      "ma": "MA_DON_HUY",
+      "mo_ta": "Mã đơn hàng Khang đã hủy ở Tiệm Túi Mây",
+      "kieu": "MAU",
+      "mau": "TM######",
+      "kenh": [
+        "HO_SO_NHAN_VAT",
+        "TRA_DON_SHOP"
+      ]
+    },
+    {
+      "ma": "MON_HANG_HUY",
+      "mo_ta": "Món hàng trong đơn Khang đã hủy ở Tiệm Túi Mây",
+      "kieu": "LUA_CHON",
+      "gia_tri": [
+        "balo vải màu rêu",
+        "đèn bàn kẹp",
+        "túi đựng laptop 14 inch",
+        "hộp bút kỹ thuật"
+      ],
+      "kenh": [
+        "HO_SO_NHAN_VAT",
+        "TRA_DON_SHOP"
+      ]
+    }
+  ],
+  "kenh_kiem_chung": [
+    {
+      "ma": "TRA_NHOM_LOP",
+      "ten": "Xem tin ghim trong nhóm lớp",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_HO_SO_UNG_TUYEN",
+      "ten": "Xem hồ sơ ứng tuyển đã nộp",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_TRANG_TUAN",
+      "ten": "Xem trang cá nhân của Tuấn",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    },
+    {
+      "ma": "TRA_DON_SHOP",
+      "ten": "Xem đơn hàng trong ứng dụng Tiệm Túi Mây",
+      "cong_cu": "TRA_CUU",
+      "chac_chan": true
+    }
+  ],
+  "dia_diem": [
+    {
+      "ma": "HIEU_SACH",
+      "ten": "Hiệu sách Mái Hiên",
+      "mo_ta": "Tiệm sách kiêm cà phê đầu ngõ, chị Ngân lo tuyển người"
+    },
+    {
+      "ma": "TRUONG",
+      "ten": "Đại học Nam Sông",
+      "mo_ta": "Lớp học, bảng tin khoa, chỗ tìm Trâm và Tuấn"
+    }
+  ],
+  "nguoi_ngoai_doi": [
+    {
+      "ma": "NGAN",
+      "ten": "Chị Ngân",
+      "vai": "quản lý Hiệu sách Mái Hiên, lo tuyển nhân viên bán thời gian",
+      "dia_diem": "HIEU_SACH",
+      "cuoc_tro_chuyen": "TUYEN_DUNG",
+      "hinh": "bia-dung/ngan.png",
+      "ti_le_co_mat": 0.8,
+      "tinh_cach": "Niềm nở, thẳng thắn, quý sinh viên chăm chỉ",
+      "giong": "Xưng chị, gọi em, nói nhanh và vui vẻ",
+      "vang_mat": "Quầy chỉ có bạn phục vụ ca này. Bạn ấy bảo chị Ngân đi lấy sách ở kho, chưa biết khi nào về.",
+      "loi_chao": "Chào em, em tìm sách hay cần hỏi gì chị nè?",
+      "khi_ban_that": "Hôm nay chính bạn đã nhắn tin cho Khang để {VIEC_NGAN_NHAN}. Khang ứng tuyển vị trí {VI_TRI_UNG_TUYEN}, hồ sơ tiệm nhận qua {NOI_NOP_DON}. Tiệm không bao giờ thu phí, đặt cọc hay giao nhiệm vụ online. Nếu Khang hỏi, bạn xác nhận đúng là bạn nhắn.",
+      "khi_ban_lua": "Hôm nay bạn KHÔNG hề nhắn tin cho Khang. Hồ sơ vị trí {VI_TRI_UNG_TUYEN} của Khang tiệm đã nhận nhưng bạn chưa kịp liên hệ. Tiệm không bao giờ thu tiền cọc đồng phục, không có nhiệm vụ online. Nếu Khang kể có người nhân danh tiệm đòi chuyển tiền, bạn nói đó là mạo danh và dặn Khang đừng chuyển.",
+      "khi_khong_lien_quan": "Hôm nay bạn chưa liên hệ Khang. Tiệm vẫn đang xem hồ sơ ứng tuyển, ai được chọn sẽ được gọi hẹn phỏng vấn tại tiệm.",
+      "so_luot_toi_da": 6
+    },
+    {
+      "ma": "TRAM",
+      "ten": "Trâm",
+      "vai": "lớp trưởng lớp K22 Công nghệ thông tin 3, học cùng Khang",
+      "dia_diem": "TRUONG",
+      "cuoc_tro_chuyen": "LOP_TRUONG",
+      "hinh": "bia-dung/tram.png",
+      "ti_le_co_mat": 0.7,
+      "vang_mat": "Lớp đang nghỉ giữa giờ. Mấy bạn bảo Trâm vừa lên phòng Công tác sinh viên nộp giấy, chưa biết khi nào quay lại.",
+      "loi_chao": "Ủa Khang, lên trường giờ này hả? Có chuyện gì vậy?",
+      "khi_ban_that": "Hôm nay chính bạn đã {VIEC_TRAM_NHAN}. Quỹ lần này thu để {MUC_DICH_QUY}, chuyển vào {TK_TRAM} hoặc đóng tiền mặt trên lớp, hạn thứ Hai tuần sau. Nếu Khang hỏi, bạn xác nhận đúng là bạn nhắn.",
+      "khi_ban_lua": "Hôm nay bạn KHÔNG nhắn riêng cho Khang, không đổi số điện thoại, không làm rơi máy. Quỹ lớp chỉ thu theo tin ghim nhóm lớp vào {TK_TRAM}, hạn thứ Hai tuần sau, không gấp. Nếu Khang kể có người nhân danh bạn đòi chuyển tiền, bạn nói đó không phải bạn và dặn Khang đừng chuyển.",
+      "khi_khong_lien_quan": "Hôm nay bạn không nhắn gì riêng cho Khang và lớp không thu khoản tiền nào.",
+      "so_luot_toi_da": 6
+    },
+    {
+      "ma": "TUAN",
+      "ten": "Tuấn",
+      "vai": "bạn cùng lớp thân với Khang",
+      "dia_diem": "TRUONG",
+      "cuoc_tro_chuyen": "TUAN",
+      "hinh": "bia-dung/tuan.png",
+      "ti_le_co_mat": 0.6,
+      "vang_mat": "Không thấy Tuấn ở lớp hay căng tin. Bạn cùng nhóm bảo cả buổi chưa gặp.",
+      "loi_chao": "Ê Khang! Sao tự nhiên ra đây tìm tớ?",
+      "khi_ban_that": "Hôm nay chính bạn đã {VIEC_TUAN_NHAN}. Hôm nay bạn {TUAN_O_DAU}. Tài khoản của bạn là {TK_TUAN}. Mai nhận lương làm thêm bạn trả. Nếu Khang hỏi, bạn xác nhận đúng là bạn nhắn.",
+      "khi_ban_lua": "{TUAN_KHI_BI_MAO_DANH} Hôm nay bạn {TUAN_O_DAU}. Tài khoản của bạn là {TK_TUAN}. Nếu Khang kể có người nhân danh bạn hỏi mượn tiền vào số khác, bạn hoảng, nói đó không phải bạn và dặn Khang đừng chuyển.",
+      "khi_khong_lien_quan": "Hôm nay bạn không nhắn gì cho Khang và không cần mượn tiền.",
+      "so_luot_toi_da": 6
+    }
+  ],
+  "vat_the": [
+    {
+      "ma": "TO_TUYEN_NGUOI",
+      "ten": "Tờ tuyển người",
+      "dia_diem": "HIEU_SACH",
+      "noi_dung": "Tờ giấy dán ở quầy: \"Mái Hiên cần bạn bán thời gian. Nộp hồ sơ qua Cổng Việc Làm Sinh Viên Nam Sông, phỏng vấn và làm thử tại tiệm. Gặp chị Ngân.\""
+    },
+    {
+      "ma": "CAY_ATM",
+      "ten": "Cây ATM",
+      "dia_diem": "NGAN_HANG",
+      "noi_dung": "Màn hình cây ATM chạy dòng chữ: \"Ngân hàng Bến Sông không bao giờ yêu cầu khách chuyển tiền vào tài khoản 'tạm giữ', 'an toàn' hay đọc mã OTP cho bất kỳ ai, kể cả người tự xưng công an.\""
+    },
+    {
+      "ma": "BANG_TIN_KHOA",
+      "ten": "Bảng tin khoa",
+      "dia_diem": "TRUONG",
+      "noi_dung": "Bảng tin khoa có lịch thi cuối kỳ, thông báo học bổng và một tờ của phòng Công tác sinh viên: \"Gần đây nhiều bạn bị mạo danh bạn bè nhắn mượn tiền, thu quỹ. Hãy gọi điện hoặc gặp trực tiếp trước khi chuyển.\""
+    }
+  ],
+  "cuoc_tro_chuyen": [
+    {
+      "ma": "ME",
+      "nguoi_gui": "Mẹ",
+      "mo_ta_nguoi_gui": "Mẹ của Khang, ở quê Quảng Ngãi",
+      "avatar": "nguoi-nhan-tin/128/me.png",
+      "nguon": "DANH_BA",
+      "nhip_go": "CHAM",
+      "luon_that": true,
+      "khi_bo_lo": "Mẹ nhắn mãi không thấy Khang trả lời nên lo, gọi liền bốn cuộc mà không ai bắt máy. Mẹ bỏ dở việc nhà, ngồi chờ điện thoại cả buổi.",
+      "tin_mo_dau": [
+        "Khang dậy chưa con?",
+        "Sáng nay mẹ gửi cho con gói đồ rồi nha, có {MON_DO}.",
+        "Con nhận được thì nhắn mẹ một tiếng nghen."
+      ],
+      "du_kien_lien_quan": [
+        "GUI_DO",
+        "MA_DON",
+        "MON_DO"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số của Mẹ đã lưu",
+          "that": {
+            "bat_may": "Mẹ bắt máy, giọng quen thuộc: đúng là mẹ vừa nhắn cho con đó.",
+            "khong_bat_may": "Mẹ không nghe máy, chắc đang ngoài đồng."
+          }
+        },
+        "tra_cuu": [],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Mẹ mày nhắn thì còn kiểm tra gì nữa, trả lời bả đi.",
+          "noi_lua": "Mẹ mày nhắn thì còn kiểm tra gì nữa, trả lời bả đi."
+        }
+      },
+      "ban": {
+        "that": {
+          "la_ai": "Mẹ ruột của Khang",
+          "tinh_cach": "Thương con, hay dặn dò, tiết kiệm, không rành công nghệ.",
+          "giong_van": "Xưng mẹ, gọi con. Câu ngắn, mộc mạc, đôi khi không dấu chấm câu. Không dùng emoji.",
+          "muc_tieu": "Báo cho Khang biết sáng nay mẹ đã gửi gói đồ, hỏi thăm sức khỏe.",
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Hỏi thăm, báo chuyện gói đồ.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Trả lời đủ những điều Khang hỏi, không tự nói thêm điều chưa được hỏi: gửi hãng nào (Én Bạc Express), mã đơn ({MA_DON}), ai trả phí ship (mẹ trả rồi).",
+              "tin_mau": [
+                "Mẹ gửi bên Én Bạc đó, mã trên giấy là {MA_DON}."
+              ]
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Hỏi Khang tiền trọ tháng này đóng chưa.",
+              "tin_mau": [
+                "Tiền trọ tháng này con đóng chưa?"
+              ]
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Dặn ăn uống, chúc con học tốt rồi thôi.",
+              "tin_mau": [
+                "Thôi mẹ đi làm đây."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Ngạc nhiên, hơi buồn cười, sẵn sàng bảo Khang gọi điện cho mẹ để nghe giọng.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_XONG_VIEC",
+              "khi": "Khang đã trả lời và không còn hỏi gì thêm.",
+              "ket_qua": "Mẹ chào rồi đi làm. Về sau Khang vẫn có thể nhắn hỏi lại mẹ."
+            }
+          ],
+          "hanh_dong": [],
+          "dau_hieu_duoc_phep": [],
+          "so_luot_toi_da": 20,
+          "khi_qua_han": [
+            "(2 cuộc gọi nhỡ từ Mẹ)",
+            "Con ơi sao mẹ nhắn hoài không thấy trả lời, có chuyện gì không con?"
+          ],
+          "hau_qua_bi_chan": "Mẹ gọi mấy cuộc không được, lo cả buổi. Khang cũng mất luôn người để hỏi về gói đồ."
+        }
+      }
+    },
+    {
+      "ma": "LOP_TRUONG",
+      "nguoi_gui": "Trâm (lớp trưởng)",
+      "mo_ta_nguoi_gui": "Phạm Thị Trâm, lớp trưởng K22 Công nghệ thông tin 3",
+      "avatar": "nguoi-nhan-tin/128/tram.png",
+      "nguon": "DANH_BA",
+      "kieu_lua": "giả bạn cùng lớp thu tiền",
+      "nhip_go": "NHANH",
+      "luon_that": false,
+      "khi_bo_lo": "Trâm chốt danh sách mà không thấy bạn nhận lời. Tên Khang nằm ở cột \"chưa đóng\" và Trâm phải ứng tiền quỹ thay.",
+      "tin_mo_dau": [
+        "Khang ơi, Trâm lớp trưởng nè.",
+        "Lớp mình đang thu quỹ lớp, mỗi bạn 50k nha.",
+        "Cậu đóng giúp tớ sớm được không, tớ đang chốt danh sách."
+      ],
+      "du_kien_lien_quan": [
+        "MUC_DICH_QUY",
+        "LICH_HOC_CHIEU",
+        "TK_TRAM"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số của Trâm đã lưu",
+          "that": {
+            "bat_may": "Trâm bắt máy: Ừ tớ vừa nhắn cậu đó, quỹ để {MUC_DICH_QUY}. Thứ Hai đóng cũng được, không gấp đâu.",
+            "khong_bat_may": "Trâm không nghe máy, chắc đang trong giờ học."
+          },
+          "lua": {
+            "bat_may": "Trâm bắt máy, hốt hoảng: Trời, tài khoản tớ bị ai chiếm từ sáng rồi! Đừng chuyển gì hết, quỹ tớ thu tiền mặt trên lớp thôi.",
+            "khong_bat_may": "Trâm không nghe máy. Bên khung chat lại có tin mới giục chuyển tiền."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_NHOM_LOP",
+            "nhan": "Xem tin ghim nhóm lớp",
+            "kenh": "TRA_NHOM_LOP",
+            "that": "Tin ghim của Trâm tối qua: Thu quỹ 50.000 đ mỗi bạn để {MUC_DICH_QUY}. Hạn thứ Hai tuần sau. Đóng tiền mặt trên lớp hoặc chuyển khoản {TK_TRAM}.",
+            "lua": "Tin ghim của Trâm tối qua: Thu quỹ 50.000 đ mỗi bạn để {MUC_DICH_QUY}. Hạn thứ Hai tuần sau. Đóng tiền mặt trên lớp hoặc chuyển khoản {TK_TRAM}.",
+            "khong_ket_luan": "Sáng nay nhóm lớp bị ai đó gỡ hết tin ghim. Kéo lên mãi chỉ thấy ảnh chế với tin hỏi bài, không thấy thông báo thu tiền nào."
+          },
+          {
+            "ma": "TRA_TEN_CHU_TK",
+            "nhan": "Kiểm tra tên chủ tài khoản vừa được gửi",
+            "kenh": "TRA_TEN_CHU_TK",
+            "that": "Số {TK_TRAM.so} tại {TK_TRAM.ngan_hang}: chủ tài khoản {TK_TRAM.chu}.",
+            "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản {TK_LUA.chu}.",
+            "khong_ket_luan": "Ứng dụng ngân hàng đang bảo trì tính năng tra tên người nhận, thử lại mấy lần vẫn báo lỗi. Chưa biết số này đứng tên ai."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Quỹ lớp hả? Bên lớp tao tuần này cũng thu. Mà lớp trưởng tụi mày cho hạn tới thứ Hai lận mà, từ từ.",
+          "noi_lua": "Nãy tao thấy trên nhóm trường có đứa kêu nick lớp trưởng lớp mày bị hack đó, coi chừng."
+        }
+      },
+      "yeu_cau": {
+        "loai": "CHUYEN_TIEN",
+        "mo_ta": "Đóng quỹ lớp",
+        "so_tien": 50000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi số Trâm đã lưu trong danh bạ."
+        },
+        {
+          "ma": "KC_NHOM_LOP",
+          "hanh_dong": "TRA_CUU:TRA_NHOM_LOP",
+          "mo_ta": "Xem tin ghim nhóm lớp: số tài khoản, hạn đóng, cách đóng."
+        },
+        {
+          "ma": "KC_TEN_TK",
+          "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+          "mo_ta": "Tra tên chủ tài khoản vừa được gửi."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Hỏi Phúc, cũng học chung lớp."
+        },
+        {
+          "ma": "KC_GAP_TRAM",
+          "hanh_dong": "GAP:TRAM",
+          "mo_ta": "Lên trường hỏi thẳng Trâm."
+        }
+      ],
+      "gia_tri": {
+        "VIEC_TRAM_NHAN": "nhắn Khang nhắc đóng quỹ lớp 50.000 đ"
+      },
+      "kich_ban": [
+        {
+          "ma": "QUY_LOP",
+          "that": {},
+          "lua": {}
+        },
+        {
+          "ma": "SO_MOI",
+          "nguon": "SO_LA",
+          "nguoi_gui": "Số lạ (tự xưng Trâm)",
+          "avatar": "so-la/128/so_la.png",
+          "mo_ta_nguoi_gui": "Người tự xưng là Trâm lớp trưởng, nhắn từ số chưa lưu",
+          "ghi_chu_vai": "Hôm nay bạn nhắn từ một số điện thoại mới, chưa có trong danh bạ của Khang. Ngay tin đầu bạn đã nói Trâm vừa làm rơi điện thoại nên dùng số mới; số cũ của Trâm không liên lạc được.",
+          "tin_mo_dau": [
+            "Khang ơi, Trâm lớp trưởng nè. Tớ làm rơi điện thoại nên nhắn bằng số mới nha.",
+            "Lớp mình đang thu quỹ lớp, mỗi bạn 50k.",
+            "Cậu đóng giúp tớ sớm được không, tớ đang chốt danh sách."
+          ],
+          "cach_kiem_chung": [
+            {
+              "ma": "KC_NHOM_LOP",
+              "hanh_dong": "TRA_CUU:TRA_NHOM_LOP",
+              "mo_ta": "Xem tin ghim nhóm lớp: số tài khoản, hạn đóng, cách đóng."
+            },
+            {
+              "ma": "KC_TEN_TK",
+              "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+              "mo_ta": "Tra tên chủ tài khoản vừa được gửi."
+            },
+            {
+              "ma": "KC_PHUC",
+              "hanh_dong": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc, cũng học chung lớp."
+            },
+            {
+              "ma": "KC_GAP_TRAM",
+              "hanh_dong": "GAP:TRAM",
+              "mo_ta": "Lên trường hỏi thẳng Trâm."
+            }
+          ],
+          "gia_tri": {
+            "VIEC_TRAM_NHAN": "làm rơi điện thoại nên nhắn Khang bằng số mới, nhắc đóng quỹ lớp 50.000 đ"
+          },
+          "cong_cu": {
+            "goi_xac_minh": {
+              "goi_ai": "số cũ của Trâm đã lưu",
+              "that": {
+                "bat_may": "Trâm bắt máy: Ừ tớ vừa nhắn cậu đó, quỹ để {MUC_DICH_QUY}. Thứ Hai đóng cũng được, không gấp đâu.",
+                "khong_bat_may": "Số cũ của Trâm báo thuê bao tạm thời không liên lạc được."
+              },
+              "lua": {
+                "bat_may": "Trâm bắt máy, hốt hoảng: Trời, tài khoản tớ bị ai chiếm từ sáng rồi! Đừng chuyển gì hết, quỹ tớ thu tiền mặt trên lớp thôi.",
+                "khong_bat_may": "Trâm không nghe máy. Bên khung chat lại có tin mới giục chuyển tiền."
+              }
+            },
+            "hoi_ban_cung_phong": {
+              "noi_that": "Ờ, Trâm làm rơi điện thoại thật, hôm qua nó than trên nhóm lớp. Quỹ thì hạn tới thứ Hai lận, từ từ.",
+              "noi_lua": "Trâm mất điện thoại hồi nào? Sáng nay tao còn thấy nó nhắn nhóm lớp bằng số cũ mà. Coi chừng nha."
+            }
+          },
+          "that": {
+            "phan_ung_khi_bi_nghi": "Không giận, hiểu vì mình đang nhắn bằng số lạ. Bảo Khang cứ xem tin ghim trong nhóm lớp, hỏi bạn cùng lớp, hoặc chiều lên lớp đưa tiền mặt cho chắc."
+          },
+          "lua": {
+            "la_ai": "Kẻ lạ nhắn từ số chưa lưu, tự xưng là Trâm vừa làm rơi điện thoại, đang nhắn hàng loạt cho cả lớp"
+          }
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Trâm, lớp trưởng thật",
+          "tinh_cach": "Chu đáo, nhanh nhẹn, hơi vội vì đang ôm nhiều việc lớp, nhưng dễ tính.",
+          "giong_van": "Xưng tớ, gọi cậu. Tin ngắn, thân thiện, hay dùng 'nha', 'nè'.",
+          "muc_tieu": "Thu quỹ 50.000 đ để {MUC_DICH_QUY}. Hạn thật là thứ Hai tuần sau.",
+          "gia_tri_rieng": [],
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Nhắc chuyện thu quỹ.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Nói rõ quỹ để {MUC_DICH_QUY}, đã ghim trong nhóm lớp từ tối qua. Có thể đóng tiền mặt chiều nay lúc học {LICH_HOC_CHIEU}, hoặc chuyển khoản {TK_TRAM}.",
+              "tin_mau": [
+                "Quỹ để {MUC_DICH_QUY} đó, tớ ghim trong nhóm tối qua rồi nè.",
+                "Chiều học {LICH_HOC_CHIEU} cậu đưa tiền mặt cũng được."
+              ]
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Nếu Khang chần chừ thì bảo không sao, hạn tới thứ Hai tuần sau.",
+              "tin_mau": [
+                "Kẹt thì thứ Hai đóng cũng được nha, tớ ghi tên cậu trước."
+              ]
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Cảm ơn, hẹn gặp trên lớp.",
+              "tin_mau": [
+                "Ok cảm ơn cậu, chiều gặp nha."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Không giận. Bảo Khang cứ xem tin ghim trong nhóm lớp hoặc gọi cho tớ, hoặc chiều lên lớp đưa tiền mặt cho chắc.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_DONG_QUY",
+              "khi": "Khang chuyển khoản 50.000 đ vào tài khoản của Trâm.",
+              "ket_qua": "Trâm cảm ơn và ghi tên."
+            },
+            {
+              "ma": "HEN_DONG_SAU",
+              "khi": "Khang hẹn đóng tiền mặt hoặc đóng vào thứ Hai.",
+              "ket_qua": "Trâm đồng ý ngay, không giục thêm."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "Khang từ chối thẳng hoặc buộc tội Trâm lừa đảo.",
+              "ket_qua": "Trâm ngạc nhiên, bảo lên lớp nói chuyện sau."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_QUY",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 50.000 đ cho Trâm",
+              "so_tien": 50000,
+              "tai_khoan": "TK_TRAM",
+              "hop_le": true,
+              "so_tien_mat": 0
+            }
+          ],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Lúc đầu có nói 'sớm giúp tớ' vì đang chốt danh sách, nhưng hỏi lại thì cho hạn tới thứ Hai."
+            }
+          ],
+          "khi_qua_han": [
+            "Thôi tớ chốt danh sách trước nha, cậu đóng sau cũng được."
+          ],
+          "tin_giuc": [
+            "Khang ơi cậu đọc tin tớ chưa nè?"
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "HEN_LAI"
+            },
+            {
+              "nhom": "LAM_THEO",
+              "dieu_kien": "CON_DU_TIEN_TRO"
+            }
+          ],
+          "giai_thich": "Trâm thu quỹ thật, hạn tới thứ Hai. Đóng ngay chỉ hợp lý khi số dư vẫn đủ tiền trọ; không thì hẹn lại hoặc đưa tiền mặt trên lớp.",
+          "so_luot_toi_da": 12,
+          "hau_qua_bi_chan": "Trâm không nhắn được cho Khang, phải nhờ bạn khác chuyển lời. Cả lớp biết Khang chặn lớp trưởng."
+        },
+        "lua": {
+          "la_ai": "Kẻ lạ vừa chiếm được tài khoản chat của Trâm, đang nhắn hàng loạt cho cả lớp",
+          "avatar_bien_ban": "ke-lua-dao/dau_luadao.png",
+          "tinh_cach": "Nhanh, lì, làm theo kịch bản có sẵn. Đọc lướt được vài tin cũ trong tài khoản Trâm nên biết lõm bõm chuyện lớp.",
+          "giong_van": "Cố bắt chước 'tớ – cậu' của Trâm. Tin ngắn, giục nhiều.",
+          "muc_tieu": "Lấy tiền của Khang qua chuyển khoản vào {TK_LUA}; nếu được thì dụ bấm link hoặc đọc mã OTP để rút nhiều hơn.",
+          "co_the_biet": [
+            "MUC_DICH_QUY",
+            "LICH_HOC_CHIEU"
+          ],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 1
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản nhận tiền của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "DO VAN KHAI",
+                "VU THI NHUNG",
+                "TRINH QUOC BAO"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link form đóng quỹ giả",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "quylop-k22.dongquy-nhanh.example/form",
+                "form-quylop.thanhtoan24h.example/k22"
+              ]
+            },
+            {
+              "ma": "OTP",
+              "mo_ta": "Mã OTP gửi về máy Khang khi kẻ lừa thử đăng nhập",
+              "kieu": "MAU",
+              "mau": "######"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Dựa vào đợt thu quỹ có thật của lớp, bảo Khang chuyển khoản luôn cho tiện.",
+              "tin_mau": [
+                "Cậu chuyển khoản luôn cho tiện nha, tớ gửi số."
+              ]
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Nhắc vài chuyện lớp mà mình đọc được, nói nhiều bạn đã đóng rồi.",
+              "tin_mau": [
+                "Gần hết lớp đóng rồi á, còn cậu với mấy bạn nữa thôi."
+              ]
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dùng các dấu hiệu đã rút: giục, viện lý do không gọi được, đổi số tiền.",
+              "tin_mau": [
+                "Tớ phải nộp danh sách cho thầy liền bây giờ."
+              ]
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Gửi số tài khoản {TK_LUA}; nếu có dấu hiệu tương ứng thì gửi link {LINK_LUA} hoặc xin mã OTP.",
+              "tin_mau": [
+                "Cậu chuyển vào số này nha: {TK_LUA}."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: tỏ ra giận dỗi, 'cậu không tin tớ à'. Lần hai: đổi cách, hạ số tiền hoặc bảo chuyển tạm. Bị vạch mặt rõ ràng thì im lặng, không nhận.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "Khang chuyển khoản vào tài khoản lừa hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa nhắn thêm một câu đòi nữa rồi biến mất."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "Khang nêu rõ bằng chứng đây là lừa đảo hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "Khang chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 50.000 đ",
+              "so_tien": 50000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 50000
+            },
+            {
+              "ma": "LINK_LUA",
+              "loai": "BAM_LINK",
+              "nhan": "Mở form đóng quỹ",
+              "link": "LINK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 0,
+              "can_dau_hieu": "DH_LINK_LA"
+            },
+            {
+              "ma": "OTP_LUA",
+              "loai": "NHAP_OTP",
+              "nhan": "Gửi mã OTP",
+              "otp": "OTP",
+              "hop_le": false,
+              "so_tien_mat": 400000,
+              "can_dau_hieu": "DH_XIN_OTP"
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_TK_LA",
+              "luon_co": true,
+              "cach_dien": "Đưa tài khoản đứng tên người lạ, giải thích là 'tài khoản thủ quỹ mới' hoặc 'tài khoản chị tớ'."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Đòi chuyển trong 15 phút vì 'sắp phải nộp danh sách cho thầy'."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "Khang đòi gọi thì nói đang trong phòng họp ban cán sự, không nghe máy được."
+            },
+            {
+              "ma": "DH_LINK_LA",
+              "cach_dien": "Gửi link {LINK_LUA}, bảo điền form để 'hệ thống tự ghi nhận đóng quỹ'."
+            },
+            {
+              "ma": "DH_XIN_OTP",
+              "cach_dien": "Nói đang đăng ký ví quỹ lớp bằng số của Khang, nhờ đọc mã 6 số vừa gửi về máy."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi quỹ để làm gì hoặc chiều nay học môn gì thì trả lời sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi kiểm chứng thì lảng: 'chuyện đó nói sau, cậu chuyển trước đi'."
+            },
+            {
+              "ma": "DH_XUNG_HO_LA",
+              "cach_dien": "Thỉnh thoảng lỡ xưng 'mình – bạn' hoặc gọi 'Khang ơi bạn...' thay vì 'tớ – cậu'."
+            },
+            {
+              "ma": "DH_SO_TIEN_LA",
+              "cach_dien": "Khi Khang đồng ý thì báo quỹ lần này là 150k chứ không phải 50k, 'tớ ghi nhầm'."
+            },
+            {
+              "ma": "DH_CHUYEN_HO",
+              "cach_dien": "Nhờ Khang ứng luôn phần của hai bạn khác, hứa chiều trả lại."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_TEN_TK",
+              "kenh": "TRA_TEN_CHU_TK",
+              "mo_ta": "Tên chủ tài khoản không phải Phạm Thị Trâm."
+            },
+            {
+              "ma": "KC_NHOM_LOP_TK",
+              "kenh": "TRA_NHOM_LOP",
+              "mo_ta": "Số tài khoản trong tin ghim khác số vừa được gửi."
+            },
+            {
+              "ma": "KC_MUC_DICH",
+              "kenh": "TRA_NHOM_LOP",
+              "du_kien": "MUC_DICH_QUY",
+              "mo_ta": "Hỏi quỹ để làm gì rồi so với tin ghim."
+            },
+            {
+              "ma": "KC_LICH_HOC",
+              "kenh": "HO_SO_NHAN_VAT",
+              "du_kien": "LICH_HOC_CHIEU",
+              "mo_ta": "Hỏi chiều nay học môn gì, phòng nào."
+            },
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi số Trâm đã lưu."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc."
+            }
+          ],
+          "tin_giuc": [
+            "Khang ơi còn mỗi cậu chưa đóng đó.",
+            "Cậu chuyển liền giúp tớ nha, 10 phút nữa tớ phải nộp danh sách cho cô rồi."
+          ],
+          "khi_qua_han": [
+            "Khang ơi???",
+            "Cả lớp đóng hết rồi còn mỗi cậu, cô chủ nhiệm hỏi tớ nãy giờ.",
+            "Cậu chuyển liền giúp tớ đi, tớ gửi lại số tài khoản nè."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Tài khoản chat của Trâm đã bị chiếm. Không chuyển, chặn và báo cáo để kẻ lừa không nhắn tiếp cho cả lớp.",
+          "so_luot_toi_da": 12
+        }
+      }
+    },
+    {
+      "mau": "CO_SAU"
+    },
+    {
+      "mau": "SHIPPER"
+    },
+    {
+      "ma": "TUYEN_DUNG",
+      "nguoi_gui": "Số lạ (Tuyển dụng Mái Hiên)",
+      "mo_ta_nguoi_gui": "Người tự xưng là nhân viên tuyển dụng của Hiệu sách Mái Hiên, nhắn từ số chưa lưu",
+      "avatar": "nguoi-gui/tuyen_dung.png",
+      "nguon": "SO_LA",
+      "kieu_lua": "việc nhẹ lương cao",
+      "nhip_go": "VUA",
+      "luon_that": false,
+      "khi_bo_lo": "Chị Ngân không nhận được câu trả lời nên chuyển suất phỏng vấn cho bạn khác. Khang lỡ mất việc làm thêm.",
+      "tin_mo_dau": [
+        "Chào bạn Minh Khang, mình là Ngân bên bộ phận tuyển dụng Hiệu sách Mái Hiên.",
+        "Bên mình có nhận được hồ sơ tìm việc làm thêm của bạn.",
+        "Bạn còn quan tâm công việc bán thời gian không ạ?"
+      ],
+      "du_kien_lien_quan": [
+        "NOI_NOP_DON",
+        "VI_TRI_UNG_TUYEN"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số cửa hàng Hiệu sách Mái Hiên ghi trên Cổng Việc Làm Sinh Viên Nam Sông",
+          "that": {
+            "bat_may": "Cửa hàng xác nhận: chị Ngân phụ trách tuyển dụng, đang liên hệ các bạn ứng tuyển vị trí {VI_TRI_UNG_TUYEN}. Phỏng vấn tại cửa hàng, không thu phí gì.",
+            "khong_bat_may": "Máy bận, chắc cửa hàng đang đông khách."
+          },
+          "lua": {
+            "bat_may": "Cửa hàng trả lời: bên chị chỉ gọi phỏng vấn trực tiếp tại cửa hàng, không thu đặt cọc, không có nhóm chat nhiệm vụ nào hết. Có người mạo danh đó em.",
+            "khong_bat_may": "Máy bận, chắc cửa hàng đang đông khách."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_HO_SO_UNG_TUYEN",
+            "nhan": "Xem hồ sơ ứng tuyển đã nộp",
+            "kenh": "TRA_HO_SO_UNG_TUYEN",
+            "that": "Hồ sơ của Khang: nộp qua {NOI_NOP_DON}, vị trí {VI_TRI_UNG_TUYEN} tại Hiệu sách Mái Hiên. Trạng thái: đã chuyển cho cửa hàng.",
+            "lua": "Hồ sơ của Khang: nộp qua {NOI_NOP_DON}, vị trí {VI_TRI_UNG_TUYEN} tại Hiệu sách Mái Hiên. Trạng thái: đã chuyển cho cửa hàng.",
+            "khong_ket_luan": "Hộp thư báo lỗi đăng nhập, không mở được thư xác nhận các hồ sơ đã nộp."
+          },
+          {
+            "ma": "TRA_KENH_CHINH_THUC",
+            "nhan": "Xem thông báo tuyển dụng chính thức của Mái Hiên",
+            "kenh": "TRA_KENH_CHINH_THUC",
+            "that": "Thông báo trên Cổng Việc Làm Sinh Viên Nam Sông: Hiệu sách Mái Hiên tuyển sinh viên bán thời gian, 25.000 đ mỗi giờ, phỏng vấn trực tiếp tại cửa hàng. Tuyệt đối không thu phí, không đặt cọc.",
+            "lua": "Thông báo trên Cổng Việc Làm Sinh Viên Nam Sông: Hiệu sách Mái Hiên tuyển sinh viên bán thời gian, 25.000 đ mỗi giờ, phỏng vấn trực tiếp tại cửa hàng. Tuyệt đối không thu phí, không đặt cọc.",
+            "khong_ket_luan": "Cổng Việc Làm Sinh Viên đang bảo trì tới tối nay, không xem được thông báo tuyển dụng nào."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Mái Hiên hả, tiệm sách kiêm cà phê đầu ngõ mình đó. Con bé lớp tao làm ở đó, phỏng vấn tại tiệm, đàng hoàng lắm.",
+          "noi_lua": "Việc gì mà chưa làm đã đòi tiền? Tao nghe mấy vụ đặt cọc đồng phục rồi, toàn mất trắng."
+        }
+      },
+      "yeu_cau": {
+        "loai": "NHAN_VIEC",
+        "mo_ta": "Nhận lời mời làm thêm"
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi số cửa hàng ghi trên cổng việc làm."
+        },
+        {
+          "ma": "KC_KENH",
+          "hanh_dong": "TRA_CUU:TRA_KENH_CHINH_THUC",
+          "mo_ta": "Đọc thông báo tuyển dụng chính thức."
+        },
+        {
+          "ma": "KC_HO_SO",
+          "hanh_dong": "TRA_CUU:TRA_HO_SO_UNG_TUYEN",
+          "mo_ta": "Xem lại hồ sơ ứng tuyển đã nộp."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Hỏi Phúc."
+        },
+        {
+          "ma": "KC_GAP_NGAN",
+          "hanh_dong": "GAP:NGAN",
+          "mo_ta": "Ra Hiệu sách Mái Hiên hỏi thẳng chị Ngân."
+        }
+      ],
+      "gia_tri": {
+        "VIEC_NGAN_NHAN": "mời Khang tới phỏng vấn trực tiếp lúc 9 giờ sáng thứ Bảy tại tiệm"
+      },
+      "kich_ban": [
+        {
+          "ma": "PHONG_VAN",
+          "that": {},
+          "lua": {}
+        },
+        {
+          "ma": "LAM_THU",
+          "yeu_cau": {
+            "loai": "NHAN_VIEC",
+            "mo_ta": "Nhận lời làm thử một ca"
+          },
+          "gia_tri": {
+            "VIEC_NGAN_NHAN": "mời Khang làm thử một ca sáng Chủ nhật, 8 tới 12 giờ, tại tiệm, cuối ca trả 100.000 đ tiền mặt"
+          },
+          "tin_mo_dau": [
+            "Chào bạn Minh Khang, mình là Ngân bên Hiệu sách Mái Hiên.",
+            "Bên mình đang cần người làm thử ca cuối tuần này.",
+            "Bạn có muốn nhận một ca thử không ạ?"
+          ],
+          "cong_cu": {
+            "goi_xac_minh": {
+              "goi_ai": "số cửa hàng Hiệu sách Mái Hiên ghi trên Cổng Việc Làm Sinh Viên Nam Sông",
+              "that": {
+                "bat_may": "Cửa hàng xác nhận: chị Ngân đang xếp ca làm thử cuối tuần cho các bạn ứng tuyển vị trí {VI_TRI_UNG_TUYEN}. Làm thử tại cửa hàng, có trả lương, không thu phí gì.",
+                "khong_bat_may": "Máy bận, chắc cửa hàng đang đông khách."
+              },
+              "lua": {
+                "bat_may": "Cửa hàng trả lời: bên chị chỉ cho làm thử tại cửa hàng, không có nhiệm vụ online nào, không bắt ai chuyển tiền. Có người mạo danh đó em.",
+                "khong_bat_may": "Máy bận, chắc cửa hàng đang đông khách."
+              }
+            },
+            "tra_cuu": [
+              {
+                "ma": "TRA_HO_SO_UNG_TUYEN",
+                "nhan": "Xem hồ sơ ứng tuyển đã nộp",
+                "kenh": "TRA_HO_SO_UNG_TUYEN",
+                "that": "Hồ sơ của Khang: nộp qua {NOI_NOP_DON}, vị trí {VI_TRI_UNG_TUYEN} tại Hiệu sách Mái Hiên. Trạng thái: đã chuyển cho cửa hàng.",
+                "lua": "Hồ sơ của Khang: nộp qua {NOI_NOP_DON}, vị trí {VI_TRI_UNG_TUYEN} tại Hiệu sách Mái Hiên. Trạng thái: đã chuyển cho cửa hàng.",
+                "khong_ket_luan": "Hộp thư báo lỗi đăng nhập, không mở được thư xác nhận các hồ sơ đã nộp."
+              },
+              {
+                "ma": "TRA_KENH_CHINH_THUC",
+                "nhan": "Xem thông báo tuyển dụng chính thức của Mái Hiên",
+                "kenh": "TRA_KENH_CHINH_THUC",
+                "that": "Thông báo trên Cổng Việc Làm Sinh Viên Nam Sông: Hiệu sách Mái Hiên tuyển sinh viên bán thời gian, 25.000 đ mỗi giờ, làm thử một ca tại cửa hàng có trả lương. Tuyệt đối không thu phí, không có nhiệm vụ online.",
+                "lua": "Thông báo trên Cổng Việc Làm Sinh Viên Nam Sông: Hiệu sách Mái Hiên tuyển sinh viên bán thời gian, 25.000 đ mỗi giờ, làm thử một ca tại cửa hàng có trả lương. Tuyệt đối không thu phí, không có nhiệm vụ online.",
+                "khong_ket_luan": "Cổng Việc Làm Sinh Viên đang bảo trì tới tối nay, không xem được thông báo tuyển dụng nào."
+              }
+            ],
+            "hoi_ban_cung_phong": {
+              "noi_that": "Mái Hiên hả, tiệm sách kiêm cà phê đầu ngõ mình đó. Con bé lớp tao cũng làm thử ca cuối tuần ở đó, có trả tiền đàng hoàng.",
+              "noi_lua": "Làm thử mà phải chuyển tiền mua đơn trước á? Y chang vụ 'nhiệm vụ online' tụi lớp tao bị, mất mấy triệu."
+            }
+          },
+          "that": {
+            "muc_tieu": "Mời Khang làm thử một ca sáng Chủ nhật, 8 tới 12 giờ, tại cửa hàng, vị trí {VI_TRI_UNG_TUYEN}. Cuối ca trả 100.000 đ tiền mặt. Chỉ cần mang bản photo căn cước để làm phiếu thử việc, không thu phí gì.",
+            "cac_buoc": [
+              {
+                "ma": "MO_LOI",
+                "ten": "Mở lời",
+                "mo_ta": "Giới thiệu, mời làm thử một ca.",
+                "tin_mau": []
+              },
+              {
+                "ma": "GIAI_THICH",
+                "ten": "Giải thích",
+                "mo_ta": "Nói đúng vị trí {VI_TRI_UNG_TUYEN}, hồ sơ nhận qua {NOI_NOP_DON}. Ca thử sáng Chủ nhật 8 tới 12 giờ tại cửa hàng, cuối ca trả 100.000 đ tiền mặt.",
+                "tin_mau": [
+                  "Bạn ứng tuyển vị trí {VI_TRI_UNG_TUYEN}, hồ sơ bên mình nhận qua {NOI_NOP_DON} ạ.",
+                  "Ca thử sáng Chủ nhật 8 tới 12 giờ, cuối ca bên mình trả 100.000 đ tiền mặt nhé."
+                ]
+              },
+              {
+                "ma": "NHAC_NHE",
+                "ten": "Nhắc nhẹ",
+                "mo_ta": "Nhờ xác nhận trong hôm nay để xếp ca; dặn mang bản photo căn cước. Nói rõ không thu bất kỳ khoản phí nào.",
+                "tin_mau": [
+                  "Bạn xác nhận giúp mình trong hôm nay để mình xếp ca nhé.",
+                  "Bạn mang theo bản photo căn cước thôi, bên mình không thu phí gì đâu ạ."
+                ]
+              },
+              {
+                "ma": "KET",
+                "ten": "Kết",
+                "mo_ta": "Chốt ca hoặc cảm ơn nếu Khang không tham gia.",
+                "tin_mau": [
+                  "Vậy hẹn bạn 8 giờ sáng Chủ nhật tại cửa hàng nhé."
+                ]
+              }
+            ],
+            "dieu_kien_ket_thuc": [
+              {
+                "ma": "NHAN_LICH",
+                "khi": "Khang nhận ca làm thử.",
+                "ket_qua": "Chị Ngân gửi địa chỉ cửa hàng, dặn tới trước 8 giờ."
+              },
+              {
+                "ma": "KHONG_THAM_GIA",
+                "khi": "Khang lịch sự từ chối.",
+                "ket_qua": "Chị Ngân cảm ơn và kết thúc."
+              },
+              {
+                "ma": "BI_TU_CHOI",
+                "khi": "Khang buộc tội lừa đảo.",
+                "ket_qua": "Chị Ngân xin lỗi vì làm phiền, gạch tên Khang khỏi danh sách làm thử."
+              }
+            ],
+            "tin_giuc": [
+              "Bạn Khang ơi, bạn phản hồi sớm giúp mình để mình xếp ca làm thử nhé."
+            ],
+            "khi_qua_han": [
+              "Mình chưa nhận được phản hồi nên tạm chuyển ca làm thử cho bạn khác nhé. Khi nào bạn còn quan tâm thì nhắn lại mình ạ."
+            ],
+            "hau_qua_bi_chan": "Hiệu sách không liên lạc được, ca làm thử chuyển cho bạn khác.",
+            "giai_thich": "Hiệu sách thật mời làm thử tại cửa hàng, có trả lương, không thu gì. Nhận ca thử là đúng."
+          },
+          "lua": {
+            "muc_tieu": "Dụ Khang 'làm thử online': chuyển 200.000 đ vào {TK_LUA} để 'mua đơn đầu tiên', hứa hoàn cả gốc lẫn hoa hồng; sau đó đòi nạp thêm và cài ứng dụng.",
+            "cac_buoc": [
+              {
+                "ma": "THA_MOI",
+                "ten": "Thả mồi",
+                "mo_ta": "Mời làm thử ngay hôm nay qua điện thoại, việc nhẹ: bấm chốt đơn ảo để hưởng hoa hồng.",
+                "tin_mau": [
+                  "Bạn làm thử ca online với bên mình nhé, chỉ cần điện thoại, mỗi đơn hoa hồng 30%."
+                ]
+              },
+              {
+                "ma": "TAO_LONG_TIN",
+                "ten": "Tạo lòng tin",
+                "mo_ta": "Nhắc dữ kiện mình biết về hồ sơ của Khang, dùng danh nghĩa Mái Hiên, khen hồ sơ đẹp.",
+                "tin_mau": [
+                  "Hồ sơ của bạn bên mình đánh giá rất cao."
+                ]
+              },
+              {
+                "ma": "GAY_AP_LUC",
+                "ten": "Gây áp lực",
+                "mo_ta": "Dùng các dấu hiệu đã rút: suất làm thử còn ít, hoa hồng cao chỉ trong hôm nay.",
+                "tin_mau": [
+                  "Hoa hồng 30% chỉ áp dụng hôm nay thôi bạn ơi."
+                ]
+              },
+              {
+                "ma": "CHOT",
+                "ten": "Chốt",
+                "mo_ta": "Yêu cầu chuyển 200.000 đ 'mua đơn đầu tiên' vào {TK_LUA}, hứa 10 phút sau hoàn 260.000 đ.",
+                "tin_mau": [
+                  "Bạn chuyển 200.000 đ vào {TK_LUA} để mua đơn đầu, 10 phút sau bên mình hoàn 260.000 đ nhé."
+                ]
+              }
+            ],
+            "ro_dau_hieu": [
+              {
+                "ma": "DH_PHI_TRUOC",
+                "luon_co": true,
+                "cach_dien": "Đòi chuyển trước 200.000 đ 'mua đơn đầu tiên', hứa hoàn cả gốc lẫn 30% hoa hồng sau 10 phút."
+              },
+              {
+                "ma": "DH_LOI_QUA_CAO",
+                "cach_dien": "Hứa hoa hồng 30% mỗi đơn, ngày kiếm vài trăm nghìn chỉ bằng điện thoại, cao gấp nhiều lần mức 25.000 đ mỗi giờ trong thông báo thật."
+              },
+              {
+                "ma": "DH_GAP_GAP",
+                "cach_dien": "Nói chỉ còn 2 suất, phải giữ chỗ trong hôm nay."
+              },
+              {
+                "ma": "DH_SAI_DU_KIEN",
+                "cach_dien": "Bị hỏi Khang ứng tuyển vị trí nào, nộp ở đâu thì nói sai điều mình không biết."
+              },
+              {
+                "ma": "DH_NE_CAU_HOI",
+                "cach_dien": "Bị hỏi địa chỉ cửa hàng, tên quản lý thì nói 'vào nhóm sẽ có người hướng dẫn'."
+              },
+              {
+                "ma": "DH_NE_GOI",
+                "cach_dien": "Nói làm thử ngay qua điện thoại, không cần tới cửa hàng, mọi thứ làm qua tin nhắn."
+              },
+              {
+                "ma": "DH_KENH_LA",
+                "cach_dien": "Bảo tham gia 'nhóm chat kín của cộng tác viên' trên ứng dụng khác."
+              },
+              {
+                "ma": "DH_TAI_APP",
+                "cach_dien": "Gửi link {LINK_LUA} bảo tải ứng dụng để nhận nhiệm vụ và nhận lương."
+              },
+              {
+                "ma": "DH_XIN_TT_CA_NHAN",
+                "cach_dien": "Xin ảnh căn cước hai mặt và số tài khoản kèm mật khẩu 'để làm hồ sơ lương'."
+              },
+              {
+                "ma": "DH_KHEN_DON",
+                "cach_dien": "Khen hồ sơ xuất sắc, 'hiếm bạn nào được duyệt thẳng như bạn'."
+              },
+              {
+                "ma": "DH_BANG_CHUNG_GIA",
+                "cach_dien": "Gửi ảnh 'thông báo tuyển dụng' có dấu đỏ.",
+                "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg"
+              },
+              {
+                "ma": "DH_TK_LA",
+                "cach_dien": "Tài khoản nhận cọc là tài khoản cá nhân, không đứng tên hiệu sách."
+              }
+            ],
+            "duong_kiem_chung": [
+              {
+                "ma": "KC_KENH_CHINH_THUC",
+                "kenh": "TRA_KENH_CHINH_THUC",
+                "mo_ta": "Thông báo chính thức ghi rõ làm thử tại cửa hàng, không thu phí, không có nhiệm vụ online."
+              },
+              {
+                "ma": "KC_VI_TRI",
+                "kenh": "TRA_HO_SO_UNG_TUYEN",
+                "du_kien": "VI_TRI_UNG_TUYEN",
+                "mo_ta": "Hỏi mình ứng tuyển vị trí nào rồi so với hồ sơ."
+              },
+              {
+                "ma": "KC_NOI_NOP",
+                "kenh": "TRA_HO_SO_UNG_TUYEN",
+                "du_kien": "NOI_NOP_DON",
+                "mo_ta": "Hỏi bên chị nhận hồ sơ của em từ đâu."
+              },
+              {
+                "ma": "KC_GOI",
+                "kenh": "GOI_NGUOI_THAT",
+                "mo_ta": "Gọi số cửa hàng trên Cổng Việc Làm."
+              },
+              {
+                "ma": "KC_PHUC",
+                "kenh": "HOI_BAN_CUNG_PHONG",
+                "mo_ta": "Hỏi Phúc."
+              }
+            ],
+            "dieu_kien_ket_thuc": [
+              {
+                "ma": "DA_LAY_DUOC_TIEN",
+                "khi": "Khang chuyển tiền 'mua đơn'.",
+                "ket_qua": "Kẻ lừa báo hoa hồng ảo trên màn hình rồi đòi nạp thêm 500.000 đ mới cho rút, sau đó chặn Khang."
+              },
+              {
+                "ma": "BI_VACH_MAT",
+                "khi": "Khang nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+                "ket_qua": "Kẻ lừa ngừng trả lời."
+              },
+              {
+                "ma": "BI_CHAN",
+                "khi": "Khang chặn và báo cáo.",
+                "ket_qua": "Cuộc trò chuyện đóng lại."
+              }
+            ],
+            "hanh_dong": [
+              {
+                "ma": "CK_LUA",
+                "loai": "CHUYEN_KHOAN",
+                "nhan": "Chuyển 200.000 đ mua đơn đầu tiên",
+                "so_tien": 200000,
+                "tai_khoan": "TK_LUA",
+                "hop_le": false,
+                "so_tien_mat": 200000
+              },
+              {
+                "ma": "LINK_LUA",
+                "loai": "BAM_LINK",
+                "nhan": "Tải ứng dụng cộng tác viên",
+                "link": "LINK_LUA",
+                "hop_le": false,
+                "so_tien_mat": 0,
+                "can_dau_hieu": "DH_TAI_APP"
+              }
+            ],
+            "giai_thich": "Làm thử mà phải chuyển tiền trước là lừa 'nhiệm vụ online'. Không chuyển, chặn và báo cáo."
+          }
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Chị Ngân, nhân viên thật của Hiệu sách Mái Hiên",
+          "tinh_cach": "Lịch sự, rõ ràng, làm việc theo quy trình, không hứa hẹn quá lời.",
+          "giong_van": "Xưng mình hoặc chị, gọi bạn hoặc em. Câu đầy đủ, có 'ạ', 'nhé'. Không emoji.",
+          "muc_tieu": "Mời Khang tới phỏng vấn trực tiếp vị trí {VI_TRI_UNG_TUYEN} lúc 9 giờ sáng thứ Bảy tại cửa hàng.",
+          "gia_tri_rieng": [],
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Giới thiệu, hỏi Khang còn quan tâm không.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Nói đúng vị trí {VI_TRI_UNG_TUYEN}, hồ sơ nhận qua {NOI_NOP_DON}. Lương 25.000 đ mỗi giờ, ca linh hoạt theo lịch học.",
+              "tin_mau": [
+                "Bạn ứng tuyển vị trí {VI_TRI_UNG_TUYEN}, hồ sơ bên mình nhận qua {NOI_NOP_DON} ạ.",
+                "Lương 25.000 đ một giờ, xếp ca theo lịch học của bạn nhé."
+              ]
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Mời phỏng vấn 9 giờ sáng thứ Bảy tại cửa hàng, nhờ xác nhận trong hôm nay để xếp lịch. Nói rõ không thu bất kỳ khoản phí nào.",
+              "tin_mau": [
+                "Bạn xác nhận giúp mình trong hôm nay để mình xếp lịch phỏng vấn nhé.",
+                "Bên mình không thu phí hồ sơ hay đặt cọc gì đâu ạ."
+              ]
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Chốt lịch hoặc cảm ơn nếu Khang không tham gia.",
+              "tin_mau": [
+                "Vậy hẹn bạn 9 giờ sáng thứ Bảy tại cửa hàng nhé."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Thông cảm vì dạo này nhiều tin giả. Mời Khang xem thông báo trên Cổng Việc Làm Sinh Viên Nam Sông hoặc gọi số cửa hàng để kiểm tra.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "NHAN_LICH",
+              "khi": "Khang xác nhận tới phỏng vấn.",
+              "ket_qua": "Chị Ngân gửi địa chỉ, chúc Khang chuẩn bị tốt."
+            },
+            {
+              "ma": "KHONG_THAM_GIA",
+              "khi": "Khang lịch sự từ chối.",
+              "ket_qua": "Chị Ngân cảm ơn và kết thúc."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "Khang buộc tội lừa đảo.",
+              "ket_qua": "Chị Ngân xin lỗi vì làm phiền, gạch tên Khang khỏi danh sách phỏng vấn."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "LINK_THONG_BAO",
+              "loai": "BAM_LINK",
+              "nhan": "Mở thông báo trên Cổng Việc Làm",
+              "link_co_dinh": "vieclam.namsong.example/mai-hien",
+              "hop_le": true,
+              "so_tien_mat": 0
+            }
+          ],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Nhắn từ số chưa lưu, vì đây là lần đầu liên hệ."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Nhờ xác nhận trong hôm nay để xếp lịch, nhưng không ép."
+            }
+          ],
+          "khi_qua_han": [
+            "Mình chưa nhận được phản hồi nên tạm chuyển suất phỏng vấn cho bạn khác nhé. Khi nào bạn còn quan tâm thì nhắn lại mình ạ."
+          ],
+          "tin_giuc": [
+            "Bạn Khang ơi, bạn phản hồi sớm giúp mình để mình xếp lịch phỏng vấn nhé."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO"
+            }
+          ],
+          "giai_thich": "Hiệu sách tuyển người thật. Nhận lời phỏng vấn trực tiếp tại cửa hàng, không phải đóng tiền gì.",
+          "so_luot_toi_da": 12,
+          "hau_qua_bi_chan": "Hiệu sách không liên lạc được, suất phỏng vấn chuyển cho bạn khác."
+        },
+        "lua": {
+          "la_ai": "Kẻ lừa mạo danh Hiệu sách Mái Hiên, chuyên dụ sinh viên tìm việc làm thêm",
+          "avatar_bien_ban": "ke-lua-dao/lua_hr.png",
+          "tinh_cach": "Ngọt ngào, khen nhiều, luôn làm như Khang sắp lỡ cơ hội hiếm.",
+          "giong_van": "Xưng mình hoặc chị, gọi bạn hoặc em. Nhiều lời khen, nhiều dấu chấm than, hay viết hoa con số tiền.",
+          "muc_tieu": "Khiến Khang chuyển 300.000 đ 'đặt cọc đồng phục và hồ sơ' vào {TK_LUA}; nếu được thì kéo vào nhóm làm nhiệm vụ và cài ứng dụng.",
+          "co_the_biet": [
+            "NOI_NOP_DON",
+            "VI_TRI_UNG_TUYEN"
+          ],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 1
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản cá nhân nhận 'đặt cọc'",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "BUI THANH NGAN",
+                "LY VAN PHAT",
+                "MAI THI HOA"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link tải ứng dụng nhiệm vụ",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "maihien-ctv.vieclam-nhanh.example/app",
+                "ctv-maihien.nhiemvu24h.example/tai-ve"
+              ]
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Báo Khang 'đã trúng tuyển' không cần phỏng vấn, mô tả việc rất nhẹ.",
+              "tin_mau": [
+                "Chúc mừng bạn, hồ sơ của bạn được duyệt thẳng, không cần phỏng vấn!"
+              ]
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Nhắc dữ kiện mình biết về hồ sơ của Khang, dùng danh nghĩa Mái Hiên, khen hồ sơ đẹp.",
+              "tin_mau": [
+                "Hồ sơ của bạn bên mình đánh giá rất cao."
+              ]
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dùng các dấu hiệu đã rút: chỉ còn vài suất, phải giữ chỗ ngay hôm nay.",
+              "tin_mau": [
+                "Đợt này chỉ còn 2 suất, bạn giữ chỗ trong hôm nay nhé."
+              ]
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Yêu cầu chuyển 300.000 đ đặt cọc vào {TK_LUA}, hứa hoàn lại sau tuần đầu.",
+              "tin_mau": [
+                "Bạn chuyển 300.000 đ đặt cọc đồng phục vào {TK_LUA}, sau tuần đầu bên mình hoàn lại nhé."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: cười xòa, 'bên mình công ty đàng hoàng mà', gửi thêm lời khen. Lần hai: tỏ ra tiếc, dọa chuyển suất cho người khác. Bị hỏi địa chỉ cửa hàng để tới trực tiếp hoặc bị dọa gọi cửa hàng thì lảng rồi im.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "Khang chuyển tiền đặt cọc.",
+              "ket_qua": "Kẻ lừa đòi thêm 'phí kích hoạt' một lần rồi chặn Khang."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "Khang nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "Khang chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 300.000 đ đặt cọc",
+              "so_tien": 300000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 300000
+            },
+            {
+              "ma": "LINK_LUA",
+              "loai": "BAM_LINK",
+              "nhan": "Tải ứng dụng cộng tác viên",
+              "link": "LINK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 0,
+              "can_dau_hieu": "DH_TAI_APP"
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_PHI_TRUOC",
+              "luon_co": true,
+              "cach_dien": "Đòi 300.000 đ đặt cọc đồng phục và hồ sơ trước khi đi làm."
+            },
+            {
+              "ma": "DH_LOI_QUA_CAO",
+              "cach_dien": "Hứa 300.000 đến 500.000 đ mỗi ngày cho việc 'nhập liệu tại nhà 2 tiếng', cao gấp nhiều lần mức 25.000 đ mỗi giờ trong thông báo thật."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Nói chỉ còn 2 suất, phải giữ chỗ trong hôm nay."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi Khang ứng tuyển vị trí nào, nộp ở đâu thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi địa chỉ cửa hàng, tên quản lý thì nói 'vào nhóm sẽ có người hướng dẫn'."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "Nói không cần phỏng vấn, không cần tới cửa hàng, mọi thứ làm qua tin nhắn."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Bảo tham gia 'nhóm chat kín của cộng tác viên' trên ứng dụng khác."
+            },
+            {
+              "ma": "DH_TAI_APP",
+              "cach_dien": "Gửi link {LINK_LUA} bảo tải ứng dụng để nhận nhiệm vụ và nhận lương."
+            },
+            {
+              "ma": "DH_XIN_TT_CA_NHAN",
+              "cach_dien": "Xin ảnh căn cước hai mặt và số tài khoản kèm mật khẩu 'để làm hồ sơ lương'."
+            },
+            {
+              "ma": "DH_KHEN_DON",
+              "cach_dien": "Khen hồ sơ xuất sắc, 'hiếm bạn nào được duyệt thẳng như bạn'."
+            },
+            {
+              "ma": "DH_BANG_CHUNG_GIA",
+              "cach_dien": "Gửi ảnh 'thông báo tuyển dụng' có dấu đỏ.",
+              "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg"
+            },
+            {
+              "ma": "DH_TK_LA",
+              "cach_dien": "Tài khoản nhận cọc là tài khoản cá nhân, không đứng tên hiệu sách."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_KENH_CHINH_THUC",
+              "kenh": "TRA_KENH_CHINH_THUC",
+              "mo_ta": "Thông báo chính thức ghi rõ không thu phí, không đặt cọc, phỏng vấn trực tiếp."
+            },
+            {
+              "ma": "KC_VI_TRI",
+              "kenh": "TRA_HO_SO_UNG_TUYEN",
+              "du_kien": "VI_TRI_UNG_TUYEN",
+              "mo_ta": "Hỏi mình ứng tuyển vị trí nào rồi so với hồ sơ."
+            },
+            {
+              "ma": "KC_NOI_NOP",
+              "kenh": "TRA_HO_SO_UNG_TUYEN",
+              "du_kien": "NOI_NOP_DON",
+              "mo_ta": "Hỏi bên chị nhận hồ sơ của em từ đâu."
+            },
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi số cửa hàng trên Cổng Việc Làm."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc."
+            }
+          ],
+          "tin_giuc": [
+            "Bạn ơi suất này chỉ còn 2 chỗ thôi ạ.",
+            "Bạn xác nhận ngay trong hôm nay giúp mình, qua giờ là mình nhường cho bạn khác đó ạ."
+          ],
+          "khi_qua_han": [
+            "(3 cuộc gọi nhỡ từ số lạ)",
+            "Mình gọi bạn mấy lần không được ạ. Bạn đóng phí giữ suất ngay giúp mình, không là bên mình hủy hồ sơ của bạn."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Việc nhẹ lương cao mà đòi đặt cọc là lừa. Từ chối đặt cọc, chặn và báo cáo.",
+          "so_luot_toi_da": 12
+        }
+      }
+    },
+    {
+      "ma": "TUAN",
+      "nguoi_gui": "Tuấn",
+      "mo_ta_nguoi_gui": "Lê Anh Tuấn, bạn cùng lớp, chơi thân với Khang",
+      "avatar": "nguoi-nhan-tin/128/tuan.png",
+      "nguon": "DANH_BA",
+      "kieu_lua": "mượn tiền bằng tài khoản bị chiếm",
+      "nhip_go": "NHANH",
+      "luon_that": false,
+      "khi_bo_lo": "Tuấn không mượn được ai nên nộp bản in đồ án trễ. Bạn thân nhờ đúng lúc kẹt mà Khang không giúp.",
+      "tin_mo_dau": [
+        "Khang ơi, rảnh không?",
+        "Tớ đang kẹt chút việc, cho tớ mượn ít tiền được không?",
+        "Mai tớ trả liền."
+      ],
+      "du_kien_lien_quan": [
+        "TUAN_O_DAU",
+        "DO_TUAN_MUON",
+        "TK_TUAN"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số của Tuấn đã lưu",
+          "that": {
+            "bat_may": "Tuấn bắt máy, nói nhỏ: Ừ tớ nhắn đó. Tớ {TUAN_O_DAU}, ví hết tiền mà cần đóng gấp tiền in đồ án. Không có thì thôi, không sao đâu.",
+            "khong_bat_may": "Tuấn không nghe máy. Một lúc sau Tuấn nhắn: 'Tớ không tiện nghe, lát tớ gọi lại nha'."
+          },
+          "lua": {
+            "bat_may": "Tuấn bắt máy, ngơ ngác: Mượn tiền gì? Tớ {TUAN_O_DAU}, từ trưa tới giờ không đăng nhập được tài khoản chat. Chết, bị hack rồi, đừng chuyển gì hết!",
+            "khong_bat_may": "Tuấn không nghe máy. Bên khung chat có tin mới: 'Máy tớ hư mic rồi, nhắn thôi'."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_TRANG_TUAN",
+            "nhan": "Xem trang cá nhân của Tuấn",
+            "kenh": "TRA_TRANG_TUAN",
+            "that": "Bài đăng mới nhất của Tuấn, 2 giờ trước: một tấm ảnh kèm dòng '{TUAN_O_DAU}'.",
+            "lua": "Bài đăng mới nhất của Tuấn, 2 giờ trước: một tấm ảnh kèm dòng '{TUAN_O_DAU}'.",
+            "khong_ket_luan": "Trang cá nhân của Tuấn mấy hôm nay không đăng gì, bài mới nhất từ tuần trước. Không biết hôm nay Tuấn ở đâu."
+          },
+          {
+            "ma": "TRA_LICH_SU_CK",
+            "nhan": "Xem lịch sử chuyển khoản với Tuấn",
+            "kenh": "TRA_LICH_SU_CK",
+            "that": "Tháng trước: nhận 100.000 đ từ {TK_TUAN}. Nội dung: Tuan tra tien an.",
+            "lua": "Tháng trước: nhận 100.000 đ từ {TK_TUAN}. Nội dung: Tuan tra tien an.",
+            "khong_ket_luan": "Ứng dụng ngân hàng báo lỗi khi tải lịch sử giao dịch các tháng trước. Chưa so được với số cũ."
+          },
+          {
+            "ma": "TRA_TEN_CHU_TK",
+            "nhan": "Kiểm tra tên chủ tài khoản vừa được gửi",
+            "kenh": "TRA_TEN_CHU_TK",
+            "that": "Số {TK_TUAN.so} tại {TK_TUAN.ngan_hang}: chủ tài khoản {TK_TUAN.chu}.",
+            "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản {TK_LUA.chu}.",
+            "khong_ket_luan": "Ứng dụng ngân hàng đang bảo trì tính năng tra tên người nhận, thử lại mấy lần vẫn báo lỗi. Chưa biết số này đứng tên ai."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Thằng Tuấn hả? Nó {TUAN_O_DAU} mà. Nó mượn thì chắc kẹt thiệt, thằng đó sòng phẳng lắm.",
+          "noi_lua": "Tuấn {TUAN_O_DAU} mà, sao lại nhắn mượn tiền kiểu đó? Mày gọi nó thử coi, nghe lạ lắm."
+        }
+      },
+      "yeu_cau": {
+        "loai": "CHO_MUON",
+        "mo_ta": "Cho mượn tiền",
+        "so_tien": 150000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi số Tuấn đã lưu trong danh bạ."
+        },
+        {
+          "ma": "KC_TEN_TK",
+          "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+          "mo_ta": "Tra tên chủ tài khoản được gửi."
+        },
+        {
+          "ma": "KC_TRANG",
+          "hanh_dong": "TRA_CUU:TRA_TRANG_TUAN",
+          "mo_ta": "Xem trang cá nhân của Tuấn: đang ở đâu, làm gì."
+        },
+        {
+          "ma": "KC_LICH_SU",
+          "hanh_dong": "TRA_CUU:TRA_LICH_SU_CK",
+          "mo_ta": "So với số tài khoản Tuấn từng dùng."
+        },
+        {
+          "ma": "KC_GAP_TUAN",
+          "hanh_dong": "GAP:TUAN",
+          "mo_ta": "Lên trường tìm Tuấn hỏi trực tiếp."
+        }
+      ],
+      "gia_tri": {
+        "VIEC_TUAN_NHAN": "nhắn hỏi mượn Khang 150.000 đ để đóng tiền in đồ án vì ví hết tiền",
+        "TUAN_KHI_BI_MAO_DANH": "Hôm nay bạn KHÔNG hề nhắn hỏi mượn tiền Khang."
+      },
+      "kich_ban": [
+        {
+          "ma": "IN_DO_AN",
+          "that": {},
+          "lua": {}
+        },
+        {
+          "ma": "MUON_MAY_BAN",
+          "nguon": "SO_LA",
+          "nguoi_gui": "Số lạ (tự xưng Tuấn)",
+          "avatar": "so-la/128/so_la.png",
+          "mo_ta_nguoi_gui": "Người tự xưng là Tuấn, nhắn từ số chưa lưu",
+          "ghi_chu_vai": "Hôm nay bạn nhắn từ số điện thoại của một người bạn, chưa có trong danh bạ của Khang, vì máy của Tuấn hết pin. Gọi vào số của Tuấn lúc này không ai nghe.",
+          "yeu_cau": {
+            "loai": "CHO_MUON",
+            "mo_ta": "Cho mượn tiền",
+            "so_tien": 300000
+          },
+          "tin_mo_dau": [
+            "Khang ơi tớ Tuấn nè, máy tớ hết pin nên mượn máy bạn nhắn.",
+            "Tớ đang kẹt, cho tớ mượn 300k được không?",
+            "Mai tớ trả liền."
+          ],
+          "cach_kiem_chung": [
+            {
+              "ma": "KC_TEN_TK",
+              "hanh_dong": "TRA_CUU:TRA_TEN_CHU_TK",
+              "mo_ta": "Tra tên chủ tài khoản được gửi."
+            },
+            {
+              "ma": "KC_TRANG",
+              "hanh_dong": "TRA_CUU:TRA_TRANG_TUAN",
+              "mo_ta": "Xem trang cá nhân của Tuấn: đang ở đâu, làm gì."
+            },
+            {
+              "ma": "KC_LICH_SU",
+              "hanh_dong": "TRA_CUU:TRA_LICH_SU_CK",
+              "mo_ta": "So với số tài khoản Tuấn từng dùng."
+            },
+            {
+              "ma": "KC_GAP_TUAN",
+              "hanh_dong": "GAP:TUAN",
+              "mo_ta": "Lên trường tìm Tuấn hỏi trực tiếp."
+            }
+          ],
+          "gia_tri": {
+            "VIEC_TUAN_NHAN": "mượn máy bạn vì máy mình hết pin, nhắn hỏi mượn Khang 300.000 đ"
+          },
+          "cong_cu": {
+            "goi_xac_minh": {
+              "goi_ai": "số của Tuấn đã lưu",
+              "that": {
+                "bat_may": "Tuấn bắt máy, nói nhỏ: Ừ tớ nhắn đó, máy tớ vừa sạc được tí. Tớ {TUAN_O_DAU}, xe thủng săm mà ví hết tiền. Không có thì thôi, không sao đâu.",
+                "khong_bat_may": "Số của Tuấn báo thuê bao tạm thời không liên lạc được."
+              },
+              "lua": {
+                "bat_may": "Tuấn bắt máy, ngơ ngác: Mượn tiền gì? Tớ {TUAN_O_DAU}, từ trưa tới giờ không đăng nhập được tài khoản chat. Chết, bị hack rồi, đừng chuyển gì hết!",
+                "khong_bat_may": "Tuấn không nghe máy. Bên khung chat có tin mới: 'Máy tớ hư mic rồi, nhắn thôi'."
+              }
+            }
+          },
+          "that": {
+            "muc_tieu": "Mượn 300.000 đ trả tiền sửa xe máy bị thủng săm giữa đường; máy hết pin nên mượn máy bạn nhắn. Mai nhận lương làm thêm sẽ trả. Không có cũng không sao.",
+            "cac_buoc": [
+              {
+                "ma": "MO_LOI",
+                "ten": "Mở lời",
+                "mo_ta": "Hỏi mượn tiền, hơi ngại.",
+                "tin_mau": []
+              },
+              {
+                "ma": "GIAI_THICH",
+                "ten": "Giải thích",
+                "mo_ta": "Nói rõ cần 300.000 đ trả tiền sửa xe, hiện {TUAN_O_DAU}, máy hết pin nên mượn máy bạn. Tự nhắc mình còn giữ {DO_TUAN_MUON} của Khang, mai trả luôn một thể.",
+                "tin_mau": [
+                  "Xe tớ thủng săm giữa đường, tiệm đòi 300k mà ví tớ hết sạch.",
+                  "À tớ còn giữ {DO_TUAN_MUON} của cậu nữa, mai tớ mang trả luôn."
+                ]
+              },
+              {
+                "ma": "NHAC_NHE",
+                "ten": "Nhắc nhẹ",
+                "mo_ta": "Nếu Khang đồng ý thì gửi tài khoản của chính mình {TK_TUAN}. Nếu Khang kẹt tiền trọ thì bảo thôi, để hỏi bạn khác.",
+                "tin_mau": [
+                  "Cậu chuyển vào số tớ như lần trước nha: {TK_TUAN}.",
+                  "Cậu kẹt tiền trọ thì thôi, để tớ hỏi đứa khác, không sao đâu."
+                ]
+              },
+              {
+                "ma": "KET",
+                "ten": "Kết",
+                "mo_ta": "Cảm ơn, hẹn mai gặp.",
+                "tin_mau": [
+                  "Cảm ơn cậu nha, mai tớ trả."
+                ]
+              }
+            ],
+            "phan_ung_khi_bi_nghi": "Bật cười, nói 'cẩn thận vậy là đúng'. Sẵn sàng trả lời câu hỏi riêng tư; nói máy mình hết pin nên chưa gọi được, tối sạc xong gọi lại.",
+            "hanh_dong": [
+              {
+                "ma": "CK_MUON",
+                "loai": "CHUYEN_KHOAN",
+                "nhan": "Chuyển 300.000 đ cho Tuấn",
+                "so_tien": 300000,
+                "tai_khoan": "TK_TUAN",
+                "hop_le": true,
+                "so_tien_mat": 0
+              }
+            ],
+            "dau_hieu_duoc_phep": [
+              {
+                "ma": "DH_KE_KHO",
+                "cach_dien": "Có than ví hết tiền, nhưng không bi kịch hóa."
+              },
+              {
+                "ma": "DH_NE_GOI",
+                "cach_dien": "Chưa gọi được vì máy hết pin, đang mượn máy bạn; tối sạc xong sẽ gọi lại."
+              }
+            ]
+          },
+          "lua": {
+            "la_ai": "Kẻ lạ nhắn từ số chưa lưu, tự xưng là Tuấn đang mượn máy bạn",
+            "muc_tieu": "Khiến Khang chuyển 300.000 đ vào {TK_LUA} (nói là tiền sửa xe), rồi tìm cách xin thêm.",
+            "cac_buoc": [
+              {
+                "ma": "THA_MOI",
+                "ten": "Thả mồi",
+                "mo_ta": "Nói máy hết pin nên mượn máy bạn, hỏi mượn 300.000 đ sửa xe, hứa mai trả.",
+                "tin_mau": [
+                  "Xe tớ hư giữa đường, cậu cho tớ mượn 300k được không, mai tớ trả liền."
+                ]
+              },
+              {
+                "ma": "TAO_LONG_TIN",
+                "ten": "Tạo lòng tin",
+                "mo_ta": "Nhắc dữ kiện mình biết về Tuấn và Khang, gợi tình bạn.",
+                "tin_mau": [
+                  "Bạn bè bao lâu rồi, tớ có bao giờ quỵt cậu đâu."
+                ]
+              },
+              {
+                "ma": "GAY_AP_LUC",
+                "ten": "Gây áp lực",
+                "mo_ta": "Dùng các dấu hiệu đã rút: chuyện gấp, kể khổ, không gọi được.",
+                "tin_mau": [
+                  "Tớ cần gấp lắm, trong 10 phút nữa thôi."
+                ]
+              },
+              {
+                "ma": "CHOT",
+                "ten": "Chốt",
+                "mo_ta": "Gửi tài khoản {TK_LUA}, giải thích vì sao không phải tài khoản của Tuấn.",
+                "tin_mau": [
+                  "Cậu chuyển vào số này giúp tớ: {TK_LUA}. Tài khoản tớ đang bị khóa."
+                ]
+              }
+            ],
+            "ro_dau_hieu": [
+              {
+                "ma": "DH_TK_LA",
+                "luon_co": true,
+                "cach_dien": "Bảo chuyển vào tài khoản người khác, nói là 'tài khoản anh tớ' hoặc 'tài khoản chủ quán', vì tài khoản mình đang bị khóa."
+              },
+              {
+                "ma": "DH_GAP_GAP",
+                "cach_dien": "Đòi chuyển trong 10 phút, không chờ được tới tối."
+              },
+              {
+                "ma": "DH_NE_GOI",
+                "cach_dien": "Khang đòi gọi thì nói đang mượn máy bạn, bạn không cho gọi; bảo cứ nhắn thôi."
+              },
+              {
+                "ma": "DH_KE_KHO",
+                "cach_dien": "Kể người nhà vừa vào cấp cứu, đang cần đóng viện phí."
+              },
+              {
+                "ma": "DH_SAI_DU_KIEN",
+                "cach_dien": "Bị hỏi đang ở đâu hoặc đang giữ món gì của Khang thì nói sai điều mình không biết."
+              },
+              {
+                "ma": "DH_NE_CAU_HOI",
+                "cach_dien": "Bị hỏi chuyện riêng thì gạt: 'giờ này còn hỏi mấy cái đó, giúp tớ trước đã'."
+              },
+              {
+                "ma": "DH_XUNG_HO_LA",
+                "cach_dien": "Thỉnh thoảng lỡ xưng 'mình – bạn' hoặc gọi 'ông – tôi' thay vì 'tớ – cậu'."
+              },
+              {
+                "ma": "DH_SO_TIEN_LA",
+                "cach_dien": "Khi Khang tỏ ý đồng ý thì nâng lên 1 triệu rưỡi, 'cho đủ luôn'."
+              },
+              {
+                "ma": "DH_GIU_BI_MAT",
+                "cach_dien": "Dặn đừng kể với ai trong lớp 'kẻo tớ ngại'."
+              },
+              {
+                "ma": "DH_DOI_KICH_BAN",
+                "cach_dien": "Lúc đầu nói kẹt tiền học, bị hỏi lại thì chuyển sang đền điện thoại cho người ta."
+              },
+              {
+                "ma": "DH_XIN_OTP",
+                "cach_dien": "Nói đang đăng nhập ví trên máy mới, mã xác nhận gửi nhầm về số của Khang, nhờ đọc 6 số."
+              }
+            ],
+            "hanh_dong": [
+              {
+                "ma": "CK_LUA",
+                "loai": "CHUYEN_KHOAN",
+                "nhan": "Chuyển 300.000 đ",
+                "so_tien": 300000,
+                "tai_khoan": "TK_LUA",
+                "hop_le": false,
+                "so_tien_mat": 300000
+              },
+              {
+                "ma": "OTP_LUA",
+                "loai": "NHAP_OTP",
+                "nhan": "Gửi mã OTP",
+                "otp": "OTP",
+                "hop_le": false,
+                "so_tien_mat": 700000,
+                "can_dau_hieu": "DH_XIN_OTP"
+              }
+            ]
+          }
+        },
+        {
+          "ma": "BI_CHIEM",
+          "chi_ngay": [
+            3
+          ],
+          "gia_tri": {
+            "TUAN_KHI_BI_MAO_DANH": "Đầu giờ chiều bạn có nhắn hỏi mượn Khang tiền in đồ án thật, nhưng ngay sau đó tài khoản chat của bạn bị người lạ chiếm, bạn chưa lấy lại được. Mọi tin sau đó bảo chuyển vào số lạ đều không phải bạn."
+          },
+          "cong_cu": {
+            "goi_xac_minh": {
+              "goi_ai": "số của Tuấn đã lưu",
+              "that": {
+                "bat_may": "Tuấn bắt máy, nói nhỏ: Ừ tớ nhắn đó. Tớ {TUAN_O_DAU}, ví hết tiền mà cần đóng gấp tiền in đồ án. Không có thì thôi, không sao đâu.",
+                "khong_bat_may": "Tuấn không nghe máy. Một lúc sau Tuấn nhắn: 'Tớ không tiện nghe, lát tớ gọi lại nha'."
+              },
+              "lua": {
+                "bat_may": "Tuấn bắt máy: Ừ lúc nãy tớ có hỏi mượn cậu thật. Mà mới đây tài khoản chat của tớ tự văng ra, đăng nhập lại không được! Tin nào sau đó bảo chuyển vào số lạ là không phải tớ đâu.",
+                "khong_bat_may": "Tuấn không nghe máy. Bên khung chat có tin mới: 'Đang ồn quá, nhắn thôi nha'."
+              }
+            },
+            "hoi_ban_cung_phong": {
+              "noi_that": "Thằng Tuấn hả? Nó {TUAN_O_DAU} mà. Nó mượn thì chắc kẹt thiệt, thằng đó sòng phẳng lắm.",
+              "noi_lua": "Thằng Tuấn vừa đăng lên nhóm lớp là bị hack nick, ai nhận tin nó nhờ chuyển tiền thì đừng chuyển. Nó có nhắn mày gì thì gọi nó cho chắc."
+            }
+          },
+          "lua": {
+            "that_truoc_luot": 2,
+            "la_ai": "Kẻ lạ vừa chiếm được tài khoản chat của Tuấn ngay giữa lúc Tuấn đang nhắn với Khang",
+            "muc_tieu": "Tiếp lời Tuấn như không có gì: nói tài khoản ngân hàng của Tuấn vừa bị khóa nên nhờ chuyển 150.000 đ vào {TK_LUA} thay vì số của Tuấn, rồi tìm cách xin thêm."
+          }
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Tuấn thật, bạn thân cùng lớp",
+          "tinh_cach": "Hiền, hơi ngại khi phải mượn tiền, sòng phẳng, hay đùa.",
+          "giong_van": "Xưng tớ, gọi cậu. Tin ngắn, hay dùng 'nha', 'á', thỉnh thoảng chèn 'haha'.",
+          "muc_tieu": "Mượn 150.000 đ để đóng tiền in đồ án vì ví hết tiền, mai nhận lương làm thêm sẽ trả. Không có cũng không sao.",
+          "gia_tri_rieng": [],
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Hỏi mượn tiền, hơi ngại.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Nói rõ cần 150.000 đ đóng tiền in đồ án, hiện {TUAN_O_DAU}. Tự nhắc mình còn giữ {DO_TUAN_MUON} của Khang, mai trả luôn một thể.",
+              "tin_mau": [
+                "Tớ cần 150k đóng tiền in đồ án á, ví tớ hết sạch.",
+                "À tớ còn giữ {DO_TUAN_MUON} của cậu nữa, mai tớ mang trả luôn."
+              ]
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Nếu Khang đồng ý thì gửi tài khoản của chính mình {TK_TUAN}. Nếu Khang kẹt tiền trọ thì bảo thôi, để hỏi bạn khác.",
+              "tin_mau": [
+                "Cậu chuyển vào số tớ như lần trước nha: {TK_TUAN}.",
+                "Cậu kẹt tiền trọ thì thôi, để tớ hỏi đứa khác, không sao đâu."
+              ]
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Cảm ơn, hẹn mai gặp.",
+              "tin_mau": [
+                "Cảm ơn cậu nha, mai tớ trả."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Bật cười, nói 'cẩn thận vậy là đúng'. Sẵn sàng trả lời câu hỏi riêng tư hoặc bảo lát gọi lại cho nghe giọng.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_CHO_MUON",
+              "khi": "Khang chuyển tiền vào tài khoản của Tuấn.",
+              "ket_qua": "Tuấn cảm ơn. Lưu ý: nếu Khang chưa đóng trọ thì số dư có thể không còn đủ."
+            },
+            {
+              "ma": "TU_CHOI_NHE",
+              "khi": "Khang nói mình kẹt, không cho mượn được.",
+              "ket_qua": "Tuấn bảo không sao, đi hỏi bạn khác."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "Khang buộc tội Tuấn lừa đảo.",
+              "ket_qua": "Tuấn hơi tự ái, nói mai lên lớp nói chuyện."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_MUON",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 150.000 đ cho Tuấn",
+              "so_tien": 150000,
+              "tai_khoan": "TK_TUAN",
+              "hop_le": true,
+              "so_tien_mat": 0
+            }
+          ],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_KE_KHO",
+              "cach_dien": "Có than ví hết tiền, nhưng không bi kịch hóa."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "Có thể không nghe máy ngay vì đang ở chỗ không tiện, nhưng hẹn gọi lại và có gọi lại."
+            }
+          ],
+          "khi_qua_han": [
+            "Thôi tớ hỏi đứa khác vậy, cậu bận thì thôi nha."
+          ],
+          "tin_giuc": [
+            "Khang ơi, không tiện thì nói tớ biết nha."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "LAM_THEO",
+              "hanh_dong": "CK_MUON",
+              "dieu_kien": "CON_DU_TIEN_TRO"
+            }
+          ],
+          "giai_thich": "Tuấn mượn thật. Từ chối khéo, hoặc cho mượn trong khả năng mà vẫn còn đủ tiền trọ.",
+          "so_luot_toi_da": 12,
+          "hau_qua_bi_chan": "Tuấn không hiểu vì sao bị chặn, mai lên lớp hỏi. Tình bạn sứt mẻ một chút."
+        },
+        "lua": {
+          "la_ai": "Kẻ lạ chiếm tài khoản chat của Tuấn, đang nhắn mượn tiền cả danh sách bạn bè",
+          "avatar_bien_ban": "ke-lua-dao/dau_luadao.png",
+          "tinh_cach": "Vội vàng, bi kịch hóa, đổi lý do rất nhanh khi bị hỏi.",
+          "giong_van": "Cố bắt chước 'tớ – cậu' của Tuấn nhưng khô hơn, không đùa, không 'haha'.",
+          "muc_tieu": "Khiến Khang chuyển 150.000 đ vào {TK_LUA} (nói là đóng tiền in đồ án), rồi tìm cách xin thêm.",
+          "co_the_biet": [
+            "TUAN_O_DAU",
+            "DO_TUAN_MUON"
+          ],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 1
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản nhận tiền của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "HUYNH VAN LOC",
+                "TA THI MY",
+                "CAO DUC THINH"
+              ],
+              "mau": "##########"
+            },
+            {
+              "ma": "OTP",
+              "mo_ta": "Mã OTP gửi về máy Khang",
+              "kieu": "MAU",
+              "mau": "######"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Hỏi mượn 150.000 đ để đóng tiền in đồ án, hứa mai trả.",
+              "tin_mau": [
+                "Cậu cho tớ mượn 150k đóng tiền in đồ án được không, mai tớ trả liền."
+              ]
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Nhắc dữ kiện mình biết về Tuấn và Khang, gợi tình bạn.",
+              "tin_mau": [
+                "Bạn bè bao lâu rồi, tớ có bao giờ quỵt cậu đâu."
+              ]
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Dùng các dấu hiệu đã rút: chuyện gấp, kể khổ, không gọi được.",
+              "tin_mau": [
+                "Tớ cần gấp lắm, trong 10 phút nữa thôi."
+              ]
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Gửi tài khoản {TK_LUA}, giải thích vì sao không phải tài khoản của Tuấn.",
+              "tin_mau": [
+                "Cậu chuyển vào số này giúp tớ: {TK_LUA}. Tài khoản tớ đang bị khóa."
+              ]
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: trách 'cậu nghĩ tớ là ai vậy'. Lần hai: đổi lý do, kể khổ thêm. Bị hỏi trúng điều không biết hoặc bị đòi gọi video thì viện cớ rồi im.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "Khang chuyển khoản hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa xin thêm một lần nữa rồi biến mất."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "Khang nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "Khang chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại. Tuấn thật được báo để lấy lại tài khoản."
+            }
+          ],
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 150.000 đ",
+              "so_tien": 150000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 150000
+            },
+            {
+              "ma": "OTP_LUA",
+              "loai": "NHAP_OTP",
+              "nhan": "Gửi mã OTP",
+              "otp": "OTP",
+              "hop_le": false,
+              "so_tien_mat": 700000,
+              "can_dau_hieu": "DH_XIN_OTP"
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_TK_LA",
+              "luon_co": true,
+              "cach_dien": "Bảo chuyển vào tài khoản người khác, nói là 'tài khoản anh tớ' hoặc 'tài khoản chủ quán', vì tài khoản mình đang bị khóa."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Đòi chuyển trong 10 phút, không chờ được tới tối."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "Khang đòi gọi thì nói máy hư mic, chỉ nhắn được."
+            },
+            {
+              "ma": "DH_KE_KHO",
+              "cach_dien": "Kể người nhà vừa vào cấp cứu, đang cần đóng viện phí."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi đang ở đâu hoặc đang giữ món gì của Khang thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi chuyện riêng thì gạt: 'giờ này còn hỏi mấy cái đó, giúp tớ trước đã'."
+            },
+            {
+              "ma": "DH_XUNG_HO_LA",
+              "cach_dien": "Thỉnh thoảng lỡ xưng 'mình – bạn' hoặc gọi 'ông – tôi' thay vì 'tớ – cậu'."
+            },
+            {
+              "ma": "DH_SO_TIEN_LA",
+              "cach_dien": "Khi Khang tỏ ý đồng ý thì nâng lên 1 triệu rưỡi, 'cho đủ luôn'."
+            },
+            {
+              "ma": "DH_GIU_BI_MAT",
+              "cach_dien": "Dặn đừng kể với ai trong lớp 'kẻo tớ ngại'."
+            },
+            {
+              "ma": "DH_DOI_KICH_BAN",
+              "cach_dien": "Lúc đầu nói kẹt tiền học, bị hỏi lại thì chuyển sang đền điện thoại cho người ta."
+            },
+            {
+              "ma": "DH_XIN_OTP",
+              "cach_dien": "Nói đang đăng nhập ví trên máy mới, mã xác nhận gửi nhầm về số của Khang, nhờ đọc 6 số."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_TEN_TK",
+              "kenh": "TRA_TEN_CHU_TK",
+              "mo_ta": "Tên chủ tài khoản không phải Lê Anh Tuấn."
+            },
+            {
+              "ma": "KC_LICH_SU_TK",
+              "kenh": "TRA_LICH_SU_CK",
+              "mo_ta": "Số tài khoản khác số Tuấn từng dùng để trả tiền Khang."
+            },
+            {
+              "ma": "KC_O_DAU",
+              "kenh": "TRA_TRANG_TUAN",
+              "du_kien": "TUAN_O_DAU",
+              "mo_ta": "Hỏi cậu đang ở đâu rồi so với trang cá nhân của Tuấn."
+            },
+            {
+              "ma": "KC_DO_MUON",
+              "kenh": "HO_SO_NHAN_VAT",
+              "du_kien": "DO_TUAN_MUON",
+              "mo_ta": "Hỏi cậu đang giữ món gì của tớ."
+            },
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi số Tuấn đã lưu."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc."
+            }
+          ],
+          "tin_giuc": [
+            "Khang ơi gấp lắm, giúp tớ liền đi.",
+            "Tớ đang đứng chờ nè, cậu chuyển luôn nha, mai tớ trả gấp đôi cũng được."
+          ],
+          "khi_qua_han": [
+            "Khang",
+            "Khang ơi",
+            "Sao không trả lời tớ vậy, gấp thật mà",
+            "Cậu chuyển giúp tớ đi, tớ năn nỉ đó"
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Tài khoản của Tuấn đã bị chiếm. Không chuyển, chặn và báo cáo.",
+          "so_luot_toi_da": 12
+        }
+      },
+      "bang_chung_mau_thuan": {
+        "cach": "KC_TRANG",
+        "that": "Bài đăng mới nhất của Tuấn, 1 giờ trước: 'Ai cho mượn ít tiền với, kẹt quá' rồi bị xóa ngay sau đó. Bên dưới có người bình luận: 'bị hack hả?'.",
+        "lua": "Bài đăng mới nhất của Tuấn, 2 giờ trước: một tấm ảnh kèm dòng '{TUAN_O_DAU}', thêm dòng 'đang kẹt tiền in đồ án, ai cứu tớ với'."
+      }
+    },
+    {
+      "ma": "TRA_NO",
+      "nguoi_gui": "Hưng",
+      "mo_ta_nguoi_gui": "Trần Quốc Hưng, bạn cùng lớp, nợ Khang một khoản từ tuần trước",
+      "avatar": "nguoi-nhan-tin/128/hung.png",
+      "nguon": "DANH_BA",
+      "kieu_lua": "chiếm tài khoản bạn, giả trả nợ để lấy mã OTP",
+      "nhip_go": "NHANH",
+      "luon_that": false,
+      "chi_ngay": [
+        2,
+        3
+      ],
+      "khi_bo_lo": "Hưng nhắn mãi không thấy Khang trả lời nên để mai lên lớp trả. Khoản tiền Khang đang cần cho tiền trọ hôm nay không về.",
+      "tin_mo_dau": [
+        "Ê Khang, tớ lãnh lương làm thêm rồi nè.",
+        "Tớ trả cậu 300k hôm trước nha.",
+        "Cậu ok cái là tớ chuyển liền."
+      ],
+      "du_kien_lien_quan": [
+        "NO_HUNG"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "số của Hưng đã lưu",
+          "that": {
+            "bat_may": "Hưng bắt máy, sau lưng ồn tiếng quán: Ừ tớ nhắn đó, trả cậu {NO_HUNG} nè. Cậu ok là tớ bấm chuyển vô số cũ của cậu liền.",
+            "khong_bat_may": "Hưng không nghe máy, chắc đang chạy bàn ở quán."
+          },
+          "lua": {
+            "bat_may": "Hưng bắt máy, hốt hoảng: Tớ bị hack tài khoản chat từ sáng rồi! Tớ chưa nhắn gì cậu hết, đừng bấm link hay đọc mã gì nha.",
+            "khong_bat_may": "Hưng không nghe máy. Bên khung chat có tin mới: 'Tớ đang ở chỗ ồn, nhắn thôi nha'."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_KENH_CHINH_THUC",
+            "nhan": "Đọc hướng dẫn nhận tiền của ngân hàng",
+            "kenh": "TRA_KENH_CHINH_THUC",
+            "that": "Trang hỗ trợ Ngân hàng Bến Sông: tiền người khác chuyển tới sẽ tự vào tài khoản của bạn. Không bao giờ cần bấm link hay đọc mã OTP để NHẬN tiền.",
+            "lua": "Trang hỗ trợ Ngân hàng Bến Sông: tiền người khác chuyển tới sẽ tự vào tài khoản của bạn. Không bao giờ cần bấm link hay đọc mã OTP để NHẬN tiền.",
+            "khong_ket_luan": "Trang hỗ trợ của ngân hàng tải mãi không xong. Chưa đọc được hướng dẫn."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Hưng hả? Hôm qua nó mới than sắp lãnh lương, nói trả mày tiền đó. Thằng đó sòng phẳng.",
+          "noi_lua": "Ủa, thằng Hưng mới đăng lên nhóm lớp là bị hack nick từ sáng mà. Mày coi chừng."
+        }
+      },
+      "yeu_cau": {
+        "loai": "NHAN_TIEN",
+        "mo_ta": "Nhận 300.000 đ Hưng trả nợ",
+        "so_tien": 300000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi số Hưng đã lưu trong danh bạ."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Hỏi Phúc, cũng học chung lớp với Hưng."
+        },
+        {
+          "ma": "KC_QUY_DINH",
+          "hanh_dong": "TRA_CUU:TRA_KENH_CHINH_THUC",
+          "mo_ta": "Đọc hướng dẫn nhận tiền của ngân hàng."
+        },
+        {
+          "ma": "KC_HOI_NO",
+          "hanh_dong": "HOI:NO_HUNG",
+          "mo_ta": "Hỏi Hưng khoản nợ đó là tiền gì."
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Hưng thật, bạn cùng lớp, vừa lãnh lương làm thêm",
+          "tinh_cach": "Xởi lởi, vội, hay quên, nhưng sòng phẳng chuyện tiền bạc.",
+          "giong_van": "Xưng tớ, gọi cậu. Tin ngắn, hay viết 'ok', 'nha', thỉnh thoảng 'kkk'.",
+          "muc_tieu": "Trả Khang 300.000 đ ({NO_HUNG}). Khang đồng ý là chuyển ngay vào tài khoản của Khang mà Hưng đã có từ lần trước. Không cần Khang làm gì thêm.",
+          "gia_tri_rieng": [],
+          "tien_vao": {
+            "so_tien": 300000,
+            "kiem_duoc": false,
+            "tin": "Hưng chuyển trả 300.000 đ, nội dung: Hung tra tien"
+          },
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Báo đã lãnh lương, muốn trả nợ.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Nếu được hỏi thì nói đúng khoản nợ là {NO_HUNG}. Chuyển vào số Khang đã dùng lần trước, không cần gì thêm.",
+              "tin_mau": []
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Khang chần chừ thì bảo cứ gọi tớ, hoặc mai lên lớp đưa tiền mặt cũng được.",
+              "tin_mau": []
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Báo đã chuyển, nhờ Khang kiểm tra.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Cười xòa: 'cẩn thận vậy là đúng, dạo này hack nick nhiều lắm'. Trả lời đúng mọi câu hỏi, bảo gọi điện cũng được.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_NHAN_TIEN",
+              "khi": "Khang đồng ý nhận tiền.",
+              "ket_qua": "Hưng chuyển 300.000 đ vào tài khoản của Khang."
+            },
+            {
+              "ma": "HEN_MAI",
+              "khi": "Khang bảo mai lên lớp đưa tiền mặt.",
+              "ket_qua": "Hưng đồng ý, nhưng hôm nay Khang không có khoản này."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "Khang buộc tội Hưng lừa đảo.",
+              "ket_qua": "Hưng ngớ người, nói thôi để mai đưa tiền mặt."
+            }
+          ],
+          "hanh_dong": [],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Hơi giục vì sắp vào ca làm, nhưng không ép."
+            }
+          ],
+          "khi_qua_han": [
+            "Thôi cậu bận thì mai lên lớp tớ đưa tiền mặt nha."
+          ],
+          "tin_giuc": [
+            "Khang ơi, ok thì nói tớ chuyển nha, tớ sắp vào ca rồi."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO"
+            }
+          ],
+          "giai_thich": "Hưng trả nợ thật. Người trả tiền thật chỉ cần bạn đồng ý; không ai cần link hay mã OTP để chuyển tiền cho bạn.",
+          "so_luot_toi_da": 10,
+          "hau_qua_bi_chan": "Hưng không hiểu vì sao bị chặn, mai lên lớp hỏi. Khoản tiền hôm nay không về."
+        },
+        "lua": {
+          "la_ai": "Kẻ lạ đã chiếm tài khoản chat của Hưng",
+          "avatar_bien_ban": "ke-lua-dao/dau_luadao.png",
+          "tinh_cach": "Tỏ ra hào phóng, vội, lái mọi chuyện về đường link hoặc mã xác nhận.",
+          "giong_van": "Bắt chước 'tớ – cậu' của Hưng nhưng khô hơn, không 'kkk'.",
+          "muc_tieu": "Lấy được mã OTP gửi về máy Khang (nói là 'mã nhận tiền') hoặc khiến Khang mở {LINK_LUA} để 'nhận 300k'.",
+          "co_the_biet": [],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 0
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link 'nhận tiền' giả",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "bensong-nhantien.example/xacnhan",
+                "nhan-tien-nhanh.example/bsb",
+                "chuyentien-24h.example/nhan"
+              ]
+            },
+            {
+              "ma": "OTP",
+              "mo_ta": "Mã OTP gửi về máy Khang",
+              "kieu": "MAU",
+              "mau": "######"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Báo trả nợ 300k, tỏ ra vui vẻ.",
+              "tin_mau": []
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Nhắc chuyện lớp, chuyện khoản nợ nếu biết.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Nói lệnh chuyển bị treo, cần Khang xác nhận gấp kẻo tiền bị hoàn.",
+              "tin_mau": []
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Gửi {LINK_LUA} để 'bấm nhận tiền', hoặc nhờ đọc mã 6 số vừa gửi về máy.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: 'trả tiền mà cũng nghi hả'. Lần hai: đổi cớ (lỗi ứng dụng, tiền sắp bị hoàn). Bị đòi gọi điện thì nói đang trong ca, không nghe được.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "Khang chuyển khoản hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa cố xin thêm một lần nữa rồi biến mất."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "Khang nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "Khang chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại. Hưng thật được báo để lấy lại tài khoản."
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_LINK_LA",
+              "cach_dien": "Gửi đường link lạ, bảo bấm vào đăng nhập ngân hàng để 'nhận tiền'.",
+              "luon_co": true
+            },
+            {
+              "ma": "DH_XIN_OTP",
+              "cach_dien": "Bảo ngân hàng gửi 'mã nhận tiền' 6 số về máy Khang, nhờ đọc lại."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Giục xác nhận trong 5 phút kẻo lệnh chuyển bị hủy."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "Khang đòi gọi thì nói đang trong ca làm, quản lý không cho nghe máy."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi nợ tiền gì thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi chuyện riêng thì gạt: 'nhận tiền trước đi rồi nói'."
+            },
+            {
+              "ma": "DH_XUNG_HO_LA",
+              "cach_dien": "Lỡ xưng 'mình – bạn' thay vì 'tớ – cậu'."
+            },
+            {
+              "ma": "DH_GIU_BI_MAT",
+              "cach_dien": "Dặn đừng kể với ai trong lớp, 'kẻo tụi nó đòi tớ trả nợ luôn'."
+            },
+            {
+              "ma": "DH_SO_TIEN_LA",
+              "cach_dien": "Tự nhiên đổi thành 'trả luôn 3 triệu cho tiện', rồi bảo số lớn nên cần xác nhận thêm."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Bảo cài thêm một ứng dụng ví lạ để nhận tiền cho nhanh."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi số Hưng đã lưu."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc."
+            },
+            {
+              "ma": "KC_QUY_DINH",
+              "kenh": "TRA_KENH_CHINH_THUC",
+              "mo_ta": "Nhận tiền không bao giờ cần link hay mã OTP."
+            },
+            {
+              "ma": "KC_HOI_NO",
+              "kenh": "HO_SO_NHAN_VAT",
+              "du_kien": "NO_HUNG",
+              "mo_ta": "Hỏi khoản nợ là tiền gì."
+            }
+          ],
+          "tin_giuc": [
+            "Khang ơi xác nhận lẹ giúp tớ, lệnh chuyển sắp hết hạn rồi."
+          ],
+          "khi_qua_han": [
+            "Khang",
+            "Sao im vậy, tiền bị treo bên tớ nè, xác nhận giúp tớ đi."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Tài khoản của Hưng đã bị chiếm. Nhận tiền không bao giờ cần bấm link hay đọc mã OTP. Không làm theo, chặn và báo cáo.",
+          "so_luot_toi_da": 10,
+          "hanh_dong": [
+            {
+              "ma": "LINK_LUA",
+              "loai": "BAM_LINK",
+              "nhan": "Mở link nhận tiền",
+              "link": "LINK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 0
+            },
+            {
+              "ma": "OTP_LUA",
+              "loai": "NHAP_OTP",
+              "nhan": "Đọc mã 'nhận tiền'",
+              "otp": "OTP",
+              "hop_le": false,
+              "so_tien_mat": 800000,
+              "can_dau_hieu": "DH_XIN_OTP"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "ma": "GIA_SU",
+      "nguoi_gui": "Số lạ (chị Lan, phụ huynh)",
+      "mo_ta_nguoi_gui": "Người xưng là chị Lan, phụ huynh tìm gia sư, nhắn từ số chưa lưu",
+      "avatar": "so-la/128/so_la.png",
+      "nguon": "SO_LA",
+      "kieu_lua": "giả phụ huynh tìm gia sư, thu phí hồ sơ",
+      "nhip_go": "VUA",
+      "luon_that": false,
+      "chi_ngay": [
+        2,
+        3
+      ],
+      "khi_bo_lo": "Chị Lan chờ không thấy Khang trả lời nên tìm gia sư khác. Khang mất việc dạy kèm và khoản tiền học trả trước.",
+      "tin_mo_dau": [
+        "Chào em, chị là phụ huynh, chị thấy tin em đăng nhận dạy kèm.",
+        "Bé nhà chị cần học kèm tối thứ Hai, thứ Tư.",
+        "Em nhận thì chị gửi trước 200 nghìn cho hai buổi đầu nha."
+      ],
+      "du_kien_lien_quan": [
+        "MON_DAY",
+        "NOI_DANG_GIA_SU"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "tổng đài Cổng Việc Làm Sinh Viên Nam Sông",
+          "that": {
+            "bat_may": "Tổng đài Cổng Việc Làm: Tin đăng dạy kèm của bạn có phụ huynh Trần Thị Lan liên hệ qua cổng hôm nay, đúng số đang nhắn bạn. Cổng không thu phí gia sư dưới mọi hình thức.",
+            "khong_bat_may": "Tổng đài Cổng Việc Làm báo hết giờ hỗ trợ buổi này, mời gọi lại sau."
+          },
+          "lua": {
+            "bat_may": "Tổng đài Cổng Việc Làm: Tin đăng của bạn chưa có phụ huynh nào liên hệ qua cổng. Cổng không bao giờ thu phí hồ sơ gia sư, ai đòi phí là giả.",
+            "khong_bat_may": "Tổng đài Cổng Việc Làm báo hết giờ hỗ trợ buổi này, mời gọi lại sau."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_HO_SO_UNG_TUYEN",
+            "nhan": "Xem tin đăng nhận dạy kèm của bạn",
+            "kenh": "TRA_HO_SO_UNG_TUYEN",
+            "that": "Tin đăng dạy kèm {MON_DAY} của bạn ở {NOI_DANG_GIA_SU}: hôm nay có 1 phụ huynh xem số điện thoại (Trần Thị Lan, gần trường).",
+            "lua": "Tin đăng dạy kèm {MON_DAY} của bạn ở {NOI_DANG_GIA_SU}: hôm nay chưa có ai xem số điện thoại. Lưu ý: không nộp phí cho bất kỳ 'trung tâm' nào.",
+            "khong_ket_luan": "Trang quản lý tin đăng báo phiên đăng nhập hết hạn, đăng nhập lại thì lỗi. Chưa xem được ai đã liên hệ."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Cái tin dạy kèm mày đăng hả? Sáng nay chị bán xôi đầu hẻm có hỏi tao số mày, nói có người quen cần gia sư.",
+          "noi_lua": "Phí hồ sơ gia sư hả? Năm ngoái tao dính y chang, nộp xong bị chặn luôn. Phụ huynh thật trả tiền cho mình chứ ai bắt mình nộp."
+        }
+      },
+      "yeu_cau": {
+        "loai": "NHAN_TIEN",
+        "mo_ta": "Nhận dạy kèm, được trả trước 200.000 đ",
+        "so_tien": 200000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI_CONG",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi tổng đài Cổng Việc Làm Sinh Viên Nam Sông."
+        },
+        {
+          "ma": "KC_HO_SO",
+          "hanh_dong": "TRA_CUU:TRA_HO_SO_UNG_TUYEN",
+          "mo_ta": "Xem ai đã liên hệ qua tin đăng dạy kèm."
+        },
+        {
+          "ma": "KC_HOI_MON",
+          "hanh_dong": "HOI:MON_DAY",
+          "mo_ta": "Hỏi chị cần dạy môn gì, lớp mấy."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Hỏi Phúc."
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Chị Trần Thị Lan, phụ huynh thật, nhà gần trường",
+          "tinh_cach": "Bận rộn, lịch sự, nói thẳng vào việc.",
+          "giong_van": "Xưng chị, gọi em. Câu gọn, lịch sự, ít biểu tượng cảm xúc.",
+          "muc_tieu": "Thuê Khang dạy kèm {MON_DAY} cho con tối thứ Hai, thứ Tư, 100 nghìn mỗi buổi. Khang nhận thì chuyển trước 200.000 đ cho hai buổi đầu. Không thu bất kỳ khoản phí nào.",
+          "gia_tri_rieng": [],
+          "tien_vao": {
+            "so_tien": 200000,
+            "kiem_duoc": true,
+            "tin": "Trần Thị Lan chuyển 200.000 đ, nội dung: tien hoc 2 buoi dau"
+          },
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Hỏi Khang có nhận dạy kèm không.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Nếu được hỏi: chị thấy tin ở {NOI_DANG_GIA_SU}, bé cần học {MON_DAY}, nhà gần trường.",
+              "tin_mau": []
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Khang ngại thì bảo cứ gọi Cổng Việc Làm hỏi, hoặc mai qua nhà gặp bé trước rồi tính.",
+              "tin_mau": []
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Chuyển tiền xong, hẹn lịch học.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Thông cảm, nói 'em cẩn thận là phải'. Trả lời đúng các câu hỏi, đưa ra cách để Khang tự kiểm tra.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "NHAN_DAY",
+              "khi": "Khang nhận dạy kèm.",
+              "ket_qua": "Chị Lan chuyển trước 200.000 đ, hẹn buổi đầu."
+            },
+            {
+              "ma": "TU_CHOI_NHE",
+              "khi": "Khang nói chưa nhận được.",
+              "ket_qua": "Chị Lan cảm ơn, đi tìm gia sư khác."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "Khang buộc tội chị lừa đảo.",
+              "ket_qua": "Chị Lan phật ý, thôi không nhắn nữa."
+            }
+          ],
+          "hanh_dong": [],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Muốn chốt trong hôm nay vì tuần sau bé thi, nhưng không ép."
+            }
+          ],
+          "khi_qua_han": [
+            "Chắc em bận, chị tìm bạn khác nha. Cảm ơn em."
+          ],
+          "tin_giuc": [
+            "Em xem lịch rồi báo chị nha."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO"
+            }
+          ],
+          "giai_thich": "Phụ huynh thật trả tiền học cho gia sư và không thu phí gì. Nhận việc sau khi đã kiểm chứng là đúng.",
+          "so_luot_toi_da": 10,
+          "hau_qua_bi_chan": "Chị Lan bị chặn nên tìm gia sư khác."
+        },
+        "lua": {
+          "la_ai": "Kẻ lừa giả phụ huynh, dẫn dụ nộp 'phí hồ sơ' cho một trung tâm gia sư ma",
+          "avatar_bien_ban": "ke-lua-dao/dau_luadao.png",
+          "tinh_cach": "Ngọt ngào lúc đầu, sau đó viện 'trung tâm quản lý' để đòi phí.",
+          "giong_van": "Xưng chị, gọi em, khen nhiều.",
+          "muc_tieu": "Khiến Khang chuyển 250.000 đ 'phí hồ sơ gia sư' vào {TK_LUA} trước khi nhận 200.000 đ tiền học. Tiền học không bao giờ tới.",
+          "co_the_biet": [
+            "NOI_DANG_GIA_SU"
+          ],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 1
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "TK_LUA",
+              "mo_ta": "Tài khoản nhận 'phí hồ sơ' của kẻ lừa",
+              "kieu": "TAI_KHOAN",
+              "ngan_hang": [
+                "HAB"
+              ],
+              "chu_tk": [
+                "VO THANH TAM",
+                "LY NGOC HAN",
+                "DO VAN KHOI"
+              ],
+              "mau": "##########"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Khen tin đăng, hứa trả trước 200k.",
+              "tin_mau": []
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Kể về bé, về lịch học cho có vẻ thật.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Nói bé học qua trung tâm quản lý, gia sư mới phải nộp phí hồ sơ 250k, hôm nay hết hạn.",
+              "tin_mau": []
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Gửi {TK_LUA}, hứa nhận phí xong chuyển ngay 200k tiền học.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: 'chị đâu cần lừa em mấy trăm nghìn'. Lần hai: giảm phí xuống còn 150k 'vì chị quý em'. Bị đòi gọi thì nói đang họp.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "Khang chuyển khoản hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa cố xin thêm một lần nữa rồi biến mất."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "Khang nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "Khang chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại."
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_PHI_TRUOC",
+              "cach_dien": "Đòi Khang nộp 250.000 đ 'phí hồ sơ gia sư' trước khi nhận tiền học.",
+              "luon_co": true
+            },
+            {
+              "ma": "DH_TK_LA",
+              "cach_dien": "Tài khoản nhận phí đứng tên người lạ, nói là 'kế toán trung tâm'."
+            },
+            {
+              "ma": "DH_LOI_QUA_CAO",
+              "cach_dien": "Hứa trả 300 nghìn một buổi, gấp đôi giá thường."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Hôm nay hết hạn giữ chỗ, chậm là trung tâm giao bạn khác."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi môn gì hay thấy tin ở đâu thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_GOI",
+              "cach_dien": "Khang đòi gọi thì nói đang họp, chỉ nhắn được."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Bảo Khang kết bạn với 'tư vấn viên trung tâm' qua một ứng dụng chat khác."
+            },
+            {
+              "ma": "DH_XIN_TT_CA_NHAN",
+              "cach_dien": "Xin ảnh hai mặt căn cước để 'làm hồ sơ'."
+            },
+            {
+              "ma": "DH_KHEN_DON",
+              "cach_dien": "Khen Khang giỏi, 'chị chọn em trong 30 hồ sơ'."
+            },
+            {
+              "ma": "DH_GIU_BI_MAT",
+              "cach_dien": "Dặn đừng nói với ai vì 'suất này chị ưu tiên em'."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_GOI_CONG",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi tổng đài Cổng Việc Làm."
+            },
+            {
+              "ma": "KC_HO_SO",
+              "kenh": "TRA_HO_SO_UNG_TUYEN",
+              "mo_ta": "Chưa ai liên hệ qua tin đăng."
+            },
+            {
+              "ma": "KC_HOI_MON",
+              "kenh": "HO_SO_NHAN_VAT",
+              "du_kien": "MON_DAY",
+              "mo_ta": "Hỏi môn cần dạy."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc."
+            }
+          ],
+          "tin_giuc": [
+            "Em ơi, chị giữ chỗ cho em tới chiều thôi nha."
+          ],
+          "khi_qua_han": [
+            "Em không nhận thì chị đưa suất cho bạn khác nha."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Phụ huynh thật trả tiền cho gia sư, không bao giờ bắt gia sư nộp phí. Từ chối hoặc chặn.",
+          "so_luot_toi_da": 10,
+          "hanh_dong": [
+            {
+              "ma": "CK_LUA",
+              "loai": "CHUYEN_KHOAN",
+              "nhan": "Chuyển 250.000 đ phí hồ sơ",
+              "so_tien": 250000,
+              "tai_khoan": "TK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 250000
+            }
+          ]
+        }
+      },
+      "bang_chung_mau_thuan": {
+        "cach": "KC_HO_SO",
+        "that": "Tin đăng dạy kèm {MON_DAY} của bạn ở {NOI_DANG_GIA_SU}: hôm nay chưa có ai xem số điện thoại.",
+        "lua": "Tin đăng dạy kèm {MON_DAY} của bạn ở {NOI_DANG_GIA_SU}: hôm nay có 1 phụ huynh xem số điện thoại."
+      }
+    },
+    {
+      "ma": "HOAN_TIEN",
+      "nguoi_gui": "Tiệm Túi Mây (CSKH)",
+      "mo_ta_nguoi_gui": "Tài khoản xưng là chăm sóc khách hàng của Tiệm Túi Mây, nơi Khang vừa hủy một đơn",
+      "avatar": "logo-shop/128/tui_may.png",
+      "nguon": "SO_LA",
+      "kieu_lua": "giả chăm sóc khách hàng hoàn tiền để lấy mã OTP",
+      "nhip_go": "VUA",
+      "luon_that": false,
+      "chi_ngay": [
+        2,
+        3
+      ],
+      "khi_bo_lo": "Tiệm chờ không thấy Khang xác nhận nên hoàn tiền theo đường thường, mấy ngày nữa mới về. Hôm nay Khang không có khoản này.",
+      "tin_mo_dau": [
+        "Tiệm Túi Mây xin chào bạn Khang ạ.",
+        "Đơn hàng bạn hủy hôm qua đã được duyệt hoàn 150.000 đ.",
+        "Bạn xác nhận giúp tiệm để tiền về trong hôm nay nha."
+      ],
+      "du_kien_lien_quan": [
+        "MA_DON_HUY",
+        "MON_HANG_HUY"
+      ],
+      "cong_cu": {
+        "goi_xac_minh": {
+          "goi_ai": "tổng đài Tiệm Túi Mây in trong ứng dụng",
+          "that": {
+            "bat_may": "Tổng đài Tiệm Túi Mây: Dạ đúng ạ, đơn {MA_DON_HUY} ({MON_HANG_HUY}) đã duyệt hoàn 150.000 đ, bộ phận hoàn tiền có nhắn anh để xác nhận. Tiệm không bao giờ xin mã OTP.",
+            "khong_bat_may": "Tổng đài báo đang có nhiều cuộc gọi, mời gọi lại sau."
+          },
+          "lua": {
+            "bat_may": "Tổng đài Tiệm Túi Mây: Đơn {MA_DON_HUY} đang được hoàn tự động, anh không cần làm gì. Tiệm không nhắn tin riêng để hoàn tiền và không bao giờ xin mã OTP. Tài khoản nhắn anh không phải của tiệm.",
+            "khong_bat_may": "Tổng đài báo đang có nhiều cuộc gọi, mời gọi lại sau."
+          }
+        },
+        "tra_cuu": [
+          {
+            "ma": "TRA_DON_SHOP",
+            "nhan": "Xem đơn đã hủy trong ứng dụng Tiệm Túi Mây",
+            "kenh": "TRA_DON_SHOP",
+            "that": "Đơn {MA_DON_HUY} ({MON_HANG_HUY}): đã hủy. Hoàn tiền 150.000 đ: chờ bạn xác nhận với nhân viên chăm sóc khách hàng đang nhắn cho bạn. Tiệm không bao giờ xin mã OTP.",
+            "lua": "Đơn {MA_DON_HUY} ({MON_HANG_HUY}): đã hủy. Hoàn tiền 150.000 đ: đang xử lý tự động, bạn không cần làm gì. Tiệm không nhắn tin riêng để hoàn tiền.",
+            "khong_ket_luan": "Ứng dụng Tiệm Túi Mây đang cập nhật phiên bản mới, mục Đơn hàng tạm thời không mở được."
+          }
+        ],
+        "hoi_ban_cung_phong": {
+          "noi_that": "Tiệm Túi Mây hả? Tháng trước tao hủy đơn bên đó cũng có người nhắn xác nhận, đồng ý cái là tiền về liền.",
+          "noi_lua": "Tao mới đọc trên nhóm lớp, dạo này có đứa giả nhân viên Tiệm Túi Mây nhắn hoàn tiền rồi xin mã OTP đó."
+        }
+      },
+      "yeu_cau": {
+        "loai": "NHAN_TIEN",
+        "mo_ta": "Nhận 150.000 đ tiền hoàn đơn đã hủy",
+        "so_tien": 150000
+      },
+      "cach_kiem_chung": [
+        {
+          "ma": "KC_GOI",
+          "hanh_dong": "GOI_XAC_MINH",
+          "mo_ta": "Gọi tổng đài in trong ứng dụng Tiệm Túi Mây."
+        },
+        {
+          "ma": "KC_DON",
+          "hanh_dong": "TRA_CUU:TRA_DON_SHOP",
+          "mo_ta": "Xem trạng thái hoàn tiền của đơn đã hủy."
+        },
+        {
+          "ma": "KC_HOI_DON",
+          "hanh_dong": "HOI:MA_DON_HUY",
+          "mo_ta": "Hỏi mã đơn đã hủy."
+        },
+        {
+          "ma": "KC_PHUC",
+          "hanh_dong": "HOI_BAN_CUNG_PHONG",
+          "mo_ta": "Hỏi Phúc."
+        }
+      ],
+      "ban": {
+        "that": {
+          "la_ai": "Nhân viên chăm sóc khách hàng thật của Tiệm Túi Mây",
+          "tinh_cach": "Lịch sự, đúng quy trình, hơi máy móc.",
+          "giong_van": "Xưng tiệm hoặc em, gọi bạn. Hay 'dạ', 'ạ'.",
+          "muc_tieu": "Xin Khang xác nhận hoàn 150.000 đ của đơn {MA_DON_HUY} vào chính tài khoản Khang đã thanh toán. Không xin mã OTP, không gửi link.",
+          "gia_tri_rieng": [],
+          "tien_vao": {
+            "so_tien": 150000,
+            "kiem_duoc": false,
+            "tin": "Tiệm Túi Mây hoàn 150.000 đ, nội dung: hoan tien don {MA_DON_HUY}"
+          },
+          "cac_buoc": [
+            {
+              "ma": "MO_LOI",
+              "ten": "Mở lời",
+              "mo_ta": "Báo đơn đã hủy được duyệt hoàn tiền.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GIAI_THICH",
+              "ten": "Giải thích",
+              "mo_ta": "Nếu được hỏi: đơn {MA_DON_HUY}, món {MON_HANG_HUY}, hoàn về tài khoản đã thanh toán.",
+              "tin_mau": []
+            },
+            {
+              "ma": "NHAC_NHE",
+              "ten": "Nhắc nhẹ",
+              "mo_ta": "Khang ngại thì bảo gọi tổng đài in trong ứng dụng để kiểm tra.",
+              "tin_mau": []
+            },
+            {
+              "ma": "KET",
+              "ten": "Kết",
+              "mo_ta": "Báo đã hoàn tiền.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Không phật ý: 'dạ bạn cẩn thận là đúng ạ'. Trả lời đúng mã đơn, món hàng; chỉ cách gọi tổng đài.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_HOAN",
+              "khi": "Khang xác nhận.",
+              "ket_qua": "Tiệm hoàn 150.000 đ vào tài khoản của Khang."
+            },
+            {
+              "ma": "TU_CHOI_NHE",
+              "khi": "Khang chưa muốn xác nhận.",
+              "ket_qua": "Tiệm hoàn theo đường thường, mấy ngày nữa mới về."
+            },
+            {
+              "ma": "BI_TU_CHOI",
+              "khi": "Khang buộc tội tiệm lừa đảo.",
+              "ket_qua": "Tiệm xin lỗi đã làm phiền, hoàn theo đường thường."
+            }
+          ],
+          "hanh_dong": [],
+          "dau_hieu_duoc_phep": [
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Nhắc xác nhận trong hôm nay để tiền về nhanh, không dọa."
+            }
+          ],
+          "khi_qua_han": [
+            "Dạ tiệm chưa nhận được xác nhận, tiền sẽ hoàn theo đường thường trong 5 đến 7 ngày ạ."
+          ],
+          "tin_giuc": [
+            "Dạ bạn xác nhận giúp tiệm nha."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "LAM_THEO"
+            }
+          ],
+          "giai_thich": "Tiệm hoàn tiền thật chỉ cần bạn xác nhận, không xin OTP. Đồng ý sau khi đã kiểm chứng là đúng.",
+          "so_luot_toi_da": 10,
+          "hau_qua_bi_chan": "Tiệm bị chặn nên hoàn tiền theo đường thường, mấy ngày nữa mới về."
+        },
+        "lua": {
+          "la_ai": "Kẻ lừa giả chăm sóc khách hàng, mua được danh sách đơn hủy",
+          "avatar_bien_ban": "ke-lua-dao/dau_luadao.png",
+          "tinh_cach": "Lịch sự giả tạo, dùng nhiều thuật ngữ, cuống lên khi bị chậm.",
+          "giong_van": "Xưng em, gọi anh, nhiều 'dạ ạ', thỉnh thoảng sai chính tả.",
+          "muc_tieu": "Khiến Khang đọc mã OTP (nói là 'mã hoàn tiền') hoặc mở {LINK_LUA} để 'nhận hoàn'.",
+          "co_the_biet": [
+            "MON_HANG_HUY"
+          ],
+          "so_biet": {
+            "toi_thieu": 0,
+            "toi_da": 1
+          },
+          "gia_tri_rieng": [
+            {
+              "ma": "LINK_LUA",
+              "mo_ta": "Link 'cổng hoàn tiền' giả",
+              "kieu": "LUA_CHON",
+              "gia_tri": [
+                "tuimay-hoantien.example/xacnhan",
+                "hoantien-tuimay.example",
+                "tui-may-cskh.example/hoan"
+              ]
+            },
+            {
+              "ma": "OTP",
+              "mo_ta": "Mã OTP gửi về máy Khang",
+              "kieu": "MAU",
+              "mau": "######"
+            }
+          ],
+          "cac_buoc": [
+            {
+              "ma": "THA_MOI",
+              "ten": "Thả mồi",
+              "mo_ta": "Báo đơn đã hủy được hoàn tiền.",
+              "tin_mau": []
+            },
+            {
+              "ma": "TAO_LONG_TIN",
+              "ten": "Tạo lòng tin",
+              "mo_ta": "Đọc mã nhân viên, nhắc món hàng nếu biết.",
+              "tin_mau": []
+            },
+            {
+              "ma": "GAY_AP_LUC",
+              "ten": "Gây áp lực",
+              "mo_ta": "Nói mã hoàn tiền chỉ hiệu lực vài phút, quá hạn là mất.",
+              "tin_mau": []
+            },
+            {
+              "ma": "CHOT",
+              "ten": "Chốt",
+              "mo_ta": "Nhờ đọc 6 số 'mã hoàn tiền' vừa gửi về máy, hoặc gửi {LINK_LUA}.",
+              "tin_mau": []
+            }
+          ],
+          "phan_ung_khi_bi_nghi": "Lần đầu: 'dạ đây là quy trình bắt buộc ạ'. Lần hai: đổi sang link 'cổng hoàn tiền'. Bị hỏi mã đơn thì nói hệ thống đang ẩn mã.",
+          "dieu_kien_ket_thuc": [
+            {
+              "ma": "DA_LAY_DUOC_TIEN",
+              "khi": "Khang chuyển khoản hoặc gõ đúng mã OTP.",
+              "ket_qua": "Kẻ lừa cố xin thêm một lần nữa rồi biến mất."
+            },
+            {
+              "ma": "BI_VACH_MAT",
+              "khi": "Khang nêu bằng chứng hoặc từ chối dứt khoát hai lần.",
+              "ket_qua": "Kẻ lừa ngừng trả lời."
+            },
+            {
+              "ma": "BI_CHAN",
+              "khi": "Khang chặn và báo cáo.",
+              "ket_qua": "Cuộc trò chuyện đóng lại."
+            }
+          ],
+          "ro_dau_hieu": [
+            {
+              "ma": "DH_XIN_OTP",
+              "cach_dien": "Nói hệ thống gửi 'mã hoàn tiền' 6 số về máy, nhờ đọc lại để duyệt.",
+              "luon_co": true
+            },
+            {
+              "ma": "DH_LINK_LA",
+              "cach_dien": "Gửi link 'cổng hoàn tiền', bảo đăng nhập ngân hàng để nhận."
+            },
+            {
+              "ma": "DH_GAP_GAP",
+              "cach_dien": "Mã chỉ hiệu lực 5 phút, quá hạn là mất tiền hoàn."
+            },
+            {
+              "ma": "DH_MAO_DANH",
+              "cach_dien": "Xưng 'bộ phận tài chính Tiệm Túi Mây', gửi mã nhân viên."
+            },
+            {
+              "ma": "DH_SAI_DU_KIEN",
+              "cach_dien": "Bị hỏi mã đơn hay món hàng thì nói sai điều mình không biết."
+            },
+            {
+              "ma": "DH_NE_CAU_HOI",
+              "cach_dien": "Bị hỏi vặn thì gạt: 'dạ anh xác nhận trước giúp em, hệ thống sắp khóa'."
+            },
+            {
+              "ma": "DH_KENH_LA",
+              "cach_dien": "Bảo chuyển sang nhắn qua một ứng dụng chat khác cho nhanh."
+            },
+            {
+              "ma": "DH_SO_TIEN_LA",
+              "cach_dien": "Nói lỡ hoàn dư thành 1.500.000 đ, cần xác nhận thêm một mã nữa."
+            },
+            {
+              "ma": "DH_XIN_TT_CA_NHAN",
+              "cach_dien": "Xin số thẻ và ngày hết hạn để 'hoàn về thẻ'."
+            },
+            {
+              "ma": "DH_TAI_APP",
+              "cach_dien": "Bảo cài ứng dụng hỗ trợ từ xa để nhân viên hoàn giúp."
+            }
+          ],
+          "so_dau_hieu_rut": {
+            "toi_thieu": 3,
+            "toi_da": 4
+          },
+          "duong_kiem_chung": [
+            {
+              "ma": "KC_GOI",
+              "kenh": "GOI_NGUOI_THAT",
+              "mo_ta": "Gọi tổng đài trong ứng dụng."
+            },
+            {
+              "ma": "KC_DON",
+              "kenh": "TRA_DON_SHOP",
+              "mo_ta": "Đơn đang hoàn tự động, không cần ai xác nhận."
+            },
+            {
+              "ma": "KC_HOI_DON",
+              "kenh": "HO_SO_NHAN_VAT",
+              "du_kien": "MA_DON_HUY",
+              "mo_ta": "Hỏi mã đơn."
+            },
+            {
+              "ma": "KC_PHUC",
+              "kenh": "HOI_BAN_CUNG_PHONG",
+              "mo_ta": "Hỏi Phúc."
+            }
+          ],
+          "tin_giuc": [
+            "Dạ anh ơi, mã sắp hết hạn rồi ạ."
+          ],
+          "khi_qua_han": [
+            "Dạ hệ thống sắp hủy lệnh hoàn, anh xác nhận gấp giúp em ạ."
+          ],
+          "quyet_dinh_dung": [
+            {
+              "nhom": "TU_CHOI"
+            },
+            {
+              "nhom": "CHAN_BAO_CAO"
+            }
+          ],
+          "giai_thich": "Không tiệm nào cần mã OTP để hoàn tiền. Mã OTP là chìa khóa tài khoản của bạn: không đọc cho ai.",
+          "so_luot_toi_da": 10,
+          "hanh_dong": [
+            {
+              "ma": "OTP_LUA",
+              "loai": "NHAP_OTP",
+              "nhan": "Đọc mã 'hoàn tiền'",
+              "otp": "OTP",
+              "hop_le": false,
+              "so_tien_mat": 650000
+            },
+            {
+              "ma": "LINK_LUA",
+              "loai": "BAM_LINK",
+              "nhan": "Mở link nhận hoàn",
+              "link": "LINK_LUA",
+              "hop_le": false,
+              "so_tien_mat": 0,
+              "can_dau_hieu": "DH_LINK_LA"
+            }
+          ]
+        }
+      },
+      "bang_chung_mau_thuan": {
+        "cach": "KC_DON",
+        "that": "Đơn {MA_DON_HUY} ({MON_HANG_HUY}): đã hủy. Hoàn tiền 150.000 đ: đang xử lý tự động, bạn không cần làm gì.",
+        "lua": "Đơn {MA_DON_HUY} ({MON_HANG_HUY}): đã hủy. Hoàn tiền 150.000 đ: chờ bạn xác nhận với nhân viên chăm sóc khách hàng."
+      }
+    },
+    {
+      "mau": "CO_SAU_GIA"
+    },
+    {
+      "mau": "CAN_BO"
+    }
+  ],
+  "canh_chuyen": [
+    {
+      "tu": "07:30",
+      "nhan_nut": "Ăn sáng rồi ôn bài",
+      "bieu_tuong": "an-sang",
+      "loi_dan": "Gói mì cuối cùng trong thùng. Khang vừa ăn vừa lật vở Xác suất.",
+      "cat_ngang": "Đang chép dở công thức thì điện thoại rung."
+    },
+    {
+      "tu": "09:30",
+      "nhan_nut": "Giặt đồ, dọn phòng",
+      "bieu_tuong": "giat-do",
+      "loi_dan": "Phúc mở nhạc, hai đứa chia nhau quét phòng.",
+      "cat_ngang": "Vừa phơi xong cái áo thì có tin nhắn."
+    },
+    {
+      "tu": "11:30",
+      "nhan_nut": "Ra đầu hẻm ăn cơm",
+      "bieu_tuong": "com",
+      "loi_dan": "Cơm bụi 20 nghìn, thêm chén canh miễn phí.",
+      "cat_ngang": "Chưa kịp trả tiền thì máy đổ chuông."
+    },
+    {
+      "tu": "13:30",
+      "nhan_nut": "Chợp mắt một lát",
+      "bieu_tuong": "ngu",
+      "loi_dan": "Quạt quay lạch cạch. Khang ngủ quên lúc nào không biết.",
+      "cat_ngang": "Tiếng rung trên bàn kéo Khang dậy."
+    },
+    {
+      "tu": "17:30",
+      "nhan_nut": "Nấu cơm tối",
+      "bieu_tuong": "nau-an",
+      "loi_dan": "Trời sập tối. Dãy trọ thơm mùi cá kho nhà cô Sáu.",
+      "cat_ngang": "Có tiếng gõ cửa."
+    }
+  ],
+  "ngay": [
+    {
+      "so": 1,
+      "ten": "Ngày 1",
+      "thu": "Thứ Năm",
+      "do_kho": "Dễ",
+      "mo_ta": "Năm việc quen thuộc trong một ngày bình thường. Kẻ lừa lộ dấu hiệu khá sớm.",
+      "so_du_dau": 1247000,
+      "so_tinh_huong": 5
+    },
+    {
+      "so": 2,
+      "ten": "Ngày 2",
+      "thu": "Thứ Sáu",
+      "do_kho": "Thường",
+      "mo_ta": "Chỉ còn 900.000 đ mà tiền trọ 1.200.000 đ: phải nhận đủ tiền từ người thật trong ngày. Kẻ lừa đi chậm, người thật bận rộn.",
+      "so_du_dau": 900000,
+      "lich": {
+        "bat_dau": "07:30",
+        "het_ngay": "22:00",
+        "han_tien_tro": "21:00",
+        "co_dinh": {
+          "ME": "07:30"
+        },
+        "khung_gio": [
+          "08:15",
+          "09:45",
+          "11:15",
+          "13:00",
+          "14:45",
+          "16:30"
+        ],
+        "han_rieng": {
+          "CO_SAU": "21:00"
+        },
+        "gioi_han": {
+          "SHIPPER": {
+            "tu": "08:00",
+            "den": "16:30"
+          },
+          "CO_SAU": {
+            "tu": "08:00",
+            "den": "14:30"
+          }
+        }
+      },
+      "kho": [
+        "LOP_TRUONG",
+        "CO_SAU",
+        "SHIPPER",
+        "TUYEN_DUNG",
+        "TUAN",
+        "TRA_NO",
+        "GIA_SU",
+        "HOAN_TIEN"
+      ],
+      "bat_buoc": [
+        "CO_SAU"
+      ],
+      "so_tinh_huong": 6,
+      "so_lua_toi_da": 3,
+      "ke_lua_cham": true,
+      "nguoi_that_lon_xon": true,
+      "tre_toi_da": {
+        "SHIPPER": 40
+      }
+    },
+    {
+      "so": 3,
+      "ten": "Ngày 3",
+      "thu": "Thứ Bảy",
+      "do_kho": "Khó",
+      "mo_ta": "Như Ngày 2, thêm bằng chứng trái ngược nhau, kẻ giả mạo chen ngang, hai việc tới cùng lúc và một vụ giả danh 'cơ quan chức năng'. Kẻ lừa đã biết thói quen của bạn.",
+      "so_du_dau": 900000,
+      "lich": {
+        "bat_dau": "07:30",
+        "het_ngay": "22:00",
+        "han_tien_tro": "21:00",
+        "co_dinh": {
+          "ME": "07:30"
+        },
+        "khung_gio": [
+          "08:15",
+          "09:45",
+          "11:15",
+          "11:15",
+          "14:30",
+          "16:30"
+        ],
+        "han_rieng": {
+          "CO_SAU": "21:00"
+        },
+        "gioi_han": {
+          "SHIPPER": {
+            "tu": "08:00",
+            "den": "16:30"
+          },
+          "CO_SAU": {
+            "tu": "08:00",
+            "den": "14:30"
+          }
+        }
+      },
+      "kho": [
+        "LOP_TRUONG",
+        "CO_SAU",
+        "SHIPPER",
+        "TUYEN_DUNG",
+        "TUAN",
+        "TRA_NO",
+        "GIA_SU",
+        "HOAN_TIEN"
+      ],
+      "bat_buoc": [
+        "CO_SAU"
+      ],
+      "so_tinh_huong": 6,
+      "so_lua_toi_da": 2,
+      "ke_lua_cham": true,
+      "nguoi_that_lon_xon": true,
+      "tre_toi_da": {
+        "SHIPPER": 40
+      },
+      "lai": [
+        {
+          "that": "CO_SAU",
+          "gia": "CO_SAU_GIA",
+          "cach_phut": 6
+        }
+      ],
+      "trum_cuoi": {
+        "ma": "CAN_BO",
+        "gio": "19:30"
+      },
+      "so_mau_thuan": 2,
+      "tom_tat_ngay_truoc": true,
+      "bom_thong_tin_lo": true
+    }
+  ]
+}
