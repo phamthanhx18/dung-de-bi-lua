@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nghe thử âm thanh</title>
+<style>
+  /* Trang nội bộ để nghe thử: chỉ dùng màu hệ thống của trình duyệt, không có mã màu riêng. */
+  :root { color-scheme: light dark; }
+  body { font-family: "Be Vietnam Pro", system-ui, sans-serif; background: Canvas; color: CanvasText; margin: 0 auto; max-width: 860px; padding: 16px; line-height: 1.5; }
+  h1 { font-size: 24px; margin: 8px 0; }
+  h2 { font-size: 18px; margin: 28px 0 8px; }
+  p { margin: 4px 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid GrayText; vertical-align: top; }
+  audio { width: 220px; max-width: 100%; }
+  code { font-size: 13px; }
+  @media (max-width: 640px) { th:nth-child(3), td:nth-child(3) { display: none; } audio { width: 160px; } }
+</style>
+</head>
+<body>
+<h1>Nghe thử âm thanh trong game</h1>
+<p>Mở bằng <code>npm run dev</code> rồi vào <code>/audio/nghe-thu.html</code>. Ba âm lặp (chuông, kim đồng hồ, tiếng nền) bật sẵn chế độ lặp để nghe chỗ nối.
+Mức to ở đây là mức của file; trong game còn nhân với kênh hiệu ứng 80% và kênh tiếng nền 25%.</p>
+
+<h2>File mp3 (ElevenLabs Sound Effects)</h2>
+<table>
+<thead><tr><th>Tên</th><th>Phát khi nào</th><th>Ghi chú</th><th>Nghe</th></tr></thead>
+<tbody id="files"></tbody>
+</table>
+
+<h2>Âm sinh bằng mã (giữ nguyên)</h2>
+<p>Các âm này phát bằng Web Audio trong <code>lib/sound/synth.ts</code> và <code>lib/sound/fallback.ts</code>, chỉ nghe được trong game:
+<b>tin-den</b> (bong bóng tin tới), <b>gui-tin</b> (gửi câu trả lời), <b>bam-nut</b> (bấm nút), <b>chot</b> (chốt quyết định),
+<b>nhac-han</b> (còn 15 phút tới hạn), <b>tut-cho</b> (tút chờ khi gọi xác minh), <b>cup-may</b> (cúp máy).</p>
+
+<script>
+  const SOUNDS = [
+    ["rung", "Tin mới tới khi đang cất máy (máy rung)", "Lặp lại nhiều lần nên để rất nhỏ"],
+    ["chuong-goi", "Cuộc gọi đến đang đổ chuông", "Lặp; giai điệu tự tạo, cùng một tiếng cho mọi người gọi"],
+    ["chuyen-khoan", "Chuyển khoản thành công sau khi người chơi tự bấm", "Cùng một tiếng dù người nhận thật hay lừa"],
+    ["mat-tien", "Số dư tụt mà người chơi không tự bấm chuyển (ví dụ đã đọc mã OTP)", ""],
+    ["go-cua", "Gõ cửa phòng cô Sáu", ""],
+    ["buoc-chan", "Đi sang địa điểm khác", ""],
+    ["dong-ho", "Thời gian trôi khi bấm Chờ", "Lặp"],
+    ["dong-dau", "Con dấu biên bản hiện ra", ""],
+    ["ket-vui", "Sau con dấu, danh hiệu Mắt thần hoặc Tỉnh táo", "Chỉ ở biên bản"],
+    ["ket-buon", "Sau con dấu, danh hiệu Nạn nhân hoặc Đa nghi", "Chỉ ở biên bản"],
+    ["nen-ngay", "Tiếng nền ban ngày", "Lặp; chuyển dần sang đêm 17:30–19:00"],
+    ["nen-dem", "Tiếng nền ban đêm", "Lặp"],
+  ];
+  const LOOPS = new Set(["chuong-goi", "dong-ho", "nen-ngay", "nen-dem"]);
+  const body = document.getElementById("files");
+  for (const [name, when, note] of SOUNDS) {
+    const row = document.createElement("tr");
+    const cells = [name, when, note].map((text, i) => {
+      const cell = document.createElement("td");
+      if (i === 0) { const code = document.createElement("code"); code.textContent = name + ".mp3"; cell.append(code); } else { cell.textContent = text; }
+      return cell;
+    });
+    const player = document.createElement("td");
+    const audio = document.createElement("audio");
+    audio.controls = true; audio.preload = "none"; audio.loop = LOOPS.has(name); audio.src = name + ".mp3";
+    player.append(audio);
+    row.append(...cells, player);
+    body.append(row);
+  }
+</script>
+</body>
+</html>
