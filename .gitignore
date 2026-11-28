@@ -63,3 +63,7 @@ npm-debug.log*
 
 # Công cụ viết kịch bản theo mảnh (chỉ dùng ở máy; days/*.json đã ghép sẵn)
 backend/tools/
+
+# Video giới thiệu (nặng, giữ ở máy) và hồ sơ dự thi (chưa commit)
+/video/
+/ho-so-du-an/
