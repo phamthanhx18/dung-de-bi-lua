@@ -4,6 +4,8 @@
 
 # Đừng Để Bị Lừa
 
+**Chơi thử:** <https://dungdebilua.com> (trên trình duyệt máy tính hoặc điện thoại, không cần tài khoản)
+
 Game web nhập vai chống lừa đảo trực tuyến. Bạn sống một ngày của một sinh viên trong xóm trọ 3D. Điện thoại liên
 tục có người nhắn tới: có người thật, có kẻ lừa, và mỗi ván một khác. Bạn tự gõ câu trả lời như ngoài đời, tự đi
 kiểm chứng (gọi lại số đã lưu, tra trên laptop, hỏi bạn cùng phòng, ra tận nơi hỏi), rồi quyết định: làm theo, hẹn

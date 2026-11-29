@@ -181,8 +181,8 @@ export function ActionScreen({ conversation, action, balance, busy, onConfirm, o
             <Icon name="canh-bao" size={24} />
             <span>
               Chuyển xong bạn còn <strong>{formatMoney(balance - (action.amount ?? 0))}</strong>, thiếu{" "}
-              <strong>{formatMoney(short)}</strong> {obligation}, kể cả khi nhận đủ các khoản còn chờ hôm nay. Bấm chuyển
-              là thua ngay.
+              <strong>{formatMoney(short)}</strong> {obligation}, kể cả khi nhận đủ các khoản còn chờ hôm nay. Cuối ngày
+              sẽ không đủ tiền đóng.
             </span>
           </p>
         )}

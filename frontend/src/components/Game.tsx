@@ -1877,7 +1877,8 @@ export function Game() {
         </aside>
 
         <div className={styles.center}>
-          <div className={styles.centerMain}>
+          {/* Hỏi Phúc, nói chuyện với người ngoài đời: bảng dồn xuống dưới, chừa chỗ cho bong bóng thoại trên đầu họ. */}
+          <div className={`${styles.centerMain} ${!showingReport && (panel === "roommate" || person !== null) ? styles.centerLow : ""}`}>
             {showingReport ? (
               <div className={styles.scroll}>
                 <ReportCard

@@ -760,7 +760,8 @@ public class GameService {
 		String said = String.join("\n", replies).toLowerCase(Locale.ROOT);
 		FactView view = ctx.toolView();
 		for (Action action : lockedActions(ctx)) {
-			boolean mentioned = said.contains(actionKey(view, action).toLowerCase(Locale.ROOT));
+			String key = actionKey(view, action);
+			boolean mentioned = key != null && said.contains(key.toLowerCase(Locale.ROOT));
 			if (!mentioned && !toOffer.contains(action)) {
 				continue;
 			}
@@ -768,8 +769,9 @@ public class GameService {
 			if (action.type() == ActionType.TRANSFER) {
 				ctx.state().addPaymentCard(action.code(), ctx.session().minute());
 			}
-			else if (!mentioned) {
+			else if (!mentioned && action.type() == ActionType.OPEN_LINK) {
 				// AI quên ghi link ra thì code tự gửi, để nút bấm luôn khớp với nội dung trò chuyện.
+				// Gửi hàng không có chữ gì để chèn: chỉ mở nút.
 				ctx.state().addMessage(Author.SENDER, actionDisplay(view, action), ctx.session().minute(), null);
 			}
 			ctx.state().unlockAction(action.code());
@@ -1496,19 +1498,28 @@ public class GameService {
 				&& ctx.state().unlockedActions().contains(a.code()));
 	}
 
-	/** Chuỗi mà nếu xuất hiện trong tin của người gửi thì coi như hành động đã được đưa ra. */
+	/**
+	 * Chuỗi mà nếu xuất hiện trong tin của người gửi thì coi như hành động đã được đưa ra. null khi hành động không có
+	 * chữ nào để nhận ra (gửi hàng, nhập OTP): chỉ mở nút khi tới lượt đưa ra.
+	 */
 	private static String actionKey(FactView view, Action action) {
-		if (action.type() == ActionType.TRANSFER) {
-			return ((FactValue.Account) view.values().get(action.account())).number();
-		}
-		return actionDisplay(view, action);
+		return switch (action.type()) {
+			case TRANSFER -> view.values().get(action.account()) instanceof FactValue.Account account ? account.number() : null;
+			case OPEN_LINK -> actionDisplay(view, action);
+			case SEND_OTP, SHIP_GOODS -> null;
+		};
 	}
 
 	private static String actionDisplay(FactView view, Action action) {
-		if (action.type() == ActionType.TRANSFER) {
-			return view.values().get(action.account()).display();
+		FactValue value = switch (action.type()) {
+			case TRANSFER -> view.values().get(action.account());
+			case OPEN_LINK -> action.fixedLink() != null ? null : view.values().get(action.link());
+			case SEND_OTP, SHIP_GOODS -> null;
+		};
+		if (action.type() == ActionType.OPEN_LINK && action.fixedLink() != null) {
+			return action.fixedLink();
 		}
-		return action.fixedLink() != null ? action.fixedLink() : view.values().get(action.link()).display();
+		return value != null ? value.display() : action.label();
 	}
 
 	private static void systemNote(Context ctx, String text) {

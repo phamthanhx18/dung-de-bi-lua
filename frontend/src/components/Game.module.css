@@ -296,6 +296,11 @@
   pointer-events: auto;
 }
 
+/* Bảng hỏi người trong cảnh (Phúc, người ngoài đời): nằm sát dưới để không che bong bóng thoại trên đầu họ. */
+.centerLow {
+  justify-content: flex-end;
+}
+
 /* Lớp chờ (thông báo, thẻ Việc tiếp theo) phủ cả cột giữa: chỉ các thẻ bên trong nhận chuột, chỗ trống để lọt
    xuống cảnh 3D. Phải viết sau quy tắc trên, vì .centerMain > * bật lại pointer-events cho cả lớp. */
 .centerMain > .idle {
