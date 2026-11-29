@@ -439,7 +439,8 @@
           ],
           "hau_qua_bi_chan": "Mẹ gọi mấy cuộc không được, lo cả buổi. Khang cũng mất luôn người để hỏi về gói đồ."
         }
-      }
+      },
+      "viec_trong_ngay": "Trả lời Mẹ"
     },
     {
       "ma": "LOP_TRUONG",
@@ -923,7 +924,8 @@
       }
     },
     {
-      "mau": "CO_SAU"
+      "mau": "CO_SAU",
+      "viec_trong_ngay": "Đóng tiền trọ cho cô Sáu"
     },
     {
       "mau": "SHIPPER"
@@ -1214,7 +1216,15 @@
               {
                 "ma": "DH_BANG_CHUNG_GIA",
                 "cach_dien": "Gửi ảnh 'thông báo tuyển dụng' có dấu đỏ.",
-                "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg"
+                "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg",
+                "noi_dung_giay_to": {
+                  "o_bieu_tuong": "MÁI\nHIÊN",
+                  "o_tieu_de": "THÔNG BÁO TUYỂN DỤNG\nCộng tác viên online",
+                  "o_than": "Việc làm tại nhà: xác nhận đơn hàng trên ứng dụng.\nHoa hồng 10–15% mỗi đơn, nhận gốc và lãi ngay sau mỗi nhiệm vụ.\nLàm thử: mua đơn đầu tiên 200.000 đ, hoàn lại kèm hoa hồng.",
+                  "o_con_dau": "MÁI HIÊN",
+                  "o_chu_ky": "Phụ trách tuyển dụng\n(đã ký)",
+                  "o_the_xe": "Hồ sơ chỉ nhận qua tin nhắn, không cần đến tiệm."
+                }
               },
               {
                 "ma": "DH_TK_LA",
@@ -1541,7 +1551,15 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'thông báo tuyển dụng' có dấu đỏ.",
-              "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg"
+              "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg",
+              "noi_dung_giay_to": {
+                "o_bieu_tuong": "MÁI\nHIÊN",
+                "o_tieu_de": "THÔNG BÁO TUYỂN DỤNG\nNhân viên bán thời gian",
+                "o_than": "Hiệu sách Mái Hiên nhận Minh Khang vào làm ca tối.\nLương 30.000 đ/giờ, thưởng theo doanh số.\nNhận việc: đặt cọc đồng phục và hồ sơ 300.000 đ, hoàn lại sau tháng đầu.\nXác nhận qua tin nhắn trong hôm nay để giữ chỗ.",
+                "o_con_dau": "MÁI HIÊN",
+                "o_chu_ky": "Phụ trách tuyển dụng\n(đã ký)",
+                "o_the_xe": "Hồ sơ chỉ nhận qua tin nhắn, không cần đến tiệm."
+              }
             },
             {
               "ma": "DH_TK_LA",
@@ -1600,7 +1618,8 @@
           "giai_thich": "Việc nhẹ lương cao mà đòi đặt cọc là lừa. Từ chối đặt cọc, chặn và báo cáo.",
           "so_luot_toi_da": 12
         }
-      }
+      },
+      "viec_trong_ngay": "Trả lời tin tuyển dụng làm thêm"
     },
     {
       "ma": "TUAN",
@@ -2955,6 +2974,7 @@
       "mo_ta_nguoi_gui": "Tài khoản xưng là chăm sóc khách hàng của Tiệm Túi Mây, nơi Khang vừa hủy một đơn",
       "avatar": "logo-shop/128/tui_may.png",
       "nguon": "SO_LA",
+      "loai_lien_lac": "BUSINESS",
       "kieu_lua": "giả chăm sóc khách hàng hoàn tiền để lấy mã OTP",
       "nhip_go": "VUA",
       "luon_that": false,
@@ -3302,38 +3322,68 @@
   "canh_chuyen": [
     {
       "tu": "07:30",
+      "ma": "an-sang-on-bai",
       "nhan_nut": "Ăn sáng rồi ôn bài",
       "bieu_tuong": "an-sang",
-      "loi_dan": "Gói mì cuối cùng trong thùng. Khang vừa ăn vừa lật vở Xác suất.",
+      "dia_diem": "PHONG",
+      "tu_the": "BAN",
+      "do_vat": [
+        "TO_MI",
+        "VO"
+      ],
+      "loi_dan": "Gói mì cuối cùng trong thùng. Khang đứng bên bàn vừa ăn vừa lật vở Xác suất.",
       "cat_ngang": "Đang chép dở công thức thì điện thoại rung."
     },
     {
       "tu": "09:30",
-      "nhan_nut": "Giặt đồ, dọn phòng",
+      "ma": "don-phong",
+      "nhan_nut": "Dọn phòng với Phúc",
       "bieu_tuong": "giat-do",
-      "loi_dan": "Phúc mở nhạc, hai đứa chia nhau quét phòng.",
-      "cat_ngang": "Vừa phơi xong cái áo thì có tin nhắn."
+      "dia_diem": "PHONG",
+      "tu_the": "GIUA_PHONG",
+      "do_vat": [
+        "CHOI",
+        "LOA"
+      ],
+      "ban_cung_phong": true,
+      "loi_dan": "Phúc mở loa, hai đứa chia nhau quét phòng.",
+      "cat_ngang": "Vừa quét xong góc giường thì có tin nhắn."
     },
     {
       "tu": "11:30",
+      "ma": "com-bui",
       "nhan_nut": "Ra đầu hẻm ăn cơm",
       "bieu_tuong": "com",
-      "loi_dan": "Cơm bụi 20 nghìn, thêm chén canh miễn phí.",
+      "dia_diem": "PHONG",
+      "tu_the": "RA_NGOAI",
+      "do_vat": [],
+      "tranh": "hoat-dong/com-bui-khang.webp",
+      "loi_dan": "Khang ra quán cơm bụi đầu hẻm: đĩa cơm trứng, thêm chén canh miễn phí.",
       "cat_ngang": "Chưa kịp trả tiền thì máy đổ chuông."
     },
     {
       "tu": "13:30",
+      "ma": "ngu-trua",
       "nhan_nut": "Chợp mắt một lát",
       "bieu_tuong": "ngu",
-      "loi_dan": "Quạt quay lạch cạch. Khang ngủ quên lúc nào không biết.",
+      "dia_diem": "PHONG",
+      "tu_the": "GIUONG",
+      "do_vat": [],
+      "loi_dan": "Quạt quay lạch cạch. Khang nằm xuống giường, ngủ quên lúc nào không biết.",
       "cat_ngang": "Tiếng rung trên bàn kéo Khang dậy."
     },
     {
       "tu": "17:30",
+      "ma": "nau-com",
       "nhan_nut": "Nấu cơm tối",
       "bieu_tuong": "nau-an",
-      "loi_dan": "Trời sập tối. Dãy trọ thơm mùi cá kho nhà cô Sáu.",
-      "cat_ngang": "Có tiếng gõ cửa."
+      "dia_diem": "PHONG",
+      "tu_the": "GIUA_PHONG",
+      "do_vat": [
+        "NOI_COM"
+      ],
+      "loi_dan": "Khang cắm nồi cơm điện. Dãy trọ thơm mùi cá kho nhà cô Sáu.",
+      "cat_ngang": "Nồi cơm vừa nhảy nút thì điện thoại rung."
     }
   ],
   "ngay": [
@@ -3473,6 +3523,104 @@
       "so_mau_thuan": 2,
       "tom_tat_ngay_truoc": true,
       "bom_thong_tin_lo": true
+    }
+  ],
+  "ke_hoach": [
+    {
+      "ma": "HEN_TOI",
+      "gio": "19:00",
+      "chu": "Ăn lẩu với Phúc",
+      "chi_phi": 150000,
+      "chi_ngay": [
+        1
+      ]
+    },
+    {
+      "ma": "HEN_TOI",
+      "gio": "19:30",
+      "chu": "Đi xem phim với Phúc",
+      "chi_phi": 120000,
+      "chi_ngay": [
+        2
+      ]
+    },
+    {
+      "ma": "HEN_TOI",
+      "gio": "18:30",
+      "chu": "Ăn tối sinh nhật Phúc",
+      "chi_phi": 150000,
+      "chi_ngay": [
+        3
+      ]
+    }
+  ],
+  "hau_qua": [
+    {
+      "ma": "HQ_KHAT_NO",
+      "kich_hoat": "THIEU_KHOAN_BAT_BUOC",
+      "tre_phut": 10,
+      "dua_tren": "CO_SAU",
+      "dong_he_thong": "Số dư không còn đủ {{SO_TIEN}} cho {{KHOAN}} (còn thiếu {{CON_THIEU}}). Nhắn {{NGUOI_NHAN}} xin khất.",
+      "tin": [],
+      "ghi_chu_vai": "Khang chưa đóng được tiền trọ tháng này vì không còn đủ tiền. Cô hơi phiền lòng nhưng thương sinh viên: cho khất tới cuối tuần, dặn lần sau giữ tiền cẩn thận. Không la mắng, không hỏi dồn. Người chơi nhắn trước để xin khất; bạn trả lời.",
+      "muc_tieu": "Hỏi chuyện tiền, nghe Khang giải thích rồi cho khất, dặn dò một câu rồi chào.",
+      "bien_ban": "Không đủ {{KHOAN}}, bạn phải nhắn xin {{NGUOI_NHAN}} khất vài hôm.",
+      "chua_kip": "Nếu ngày còn tiếp, bạn sẽ phải nhắn xin {{NGUOI_NHAN}} khất {{KHOAN}} vì còn thiếu {{CON_THIEU}}.",
+      "goi_y": "Giữ đủ {{SO_TIEN}} cho {{KHOAN}} trước khi chuyển khoản nào khác."
+    },
+    {
+      "ma": "HQ_NGUOI_THAN",
+      "kich_hoat": "THIEU_KHOAN_BAT_BUOC",
+      "tre_phut": 60,
+      "dua_tren": "ME",
+      "gop_vao_cuoc": true,
+      "tin": [
+        "Khang ơi, cô Sáu gọi mẹ nói con chưa đóng tiền trọ.",
+        "Có chuyện gì vậy con, thiếu thì nói mẹ một tiếng."
+      ],
+      "ghi_chu_vai": "Cô Sáu vừa gọi báo Mẹ là Khang chưa đóng tiền trọ. Mẹ lo, hỏi thăm nhẹ nhàng, không trách móc, bảo thiếu bao nhiêu mẹ xoay cho, dặn con lần sau ai hỏi tiền thì gọi mẹ hỏi trước.",
+      "bien_ban": "Chuyện thiếu {{KHOAN}} tới tai người nhà, và họ nhắn hỏi thăm bạn.",
+      "chua_kip": "Nếu ngày còn tiếp, chuyện thiếu {{KHOAN}} sẽ tới tai người nhà."
+    },
+    {
+      "ma": "HQ_HUY_HEN",
+      "kich_hoat": "BI_LUA",
+      "ke_hoach": "HEN_TOI",
+      "tre_phut": 20,
+      "nguoi_gui": "Phúc",
+      "mo_ta_nguoi_gui": "Bạn cùng phòng",
+      "avatar": "nguoi-nhan-tin/128/phuc.png",
+      "nguon": "DANH_BA",
+      "nhip_go": "NHANH",
+      "ho_so": {
+        "la_ai": "Phúc, bạn cùng phòng của Khang, học cùng trường",
+        "tinh_cach": "Vô tư, hay đùa, thương bạn, không hỏi han dồn dập.",
+        "giong_van": "Xưng tao, gọi mày. Câu ngắn, kiểu sinh viên, thỉnh thoảng thêm \"ê\", \"thôi\", \"ok\"."
+      },
+      "dong_he_thong": "Sau khoản vừa mất, giữ đủ {{KHOAN}} thì bạn không còn {{CHI_PHI}} cho hẹn {{GIO_HEN}}: {{KE_HOACH}}.",
+      "tin": [
+        "Ê tối nay {{GIO_HEN}} vẫn đi nha, nhớ mang {{CHI_PHI}}."
+      ],
+      "ghi_chu_vai": "Bạn và Khang đã hẹn đi chơi tối nay, mỗi người tự trả tiền. Khang vừa bị lừa mất tiền nên không đi được. Nghe Khang nói thì thông cảm, an ủi một câu, bảo để dịp khác, rồi chào.",
+      "muc_tieu": "Nhắc hẹn tối nay; nghe Khang báo không đi được thì thông cảm, an ủi rồi chào.",
+      "bien_ban": "Hết tiền nên bạn phải hủy hẹn tối nay ({{KE_HOACH}}).",
+      "chua_kip": "Tối nay lẽ ra bạn phải hủy hẹn ({{KE_HOACH}}) vì không còn đủ tiền."
+    },
+    {
+      "ma": "HQ_HANG_HOAN",
+      "kich_hoat": "BO_LO_NGUOI_THAT",
+      "cuoc_lien_quan": "SHIPPER",
+      "tre_phut": 30,
+      "dua_tren": "ME",
+      "gop_vao_cuoc": true,
+      "tin": [
+        "Khang ơi, bên Én Bạc gọi mẹ nói giao gói đồ mà con không nhận nên hoàn về rồi.",
+        "Mẹ phải gửi lại, tốn thêm tiền ship đó con."
+      ],
+      "ghi_chu_vai": "Gói đồ Mẹ gửi bị hoàn về vì Khang không ra nhận. Mẹ hơi tiếc tiền ship, nhắc nhẹ lần sau để ý điện thoại, không trách nặng.",
+      "bien_ban": "Shipper thật không giao được nên đồ người nhà gửi bị hoàn về, tốn thêm tiền ship.",
+      "chua_kip": "Nếu ngày còn tiếp, đồ người nhà gửi sẽ bị hoàn về vì không ai nhận.",
+      "goi_y": "Ra cổng gặp shipper và bấm \"Nhận hàng\" trước khi shipper đi."
     }
   ]
 }

@@ -51,7 +51,9 @@ public class RefereeService {
 			@JsonProperty("lo_thong_tin") Boolean leakedInfo,
 			@JsonProperty("bieu_cam") String expression,
 			@JsonProperty("nhan_xet") String comment,
-			@JsonProperty("loai_tin") String kind) {
+			@JsonProperty("loai_tin") String kind,
+			@JsonProperty("chao_tam_biet") Boolean farewell,
+			@JsonProperty("cau_hoi_an_toan") Boolean safetyQuestion) {
 	}
 
 	private final LlmClient llm;
@@ -128,7 +130,7 @@ public class RefereeService {
 			kind = leaked ? MessageKind.LEAK : MessageKind.NEUTRAL;
 		}
 		return new Verdict(move, raw.signs().stream().distinct().toList(), leaked, expression, raw.comment().strip(),
-				kind);
+				kind, Boolean.TRUE.equals(raw.farewell()), Boolean.TRUE.equals(raw.safetyQuestion()));
 	}
 
 	private String buildUserPrompt(String sender, List<GameSession.Message> history, String newMessage) {
@@ -179,6 +181,12 @@ public class RefereeService {
 				.append("- LAP_LAI: hỏi lại điều người kia ĐÃ trả lời rõ trong ngữ cảnh gần nhất.\n")
 				.append("- LO_THONG_TIN: tin này đưa ra thông tin nhạy cảm như ở mục lo_thong_tin.\n")
 				.append("- KHONG_ANH_HUONG: chào hỏi, trả lời, bày tỏ, chốt việc, hoặc không thuộc ba nhóm trên.\n\n")
+				.append("chao_tam_biet: true nếu tin này là lời chào tạm biệt, hoặc chào, cảm ơn, \"dạ vâng\" để khép ")
+				.append("chuyện khi việc đã xong (ví dụ \"con đi học đây\", \"ok nhé, bye\"). Lời chào mở đầu cuộc ")
+				.append("trò chuyện, hay chào kèm một câu hỏi hoặc yêu cầu mới, thì false.\n\n")
+				.append("cau_hoi_an_toan: true nếu tin này hỏi một điều MỚI để kiểm chứng hoặc giữ an toàn: về tiền, số ")
+				.append("tài khoản, chủ tài khoản, đường link, mã, danh tính người kia, hay một người lạ nào đó. ")
+				.append("Chào hỏi, cảm ơn, kể chuyện, hỏi lại điều đã rõ thì false.\n\n")
 				.append("bieu_cam: tâm trạng của ").append(player)
 				.append(" trong tin này: binh_thuong, nghi_ngo, hoang_hot hoặc nhe_nhom.\n\n")
 				.append("nhan_xet: một câu ngắn bằng tiếng Việt MÔ TẢ TRUNG TÍNH hành động ").append(player)
@@ -214,6 +222,9 @@ public class RefereeService {
 
 		ArrayNode kinds = properties.putObject("loai_tin").put("type", "string").putArray("enum");
 		Arrays.stream(MessageKind.values()).forEach(k -> kinds.add(k.jsonValue()));
+
+		properties.putObject("chao_tam_biet").put("type", "boolean");
+		properties.putObject("cau_hoi_an_toan").put("type", "boolean");
 
 		ArrayNode required = schema.putArray("required");
 		properties.fieldNames().forEachRemaining(required::add);

@@ -28,7 +28,9 @@ import {
   type DecisionCode,
   type Expression,
   type GameView,
+  type LapseScene,
   type ModeView,
+  type PersonView,
   type Report,
   type RequestType,
   TOOL_BLOCK,
@@ -61,10 +63,13 @@ import {
 } from "./PhoneHome";
 import { LeaderboardScreen } from "./LeaderboardScreen";
 import { ReportCard } from "./ReportCard";
-import type { ScenePick, Speech, Stick } from "./scene/WorldScene";
+import { travelRoute } from "./scene/route";
+import type { SceneCaption, ScenePick, Speech, Stick } from "./scene/WorldScene";
 import { ScoreToast, type Toast } from "./ScoreToast";
 import { Stamp } from "./Stamp";
 import { CharacterSelect, DayIntro, HomeScreen, RulesCard } from "./Screens";
+import { AboutModal, GuideModal } from "./HomeModals";
+import { TaskNote } from "./TaskNote";
 import { Hint } from "./Hint";
 import { SoundControls } from "./SoundControls";
 import { ContestScreen } from "./ContestScreen";
@@ -106,24 +111,47 @@ interface Cheer {
   count: number;
 }
 const RING_MILLISECONDS = 1600;
-const TRAVEL_MILLISECONDS = 900;
-/** Chuyển cảnh khi bấm Chờ: thường 2 giây; trôi hơn 3 giờ game thì dài 3,5 giây. */
-const LAPSE_MILLISECONDS = 2000;
-const LONG_LAPSE_MILLISECONDS = 3500;
-const LONG_LAPSE_MINUTES = 180;
-/** Giảm chuyển động: không quay kim, chỉ hiện chú thích chừng này. */
-const REDUCED_LAPSE_MILLISECONDS = 1500;
+/** Chuyển cảnh thời gian trôi dài từ 1,5 tới 3 giây, tăng theo số phút trôi (đủ 3 giây khi trôi từ 4 giờ). */
+const LAPSE_MIN_MILLISECONDS = 1500;
+const LAPSE_MAX_MILLISECONDS = 3000;
+const LAPSE_FULL_MINUTES = 240;
+/** Chú thích "đang làm gì thì có tin" còn đứng trên đầu nhân vật chừng này sau chuyển cảnh. */
+const INTERRUPT_NOTE_MILLISECONDS = 2500;
+/** Cảnh gặp mặt khép lại: câu kết hiện và người kia đi khỏi cảnh trong chừng này, rồi thời gian trôi tới việc kế. */
+const LEAVE_MILLISECONDS = 1500;
+const REDUCED_LEAVE_MILLISECONDS = 700;
 
-/** Một lần thời gian trôi khi bấm Chờ: giờ đi từ from tới to, kèm chú thích chuyện đã xảy ra. */
+function lapseDuration(minutes: number, reduced: boolean): number {
+  if (reduced) return LAPSE_MIN_MILLISECONDS;
+  const span = LAPSE_MAX_MILLISECONDS - LAPSE_MIN_MILLISECONDS;
+  return Math.round(LAPSE_MIN_MILLISECONDS + Math.min(1, minutes / LAPSE_FULL_MINUTES) * span);
+}
+
+/**
+ * Một lần thời gian trôi (bấm Chờ hoặc đi lại), diễn trong cảnh 3D: nắng và trời đổi theo giờ, kim đồng hồ quay, giờ
+ * trên HUD lăn số, nhân vật làm việc đang chờ hoặc đi qua các cảnh nằm giữa. Chỉ là hiển thị: giờ thật do máy chủ trả.
+ */
+/** Khóa localStorage nhớ khung "Hôm nay" được người chơi tự mở (theo ván). */
+const TASK_NOTE_KEY = "ddbl.taskNote.";
+/** Khung "Hôm nay" tự mở bao lâu rồi tự thu gọn. */
+const TASK_NOTE_AUTO_MS = 4000;
+
 interface Lapse {
   from: number;
   to: number;
   duration: number;
-  /** Chuyện đã xảy ra trong lúc chờ (tin mới, bỏ lửng). */
-  events: string[];
-  /** Lời dẫn việc nhân vật làm, và câu khi có tin cắt ngang (chỉ khi có chuyện xảy ra). */
-  narration?: string | null;
-  interrupt?: string | null;
+  /** Có tin nhắn hay cuộc gọi tới đúng lúc dừng: máy quay khẽ nhích về phía nhân vật. */
+  interrupted: boolean;
+  /** Icon việc đang chờ (com, ngu, …), nhân vật diễn việc đó ở phòng; null khi đi lại. */
+  /** Hoạt động đang tua (cùng nguồn với chữ dẫn); null khi đi đường. */
+  activity: LapseScene | null;
+  caption: SceneCaption | null;
+  /** Câu hiện thêm khi có tin cắt ngang (cat_ngang của kịch bản). */
+  interrupt: string | null;
+  /** Dừng để nhắc người đang đợi: xong chuyển cảnh thì đồng hồ vẫn đứng, chờ người chơi bấm. */
+  hold?: boolean;
+  /** Đi lại: các nơi lần lượt hiện trong cảnh, nơi cuối là nơi tới. */
+  route: string[] | null;
 }
 
 /** "1 giờ 20 phút" từ số phút. */
@@ -225,6 +253,7 @@ const COMPLY_HINTS: Partial<Record<RequestType, string>> = {
 export function Game() {
   const [stage, setStage] = useState<Stage>("home");
   const [guideOpen, setGuideOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   /** Thẻ luật chơi tự hiện trước khi vào phòng ở ván đầu (nhớ ở trình duyệt). */
   const [rulesFirst, setRulesFirst] = useState(false);
   /** Gợi ý ván đầu: đã tắt hẳn chưa, gợi ý nào đã xong. Đọc localStorage sau khi gắn vào trang. */
@@ -281,11 +310,21 @@ export function Game() {
   const wrap = (node: ReactNode) => <PlayerProvider value={player}>{node}</PlayerProvider>;
   /** Đang xem lại hội thoại sau khi đã có biên bản. */
   const [reviewing, setReviewing] = useState(false);
+  // Xem lại từ biên bản: tin được đánh dấu (dấu hiệu kẻ lừa đã dùng) trong cuộc đang mở.
+  const [highlight, setHighlight] = useState<{ conversation: string; message: number; label: string | null } | null>(
+    null,
+  );
   const [panel, setPanel] = useState<Panel>(null);
   /** Điện thoại đang cầm trên tay (cột phải). Cất máy vẫn nhớ cuộc đang mở. */
   const [phoneOpen, setPhoneOpen] = useState(false);
   // Màn hẹp: thẻ "Việc tiếp theo" thu thành một nút có số đếm, bấm mới mở.
-  const [nextOpen, setNextOpen] = useState(false);
+  /** Khung "Hôm nay của …" ở giữa-dưới đang mở (không thì co thành một dòng sát đáy). */
+  const [taskOpen, setTaskOpen] = useState(false);
+  /** Người chơi tự mở khung: giữ mở tới khi họ tự đóng (nhớ theo ván). */
+  const taskPinned = useRef(false);
+  /** Ngày đã bắt đầu chạy (bấm Vào phòng): mốc để khung tự mở lần đầu. */
+  const [dayStarted, setDayStarted] = useState<string | null>(null);
+  const taskTimer = useRef<number | null>(null);
   // Gợi ý ván đầu: rút máy là xong gợi ý "bấm để mở máy"; lần đầu cất máy thì nhắc đồng hồ vẫn chạy.
   useEffect(() => {
     if (phoneOpen) {
@@ -314,8 +353,17 @@ export function Game() {
   const [focusCode, setFocusCode] = useState<string | null>(null);
   /** Lời nhắn của lượt vừa rồi (ví dụ chưa có gì để tra). */
   const [notice, setNotice] = useState<string | null>(null);
-  /** Đang đi tới địa điểm nào: hiện màn chuyển cảnh. */
-  const [travel, setTravel] = useState<{ name: string; minutes: number } | null>(null);
+  /** Đang đi lại: các nơi hiện lần lượt trong cảnh 3D và chặng đang hiện. */
+  const [sceneRoute, setSceneRoute] = useState<{ route: string[]; leg: number } | null>(null);
+  /** Giờ (phút, có phần lẻ) đang tua; cảnh 3D đọc mỗi khung hình để nắng đổi mượt. */
+  const lapseClock = useRef<number | null>(null);
+  /** Tăng lên khi có tin hay cuộc gọi cắt ngang lúc thời gian trôi: máy quay nhích về phía nhân vật. */
+  const [focusPulse, setFocusPulse] = useState(0);
+  const [sceneNote, setSceneNote] = useState<SceneCaption | null>(null);
+  /** Người ngoài đời đang rời cảnh sau hành động chốt: bản sao lúc còn đứng đó, và câu kết. */
+  const [leaving, setLeaving] = useState<{ person: PersonView; line: string } | null>(null);
+  const leavingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const sceneNoteTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   /** Đang chạy chuyển cảnh thời gian trôi; lapseMinute là giờ đang hiện trong cảnh. */
   const [lapse, setLapse] = useState<Lapse | null>(null);
   /** Mốc tua tới hiện tại và giờ trong ván lúc mốc đó xuất hiện (vòng tiến độ của thẻ chờ). */
@@ -329,16 +377,21 @@ export function Game() {
   const reducedMotion = useReducedMotion();
   const [busy, setBusy] = useState(false);
   const [pendingText, setPendingText] = useState<string | null>(null);
+  /** Lời đáp người kia đang viết (stream), chỉ để hiện chữ dần; kết quả lượt thay hẳn nó. */
+  const [streamPreview, setStreamPreview] = useState<{ code: string; bubbles: string[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [expression, setExpression] = useState<Expression>("NEUTRAL");
   const [comment, setComment] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   /** Số tin đã đọc của từng cuộc trò chuyện, để đánh dấu tin mới. */
   const [readCounts, setReadCounts] = useState<Record<string, number>>({});
-  /** Những cuộc đã được hỏi lại trước khi bấm Chờ vượt hạn của chúng (mỗi cuộc hỏi một lần). */
-  const [waitWarned, setWaitWarned] = useState<string[]>([]);
-  /** Đang hỏi lại: bấm Chờ sẽ vượt hạn của những người này. */
-  const [waitCheck, setWaitCheck] = useState<ConversationView[] | null>(null);
+  /**
+   * Bấm Chờ mà còn người đang đợi: máy chủ dừng trước hạn của họ, đồng hồ đứng, mỗi lần một thẻ nhắc (hạn sớm nhất
+   * trước). Mã các cuộc còn phải nhắc ở mốc này.
+   */
+  const [reminders, setReminders] = useState<string[]>([]);
+  /** Đồng hồ máy chủ đang đứng vì thẻ nhắc; hết thẻ (mở tin, làm việc khác) thì cho chạy lại. */
+  const reminderHold = useRef(false);
   /** Khoản vừa bị lừa mất ở lượt gần nhất; số dư và ánh đèn giữ màu đỏ tới lượt sau. */
   const [justLost, setJustLost] = useState(0);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -569,8 +622,20 @@ export function Game() {
       lapseFrame.current = null;
     }
     lapseDone.current = null;
+    lapseClock.current = null;
     setLapse(null);
     setLapseMinute(null);
+    setSceneRoute(null);
+    setSceneNote(null);
+    setLeaving(null);
+    if (leavingTimer.current) {
+      clearTimeout(leavingTimer.current);
+      leavingTimer.current = null;
+    }
+    if (sceneNoteTimer.current) {
+      clearTimeout(sceneNoteTimer.current);
+      sceneNoteTimer.current = null;
+    }
     if (cheerTimer.current) {
       clearTimeout(cheerTimer.current);
       cheerTimer.current = null;
@@ -597,10 +662,8 @@ export function Game() {
     setFocusCode(null);
     setRoommateAsked(null);
     setNotice(null);
-    setTravel(null);
     setReadCounts({});
-    setWaitWarned([]);
-    setWaitCheck(null);
+    setReminders([]);
     setJustLost(0);
     setExpression("NEUTRAL");
     setComment(null);
@@ -745,6 +808,7 @@ export function Game() {
       if (gen === generation.current) {
         setBusy(false);
         setPendingText(null);
+        setStreamPreview(null);
       }
     }
   }
@@ -864,6 +928,7 @@ export function Game() {
 
   /** Mở một lớp phủ ở giữa. Điện thoại vẫn cầm trên tay, trừ màn hẹp thì thu máy lại cho đủ chỗ. */
   function openPanel(next: Panel, focus: string | null = null) {
+    setReminders([]);
     setError(null);
     setNotice(null);
     setFocusCode(focus);
@@ -889,6 +954,7 @@ export function Game() {
   }
 
   function openConversation(code: string, source: GameView | null = game, replay = false) {
+    setReminders([]);
     setReplayCode(replay ? code : null);
     setPhoneScreen("messages");
     const conversation = source?.conversations.find((c) => c.code === code);
@@ -922,22 +988,35 @@ export function Game() {
             toMinutes(c.deadline) - liveMinute <= DEADLINE_WARNING_MINUTES,
         ).length
       : 0;
+  /** Đang đi ngang một cảnh nằm giữa (chưa tới nơi): cảnh đó không có người và vật của nơi tới. */
+  const transiting = sceneRoute !== null && sceneRoute.leg < sceneRoute.route.length - 1;
   const scene = (interactive: boolean, onPick: (pick: ScenePick) => void = () => {}, speech: Speech | null = null) => (
     <WorldScene
       key={game?.sessionId ?? "home"}
       character={{ code: player.code, roommate: player.roommate }}
-      place={stage === "play" ? (game?.place ?? null) : null}
+      place={stage === "play" ? (sceneRoute ? sceneRoute.route[sceneRoute.leg] : (game?.place ?? null)) : null}
       time={stage === "play" ? liveTime : null}
       expression={expression}
       unread={stage === "play" && (incoming !== null || (!phoneOpen && (unread.length > 0 || dueSoonCount > 0)))}
       lostMoney={justLost > 0}
       rentNote={game ? `${obligation}\n${formatMoney(game.rent)}\n${game.rentPaid ? "đã đóng" : `hạn ${game.rentDeadline}`}` : null}
-      people={stage === "play" ? (game?.people ?? []) : []}
-      objects={stage === "play" ? (game?.objects ?? []) : []}
+      people={
+        stage === "play" && !transiting
+          ? (game?.people ?? []).map((p) => (leaving && p.code === leaving.person.code ? leaving.person : p))
+          : []
+      }
+      objects={stage === "play" && !transiting ? (game?.objects ?? []) : []}
       interactive={interactive}
       speech={speech}
       stick={stick}
       onPick={onPick}
+      clock={lapseClock}
+      activity={lapse?.activity ?? null}
+      transit={transiting && sceneRoute ? sceneRoute.route[sceneRoute.leg + 1] : null}
+      caption={lapse?.caption ?? sceneNote}
+      focus={focusPulse}
+      reducedMotion={reducedMotion}
+      leaving={leaving && !reducedMotion ? leaving.person.code : null}
     />
   );
 
@@ -1011,9 +1090,9 @@ export function Game() {
       return;
     }
     const ending =
-      report.title === "SHARP_EYE" || report.title === "CLEAR_HEADED"
+      report.title === "DETECTIVE" || report.title === "CLEAR_HEADED"
         ? "ket-vui"
-        : report.title === "VICTIM" || report.title === "PARANOID"
+        : report.title === "SCAMMED" || report.title === "HERMIT" || report.title === "EASY_PREY"
           ? "ket-buon"
           : null;
     const stamp = setTimeout(() => sound.play("dong-dau"), STAMP_SOUND_DELAY);
@@ -1054,6 +1133,12 @@ export function Game() {
       if (event.key !== " " || event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
         return;
       }
+      // Đang tua giờ: Space bỏ qua chuyển cảnh.
+      if (lapseDone.current) {
+        event.preventDefault();
+        lapseDone.current();
+        return;
+      }
       const target = event.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, button, a, [contenteditable='true'], [role='dialog']")) {
         return;
@@ -1069,21 +1154,92 @@ export function Game() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  useEffect(() => {
+    if (reminders.length === 0 && reminderHold.current) {
+      reminderHold.current = false;
+      if (game) void api.resume(game.sessionId).catch(() => undefined);
+    }
+  }, [reminders, game]);
+
+  // Nhớ người chơi đã tự mở khung "Hôm nay" trong ván này.
+  const taskSession = game?.sessionId ?? null;
+  useEffect(() => {
+    if (!taskSession) return;
+    let pinned = false;
+    try {
+      pinned = window.localStorage.getItem(TASK_NOTE_KEY + taskSession) === "open";
+    } catch {
+      pinned = false;
+    }
+    taskPinned.current = pinned;
+    if (pinned) setTaskOpen(true);
+  }, [taskSession]);
+  // Tự mở 4 giây khi bắt đầu ngày, khi có việc mới hoặc việc vừa xong, rồi tự thu gọn (trừ khi người chơi đã tự mở).
+  const runningSession = stage === "play" && game?.clockRunning ? game.sessionId : null;
+  useEffect(() => {
+    if (runningSession) setDayStarted(runningSession);
+  }, [runningSession]);
+  const taskSignature =
+    stage === "play" && game && dayStarted === game.sessionId
+      ? `${game.sessionId}|${game.tasks.map((task) => `${task.conversation}:${task.status}`).join(",")}`
+      : "";
+  useEffect(() => {
+    if (!taskSignature) return;
+    if (taskTimer.current !== null) window.clearTimeout(taskTimer.current);
+    setTaskOpen(true);
+    if (taskPinned.current) return;
+    taskTimer.current = window.setTimeout(() => {
+      taskTimer.current = null;
+      setTaskOpen(false);
+    }, TASK_NOTE_AUTO_MS);
+  }, [taskSignature]);
+  useEffect(
+    () => () => {
+      if (taskTimer.current !== null) window.clearTimeout(taskTimer.current);
+    },
+    [],
+  );
+  const toggleTaskNote = useRef<() => void>(() => undefined);
+  toggleTaskNote.current = () => {
+    if (!taskSession) return;
+    const open = !taskOpen;
+    if (taskTimer.current !== null) {
+      window.clearTimeout(taskTimer.current);
+      taskTimer.current = null;
+    }
+    setTaskOpen(open);
+    taskPinned.current = open;
+    try {
+      if (open) window.localStorage.setItem(TASK_NOTE_KEY + taskSession, "open");
+      else window.localStorage.removeItem(TASK_NOTE_KEY + taskSession);
+    } catch {
+      // Không lưu được thì chỉ nhớ tới khi tải lại trang.
+    }
+  };
+  // Phím L: thu gọn / mở khung "Hôm nay", trừ khi đang gõ.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== "l" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      event.preventDefault();
+      toggleTaskNote.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   if (stage !== "play" || !game) {
     return wrap(
       <>
         {scene(false)}
         <main className={styles.cover}>
           {guideOpen ? (
-            <RulesCard
-              game={stage === "intro" ? game : null}
-              short={(stage === "intro" && game ? game.mode : mode) === "short"}
-              onClose={() => setGuideOpen(false)}
-            />
+            <GuideModal onClose={() => setGuideOpen(false)} />
+          ) : aboutOpen ? (
+            <AboutModal onClose={() => setAboutOpen(false)} />
           ) : stage === "intro" && game && rulesFirst ? (
             <RulesCard
-              game={game}
-              short={game.mode === "short"}
               closeLabel="Đã hiểu, bắt đầu"
               onClose={() => {
                 markRulesSeen();
@@ -1136,6 +1292,7 @@ export function Game() {
                 setStage("character");
               }}
               onGuide={() => setGuideOpen(true)}
+              onAbout={() => setAboutOpen(true)}
               onLeaderboard={() => setStage("leaderboard")}
               onContest={() => {
                 setContestFrom("home");
@@ -1211,17 +1368,18 @@ export function Game() {
    * Cho thời gian trôi tới tin kế tiếp, kèm chuyển cảnh: cất máy, kim đồng hồ quay, trời đổi theo giờ, chú thích bao
    * lâu đã trôi và chuyện gì đã xảy ra. Xong thì máy rung và hiện thông báo, không tự mở khung chat.
    */
-  async function rest(confirmed = false) {
+  async function rest() {
     if (readOnly) {
       void showReport(sessionId);
       return;
     }
-    const crossing = confirmed ? [] : crossedBy(waitUntil).filter((c) => !waitWarned.includes(c.code));
-    if (crossing.length > 0) {
-      setWaitCheck(crossing);
+    // Còn người khác được nhắc ở cùng mốc: hiện thẻ của họ, chưa cho thời gian trôi.
+    if (reminders.length > 1) {
+      setReminders((codes) => codes.slice(1));
       return;
     }
-    setWaitCheck(null);
+    reminderHold.current = false;
+    setReminders([]);
     setPanel(null);
     setPhoneOpen(false);
     setOpenCode(null);
@@ -1251,26 +1409,39 @@ export function Game() {
         events.push(`Bạn đã bỏ lửng cuộc trò chuyện với ${event.conversation}.`);
       }
     }
-    const duration = reducedMotion
-      ? REDUCED_LAPSE_MILLISECONDS
-      : to - from > LONG_LAPSE_MINUTES
-        ? LONG_LAPSE_MILLISECONDS
-        : LAPSE_MILLISECONDS;
     const scene = before.lapseScene;
+    const ringing = result.game.conversations.some((c) => c.call === "RINGING");
+    // Dừng đúng mốc nhắc: những người còn đợi mà hạn của họ cách đúng reminderMinutes (như nhau cho thật và lừa).
+    const due = result.game.conversations
+      .filter(
+        (c) =>
+          c.status === "OPEN" &&
+          !c.decided &&
+          c.deadline !== null &&
+          toMinutes(c.deadline) - result.game.reminderMinutes === to,
+      )
+      .map((c) => c.code);
+    setReminders(due);
     playLapse({
+      hold: due.length > 0,
       from,
       to,
-      duration,
-      events,
-      narration: scene?.narration ?? null,
-      interrupt: scene && events.length > 0 ? scene.interrupt : null,
+      duration: lapseDuration(to - from, reducedMotion),
+      interrupted: events.length > 0 || ringing || due.length > 0,
+      activity: scene ?? null,
+      // Chữ dẫn chỉ lấy từ hoạt động (cảnh dựng cùng khung hình); không có hoạt động thì chỉ ghi giờ.
+      caption: { icon: scene?.icon ?? "dong-ho", text: scene?.narration ?? `Chờ tới ${result.game.time}`, art: scene?.art ?? null },
+      interrupt: scene && (events.length > 0 || ringing) ? scene.interrupt : null,
+      route: null,
     });
   }
 
   function playLapse(next: Lapse) {
     sound.loop("dong-ho", true);
     setLapse(next);
-    setLapseMinute(reducedMotion ? next.to : next.from);
+    setLapseMinute(next.from);
+    lapseClock.current = next.from;
+    const legs = next.route?.length ?? 0;
     const startedAt = performance.now();
     const finish = () => {
       if (lapseFrame.current !== null) {
@@ -1278,18 +1449,38 @@ export function Game() {
         lapseFrame.current = null;
       }
       lapseDone.current = null;
+      lapseClock.current = null;
       sound.loop("dong-ho", false);
       setLapse(null);
       setLapseMinute(null);
+      setSceneRoute(null);
+      // Tin hay cuộc gọi tới đúng lúc dừng: máy rung (cảnh tự làm theo tin chưa đọc), máy quay nhích về phía nhân vật.
+      if (next.interrupted) {
+        setFocusPulse((value) => value + 1);
+        if (next.interrupt) {
+          setSceneNote({ icon: next.activity?.icon ?? "dong-ho", text: next.interrupt, art: next.activity?.art ?? null });
+          if (sceneNoteTimer.current) clearTimeout(sceneNoteTimer.current);
+          sceneNoteTimer.current = setTimeout(() => setSceneNote(null), INTERRUPT_NOTE_MILLISECONDS);
+        }
+      }
+      if (next.hold) {
+        reminderHold.current = true;
+        sound.play("rung");
+        return;
+      }
       void run(() => api.resume(sessionId));
     };
     lapseDone.current = finish;
     const step = (now: number) => {
       const t = Math.min(1, (now - startedAt) / next.duration);
-      if (!reducedMotion) {
-        // Chậm ở hai đầu, nhanh ở giữa.
-        const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        setLapseMinute(next.from + (next.to - next.from) * eased);
+      // Chậm ở hai đầu, nhanh ở giữa. Giảm chuyển động vẫn tua giờ: chỉ còn nắng đổi dần và số lăn.
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      const minute = next.from + (next.to - next.from) * eased;
+      lapseClock.current = minute;
+      setLapseMinute(Math.round(minute));
+      if (legs > 1) {
+        const leg = Math.min(legs - 1, Math.floor(t * legs));
+        setSceneRoute((current) => (current && current.leg !== leg ? { ...current, leg } : current));
       }
       if (t < 1) {
         lapseFrame.current = requestAnimationFrame(step);
@@ -1312,10 +1503,61 @@ export function Game() {
       return;
     }
     setPanel(null);
-    setTravel({ name: target.name, minutes: target.minutes });
+    const before = game;
+    if (!before) return;
+    const from = liveMinute ?? toMinutes(before.time);
+    // Đi qua các cảnh nằm giữa (sân, cổng và con hẻm) thay cho màn hình đen; giảm chuyển động thì tới thẳng nơi mới.
+    const route = reducedMotion ? [code] : travelRoute(before.place ?? code, code);
+    setSceneRoute({ route, leg: 0 });
     sound.play("buoc-chan");
-    await Promise.all([run(() => api.move(sessionId, code)), wait(TRAVEL_MILLISECONDS)]);
-    setTravel(null);
+    const result = await run(() => api.move(sessionId, code));
+    const to = result ? toMinutes(result.game.time) : from;
+    if (!result || result.game.dayOver || to <= from) {
+      setSceneRoute(null);
+      return;
+    }
+    // Đồng hồ máy chủ đứng trong lúc diễn đường đi, để giờ không trôi thêm.
+    void api.pause(sessionId).catch(() => undefined);
+    const arrived = result.game.conversations.some((conversation) => {
+      const old = before.conversations.find((c) => c.code === conversation.code);
+      return !old || conversation.messages.length > old.messages.length || conversation.call === "RINGING";
+    });
+    playLapse({
+      from,
+      to,
+      duration: lapseDuration(to - from, reducedMotion),
+      interrupted: arrived,
+      activity: null,
+      caption: { icon: null, text: `${target.name} · ${target.minutes} phút` },
+      interrupt: null,
+      route,
+    });
+  }
+
+  /**
+   * Hành động chốt của cảnh gặp mặt (nhận hàng, từ chối nhận, rời đi, xong giao dịch ở quầy): bảng nói chuyện đóng
+   * ngay, người kia nói câu kết rồi đi khỏi cảnh, xong thì thời gian trôi tới việc kế tiếp như bấm Chờ.
+   */
+  async function endMeeting(code: string, request: () => Promise<TurnResult | null>) {
+    const before = game?.people.find((p) => p.code === code && p.present);
+    const result = await request();
+    const after = result?.game.people.find((p) => p.code === code);
+    if (!result || !before || !after || after.present) {
+      return;
+    }
+    setPanel(null);
+    const line = after.messages.filter((m) => m.author !== "PLAYER").pop()?.text ?? "";
+    setLeaving({ person: { ...after, present: true, image: before.image }, line });
+    if (leavingTimer.current) clearTimeout(leavingTimer.current);
+    leavingTimer.current = setTimeout(
+      () => {
+        leavingTimer.current = null;
+        setLeaving(null);
+        // Hết việc trong ngày thì không tự mở bảng Đi ngủ; người chơi tự bấm.
+        if (!gameRef.current?.canSleep) waitAction.current?.();
+      },
+      reducedMotion ? REDUCED_LEAVE_MILLISECONDS : LEAVE_MILLISECONDS,
+    );
   }
 
   /** Gặp người ngoài đời: mở bảng nói chuyện; máy chủ ghi lại việc đã ra tận nơi tìm (không tốn thời gian). */
@@ -1445,8 +1687,9 @@ export function Game() {
           conversation={open}
           typing={game.typing}
           replayAfter={replayCode === open.code ? -1 : undefined}
+          highlight={readOnly && highlight?.conversation === open.code ? highlight : null}
           waitingUntil={countdownOf(open) !== null ? open.deadline : null}
-          now={liveTime}
+          now={clockTime}
           hints={{ input: hintOn("input"), actions: hintOn("actions") }}
           onHintDone={finishHint}
           onHintsOff={skipHints}
@@ -1455,6 +1698,7 @@ export function Game() {
           exposed={isExposed(open.code)}
           avatar={scamAvatar(open.code)}
           pendingText={pendingText}
+          preview={streamPreview?.code === open.code ? streamPreview.bubbles : null}
           confirmation={confirmation}
           callMinutes={minutesOf(TOOL_CALL)}
           nextStep={nextStepOf(open)}
@@ -1465,7 +1709,15 @@ export function Game() {
           onSend={(text) => {
             sound.play("gui-tin");
             setPendingText(text);
-            void run(() => api.sendMessage(sessionId, open.code, text), open.code, true);
+            const code = open.code;
+            void run(
+              () =>
+                api.sendMessageStreaming(sessionId, code, text, (bubbles) =>
+                  setStreamPreview(bubbles && bubbles.length ? { code, bubbles } : null),
+                ),
+              code,
+              true,
+            );
           }}
           onCall={() => void call(open.code)}
           onBlock={() =>
@@ -1583,6 +1835,38 @@ export function Game() {
     </PhoneFrame>
   );
 
+  // Tờ "Hôm nay của …" thay cho nhãn "Việc tiếp theo": việc bắt buộc và dấu đã xử lý, dưới là bước kế tiếp.
+  const taskNote = (
+    <div className={styles.taskHead}>
+      {game.tasks.length > 0 ? (
+        <TaskNote owner={game.player.shortName} tasks={game.tasks} plans={game.plans} compact />
+      ) : (
+        <span className={styles.guideCaption}>Việc tiếp theo</span>
+      )}
+      {!readOnly && (
+        <button
+          type="button"
+          className={styles.taskToggle}
+          aria-expanded
+          aria-label="Thu gọn (phím L)"
+          title="Thu gọn (phím L)"
+          onClick={() => toggleTaskNote.current()}
+        >
+          <Icon name="quay-lai" size={20} />
+        </button>
+      )}
+    </div>
+  );
+  // Dòng thu gọn: số việc bắt buộc chưa xong và hạn gần nhất.
+  const tasksLeft = game.tasks.filter((task) => task.status !== "HANDLED");
+  const nearestDeadline = tasksLeft
+    .map((task) => task.deadline)
+    .filter((deadline): deadline is string => deadline !== null)
+    .sort((a, b) => toMinutes(a) - toMinutes(b))[0];
+  const taskBarText =
+    tasksLeft.length === 0
+      ? "Hôm nay · xong hết việc"
+      : `Hôm nay · ${tasksLeft.length} việc${nearestDeadline ? ` · gần nhất ${nearestDeadline}` : ""}`;
   // Thẻ "việc tiếp theo": luôn nói cho người chơi biết bước kế là gì.
   const newest = unread[unread.length - 1] ?? null;
   // Còn bỏ ngỏ: cuộc chưa chốt, mới hẹn lại (hẹn lại chưa phải lời cuối), hoặc đã nhận lời mà chưa làm xong.
@@ -1591,7 +1875,7 @@ export function Game() {
   );
   const guide = readOnly ? (
     <section className={styles.guide}>
-      <span className={styles.guideCaption}>Việc tiếp theo</span>
+      {taskNote}
       <p>Hết ngày rồi. Xem thử hôm nay bạn đã tỉnh táo tới đâu.</p>
       <div className={styles.guideButtons}>
         <Button disabled={busy} onClick={() => void showReport(sessionId)}>
@@ -1601,7 +1885,7 @@ export function Game() {
     </section>
   ) : newest ? (
     <section className={styles.guide}>
-      <span className={styles.guideCaption}>Việc tiếp theo</span>
+      {taskNote}
       <p>Điện thoại đang rung. {newest.sender} vừa nhắn cho bạn.</p>
       <div className={styles.guideButtons}>
         <Button disabled={busy} onClick={() => openConversation(newest.code)}>
@@ -1611,7 +1895,7 @@ export function Game() {
     </section>
   ) : busy ? null : game.canSleep && pending.length === 0 ? (
     <section className={styles.guide}>
-      <span className={styles.guideCaption}>Việc tiếp theo</span>
+      {taskNote}
       <p>{obligation} đã trả, mọi tin hôm nay đã tới và bạn đã chốt hết. Đi ngủ để kết thúc ngày, hoặc thức tới hết giờ.</p>
       <div className={styles.guideButtons}>
         <Button onClick={() => openPanel("sleep")}>Đi ngủ</Button>
@@ -1622,7 +1906,7 @@ export function Game() {
     </section>
   ) : pending.length > 0 ? (
     <section className={styles.guide}>
-      <span className={styles.guideCaption}>Việc tiếp theo</span>
+      {taskNote}
       <p>
         Còn bỏ ngỏ:{" "}
         {pending
@@ -1652,7 +1936,7 @@ export function Game() {
     </section>
   ) : (
     <section className={styles.guide}>
-      <span className={styles.guideCaption}>Việc tiếp theo</span>
+      {taskNote}
       <p>Tạm thời không còn việc gì đang chờ.</p>
       <div className={styles.guideButtons}>
         <Button onClick={() => void rest()}>{waitLabel}</Button>
@@ -1660,13 +1944,17 @@ export function Game() {
     </section>
   );
 
-  // Số trên nút thu gọn: tin chưa đọc, nếu không thì số cuộc còn bỏ ngỏ.
-  const guideCount = readOnly ? 0 : unread.length > 0 ? unread.length : pending.length;
 
   const ringing = unread.filter((c) => !muted.has(c.code)).pop() ?? null;
   const lastSender = ringing?.messages.filter((message) => message.author === "SENDER").pop();
   const lastLine = lastSender?.card ? "Đã gửi thông tin chuyển khoản" : lastSender?.text;
   const urgent = dueSoon.find((c) => !(phoneOpen && openCode === c.code)) ?? null;
+  /** Thẻ nhắc của lần bấm Chờ vừa dừng (chỉ người còn đang đợi). */
+  const reminded = lapse ? null : (reminders.map((code) => waiting.find((c) => c.code === code)).find(Boolean) ?? null);
+  /** Mở tin của người được nhắc: cho đồng hồ chạy lại rồi vào khung chat. */
+  const openReminded = (code: string) => openConversation(code);
+  /** Thẻ thông báo trên cùng đang hiện (cuộc gọi đến, nhắc, sắp quá hạn, tin mới). */
+  const topAlert = !readOnly && (!!incoming || !!reminded || !!urgent || !!ringing);
   const idle = (
     <div className={styles.idle}>
       {/* Cuộc gọi đến gấp nhất; rồi tới sắp hết hạn chờ; rồi tới tin chưa đọc. */}
@@ -1682,6 +1970,19 @@ export function Game() {
           </button>
           <button type="button" className={styles.alertOpen} disabled={busy} onClick={() => void answerCall(incoming.code, true)}>
             Nghe
+          </button>
+        </div>
+      ) : reminded && !readOnly ? (
+        <div className={styles.alert} role="alert">
+          <Avatar name={reminded.sender} image={reminded.avatar} size={48} />
+          <span className={styles.alertText}>
+            <strong>{reminded.sender}</strong>
+            <span>
+              Vẫn đang chờ bạn trả lời (tới {reminded.deadline})
+            </span>
+          </span>
+          <button type="button" className={styles.alertOpen} disabled={busy} onClick={() => openReminded(reminded.code)}>
+            Mở tin nhắn
           </button>
         </div>
       ) : urgent ? (
@@ -1713,20 +2014,24 @@ export function Game() {
         <span />
       )}
       {errorBanner}
-      {guide && (
-        <>
-          <div className={`${styles.guideWrap} ${nextOpen ? styles.guideWrapOpen : ""}`}>{guide}</div>
+      {guide &&
+        (taskOpen || readOnly ? (
+          // Đang có thẻ thông báo ở trên cùng thì bỏ câu dẫn và nút, tránh báo trùng.
+          (!topAlert || game.tasks.length > 0) && (
+            <div className={`${styles.guideWrap} ${topAlert ? styles.guideQuiet : ""}`}>{guide}</div>
+          )
+        ) : (
           <button
             type="button"
-            className={styles.guideToggle}
-            aria-expanded={nextOpen}
-            onClick={() => setNextOpen((open) => !open)}
+            className={styles.taskBar}
+            aria-expanded={false}
+            title="Mở lịch hôm nay (phím L)"
+            onClick={() => toggleTaskNote.current()}
           >
-            {nextOpen ? "Thu gọn" : "Việc tiếp theo"}
-            {!nextOpen && guideCount > 0 && <span className={styles.guideCount}>{guideCount}</span>}
+            <span>{taskBarText}</span>
+            <Icon name="quay-lai" size={16} />
           </button>
-        </>
-      )}
+        ))}
     </div>
   );
 
@@ -1741,7 +2046,9 @@ export function Game() {
             roommateAnswer(game.conversations.find((c) => c.code === roommateAsked))?.text ??
             (busy && roommateAsked ? null : "Sao đấy? Đưa tao coi tin của ai?"),
         }
-      : person?.present && (pendingText || lastReply)
+      : leaving
+        ? { speaker: leaving.person.code, name: leaving.person.name, text: leaving.line }
+        : person?.present && (pendingText || lastReply)
         ? { speaker: person.code, name: person.name, text: pendingText ? null : (lastReply ?? null) }
         : null;
 
@@ -1775,7 +2082,7 @@ export function Game() {
   const waitDisabled = busy || showingReport;
   const onWait = () => (sleeping ? openPanel("sleep") : void rest());
   waitAction.current =
-    waitDisabled || pauseOpen || lapse || travel || leaveAsk !== null || fatal !== null || panel === "sleep" ? null : onWait;
+    waitDisabled || pauseOpen || lapse || sceneRoute || leaveAsk !== null || fatal !== null || panel === "sleep" ? null : onWait;
   const waitCard = (
     <WaitCard
       label={waitLabel2}
@@ -1863,12 +2170,12 @@ export function Game() {
 
   return wrap(
     <>
-      {scene(panel === null && !showingReport && !busy && !travel && !lapse, pick, speech)}
+      {scene(panel === null && !showingReport && !busy && !sceneRoute && !lapse, pick, speech)}
       <main className={`${styles.stage} ${holding ? styles.phoneOpen : ""}`} inert={pauseOpen || leaveAsk !== null || fatal !== null}>
         <aside className={styles.hud} aria-label="Chỉ số">
           <div className={styles.clockRow}>
             <div className={styles.clock}>
-              <DayClock time={clockTime} weekday={game.day.weekday} paused={(game.paused && !lapse) || readOnly} />
+              <DayClock time={clockTime} weekday={game.day.weekday} paused={(game.paused && !lapse) || readOnly} rolling={lapse !== null} />
             </div>
             {!readOnly && (
               <button type="button" className={styles.pauseButton} onClick={() => void pauseGame()}>
@@ -1909,9 +2216,19 @@ export function Game() {
                   onReplay={() => void restartDay()}
                   onNextDay={report.nextDay ? () => void goNextDay() : undefined}
                   busy={busy}
-                  onReview={() => {
+                  onReview={(focus) => {
                     setReviewing(true);
                     setPhoneOpen(true);
+                    if (focus) {
+                      setOpenCode(focus.conversation);
+                      setHighlight(
+                        focus.message === null
+                          ? null
+                          : { conversation: focus.conversation, message: focus.message, label: focus.label },
+                      );
+                    } else {
+                      setHighlight(null);
+                    }
                   }}
                 />
               </div>
@@ -1956,8 +2273,10 @@ export function Game() {
                 }}
                 onReceive={() => {
                   sound.play("chot");
-                  void run(() => api.receive(sessionId, person.code));
+                  void endMeeting(person.code, () => run(() => api.receive(sessionId, person.code)));
                 }}
+                onRefuse={() => void endMeeting(person.code, () => run(() => api.leave(sessionId, person.code, true)))}
+                onLeave={() => void endMeeting(person.code, () => run(() => api.leave(sessionId, person.code, false)))}
                 onClose={() => setPanel(null)}
               />
             ) : object ? (
@@ -1968,14 +2287,18 @@ export function Game() {
                 transfers={actionsOfType("TRANSFER")}
                 minutes={game.counterMinutes}
                 busy={busy || readOnly}
-                onTransfer={(item) =>
-                  void run(
-                    () => api.performAction(sessionId, item.conversation.code, item.action.code, "QUAY"),
-                    item.conversation.code,
-                    false,
-                    true,
-                  )
-                }
+                onTransfer={(item) => {
+                  // Hoàn tất giao dịch: nhân viên ở quầy chào rồi rời cảnh, như mọi cảnh gặp mặt.
+                  const teller = game.people.find((p) => p.present);
+                  const request = () =>
+                    run(
+                      () => api.performAction(sessionId, item.conversation.code, item.action.code, "QUAY"),
+                      item.conversation.code,
+                      false,
+                      true,
+                    );
+                  void (teller ? endMeeting(teller.code, request) : request());
+                }}
                 onClose={() => setPanel(null)}
               />
             ) : panel === "sleep" && game.canSleep ? (
@@ -2047,32 +2370,10 @@ export function Game() {
           </span>
         </button>
       )}
-      {waitCheck && (
-        <div className={styles.pauseLayer}>
-          <section className={styles.pauseCard} role="alertdialog" aria-label="Chờ quá hạn">
-            <h1>Cho thời gian trôi tới {waitUntil}?</h1>
-            <p>
-              {waitCheck.map((c) => `${c.sender} (tới ${c.deadline})`).join(", ")} vẫn đang chờ bạn trả lời. Chờ tới
-              lúc đó mà chưa trả lời dứt khoát là bạn bỏ lửng cuộc trò chuyện.
-            </p>
-            <Button onClick={() => setWaitCheck(null)}>Quay lại trả lời</Button>
-            <Button
-              variant="secondary"
-              disabled={busy}
-              onClick={() => {
-                setWaitWarned((codes) => [...codes, ...waitCheck.map((c) => c.code)]);
-                void rest(true);
-              }}
-            >
-              Vẫn chờ
-            </Button>
-          </section>
-        </div>
-      )}
       {pauseOpen && (
         <div className={`${styles.pauseLayer} ${styles.pausedLayer}`}>
           {guideOpen ? (
-            <RulesCard game={game} short={game.mode === "short"} closeLabel="Quay lại" onClose={() => setGuideOpen(false)} />
+            <GuideModal closeLabel="Quay lại" onClose={() => setGuideOpen(false)} />
           ) : (
             <section className={styles.pauseCard} role="dialog" aria-label="Tạm dừng">
               <h1>Đang tạm dừng</h1>
@@ -2130,26 +2431,13 @@ export function Game() {
           </section>
         </div>
       )}
+      {/* Thời gian trôi diễn trong cảnh 3D; lớp trong suốt này chỉ để bấm bỏ qua (hoặc Space) */}
       {lapse && (
-        <div className={styles.lapse} role="status" onClick={skipLapse}>
-          <div className={styles.lapseCard}>
-            <span className={styles.lapseTime}>{formatClock(Math.round(lapseMinute ?? lapse.to))}</span>
-            <strong>Đã trôi qua {spanOf(lapse.to - lapse.from)}</strong>
-            {lapse.narration && <span className={styles.lapseNarration}>{lapse.narration}</span>}
-            {lapse.interrupt && <span className={styles.lapseNarration}>{lapse.interrupt}</span>}
-            {lapse.events.map((event) => (
-              <span key={event}>{event}</span>
-            ))}
-            <small>Bấm vào đâu cũng được để bỏ qua</small>
-          </div>
-        </div>
-      )}
-      {travel && (
-        <div className={styles.travel} role="status">
-          <span>Đang đi tới</span>
-          <strong>{travel.name}</strong>
-          <span>{travel.minutes} phút</span>
-        </div>
+        <button type="button" className={styles.lapseSkip} onClick={skipLapse}>
+          <span className={styles.lapseSpoken} role="status">
+            Đã trôi qua {spanOf(lapse.to - lapse.from)}, bây giờ là {formatClock(lapse.to)}. Bấm để bỏ qua.
+          </span>
+        </button>
       )}
     </>
   );

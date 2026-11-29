@@ -9,10 +9,17 @@ import vn.dungdebilua.scenario.Decision;
  * Trọng tài không biết người gửi là thật hay lừa; code Java mới là nơi quy phán quyết ra điểm.
  *
  * @param signs      mã các dấu hiệu người chơi nêu ra trong tin, đã kiểm là có trong danh mục
- * @param leakedInfo người chơi vừa đưa ra thông tin nhạy cảm
+ * @param leakedInfo     người chơi vừa đưa ra thông tin nhạy cảm
+ * @param farewell       người chơi chào tạm biệt hoặc chào đáp lại để khép chuyện (AI phán đoán, không dò từ khóa)
+ * @param safetyQuestion câu hỏi mới về tiền, số tài khoản, danh tính hay người lạ, tức là câu hỏi để kiểm chứng
  */
 public record Verdict(PlayerMove move, List<String> signs, boolean leakedInfo, Expression expression, String comment,
-		MessageKind kind) {
+		MessageKind kind, boolean farewell, boolean safetyQuestion) {
+
+	public Verdict(PlayerMove move, List<String> signs, boolean leakedInfo, Expression expression, String comment,
+			MessageKind kind) {
+		this(move, signs, leakedInfo, expression, comment, kind, false, false);
+	}
 
 	public Verdict(PlayerMove move, List<String> signs, boolean leakedInfo, Expression expression, String comment) {
 		this(move, signs, leakedInfo, expression, comment, leakedInfo ? MessageKind.LEAK : MessageKind.NEUTRAL);

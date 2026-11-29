@@ -81,22 +81,20 @@ public final class DayScorer {
 	}
 
 	/**
-	 * Điểm cả ngày. rankingScore = sàn((tổng tình huống + sổ chung + thưởng) × hệ số trọn vẹn × hệ số độ khó), không
-	 * âm.
+	 * Điểm cả ngày. Sổ hành động (situations, dayLines) chỉ để kể lại người chơi đã làm gì; điểm và nhãn lấy từ
+	 * grade. rankingScore = sàn(max(0, grade.score) × hệ số độ khó), không âm.
 	 */
 	public record DayScore(List<SituationScore> situations, int situationTotal, List<LedgerLine> dayLines,
-			int dayTotal, int spareMinutes, int timeBonus, int moneyBonus, int questionBonus, int relationshipBonus,
-			boolean perfect, double perfectMultiplier, double difficultyMultiplier, long rankingScore, int alertness,
-			Title title) {
+			int dayTotal, DayGrade.Result grade, double difficultyMultiplier, long rankingScore, int alertness) {
 
-		public int bonusTotal() {
-			return timeBonus + moneyBonus + questionBonus + relationshipBonus;
+		public Title title() {
+			return grade.title();
 		}
 	}
 
 	/** Những gì chấm điểm cần, gom lại một chỗ. home là phòng trọ (nơi bắt đầu tính đường đi). */
 	public record Rules(DayScenario scenario, TimeRules time, RankRules rank, ScoreRules score, LedgerRules ledger,
-			String home) {
+			GradeRules grade, String home) {
 	}
 
 	private DayScorer() {
@@ -106,7 +104,6 @@ public final class DayScorer {
 
 	public static DayScore score(Rules rules, GameSession session, boolean rentCovered) {
 		RankRules rank = rules.rank();
-		Scoreboard board = session.scoreboard();
 		List<SituationScore> situations = new ArrayList<>();
 		for (String code : session.schedule().conversations()) {
 			ConversationSetup setup = session.setup().conversation(code);
@@ -118,35 +115,16 @@ public final class DayScorer {
 		List<LedgerLine> dayLines = dayLines(rules, session);
 		int dayTotal = dayLines.stream().mapToInt(LedgerLine::points).sum();
 
-		// Thưởng giờ dư chỉ khi tin cuối đã tới và mọi tình huống đã chốt.
-		boolean allDecided = situations.stream().allMatch(SituationScore::decided);
-		int spare = session.sleptAt() != null && session.rentPaid() && allDecided
-				? Math.max(0, session.schedule().end() - session.sleptAt()) : 0;
-		int timeBonus = rank.timeBonus(spare);
-		int moneyBonus = (int) (session.earned() / 1000) * rank.bonusPerThousandEarned();
-		int questionBonus = (int) situations.stream().filter(s -> s.questionOnly() && !s.abandoned()).count()
-				* rank.questionBonus();
-		int relationshipBonus = (int) situations.stream().filter(s -> answeredRealInTime(session, s)).count()
-				* rank.relationshipBonus();
-
-		boolean clean = situations.stream().flatMap(s -> s.lines().stream()).noneMatch(l -> l.points() < 0)
-				&& dayTotal >= 0;
-		boolean perfect = clean && situations.stream().allMatch(s -> s.correct() && !s.abandoned())
-				&& board.moneyLost() == 0 && board.count(ScoreType.INFO_LEAKED) == 0
-				&& board.count(ScoreType.UNSAFE_LINK) == 0 && board.count(ScoreType.FALSE_ACCUSATION) == 0;
-		double perfectMultiplier = perfect ? rank.perfectMultiplier() : 1.0;
+		var obligation = rules.scenario().context().obligation();
+		String mainTask = obligation == null ? "CO_SAU" : obligation.conversation();
+		DayGrade.Result grade = DayGrade.grade(rules.grade(), session, situations, mainTask,
+				session.schedule().rentDeadline(), rentCovered);
 		double difficulty = rank.difficulty(session.day());
-		long ranking = (long) Math.floor(
-				(situationTotal + dayTotal + timeBonus + moneyBonus + questionBonus + relationshipBonus)
-						* perfectMultiplier * difficulty);
-		ranking = Math.max(0, ranking);
-
+		long ranking = Math.max(0, (long) Math.floor(Math.max(0, grade.score()) * difficulty));
 		// Cùng công thức với thanh Độ cảnh giác trong ván, để số cuối ngày khớp với số người chơi vừa thấy.
 		int alertness = visibleAlertness(rules, session);
-		Title title = title(rules, session, situations, rentCovered);
-		return new DayScore(List.copyOf(situations), situationTotal, dayLines, dayTotal, spare, timeBonus,
-				moneyBonus, questionBonus, relationshipBonus, perfect, perfectMultiplier, difficulty, ranking,
-				alertness, title);
+		return new DayScore(List.copyOf(situations), situationTotal, dayLines, dayTotal, grade, difficulty, ranking,
+				alertness);
 	}
 
 	private static SituationScore situation(Rules rules, GameSession session, ConversationSetup setup) {
@@ -474,54 +452,6 @@ public final class DayScorer {
 	public static boolean received(GameSession session, DayScenario.Person person) {
 		return person.conversation() != null && session.worldEvidence(person.conversation()).stream()
 				.anyMatch(e -> e.key().equals(receiveKey(person)));
-	}
-
-	/** Người thật được trả lời kịp hạn và không bị nghi oan. */
-	private static boolean answeredRealInTime(GameSession session, SituationScore s) {
-		ConversationSetup setup = session.setup().conversation(s.conversation());
-		DecisionRecord decision = session.conversation(s.conversation()).decision();
-		if (setup.scam() || s.abandoned() || decision == null || decision.group() == Decision.REPORT) {
-			return false;
-		}
-		if (session.scoreboard().has(ScoreType.FALSE_ACCUSATION, s.conversation(), null)) {
-			return false;
-		}
-		Integer deadline = session.schedule().deadline(s.conversation());
-		return deadline == null || decision.minute() <= deadline;
-	}
-
-	/**
-	 * Danh hiệu, xét theo thứ tự: mất tiền cho kẻ lừa; không lo được tiền trọ; đa nghi với người thật; rồi tỉ lệ
-	 * tình huống có cả bằng chứng lẫn quyết định đúng.
-	 */
-	static Title title(Rules rules, GameSession session, List<SituationScore> situations, boolean rentCovered) {
-		Scoreboard board = session.scoreboard();
-		if (board.moneyLost() > 0) {
-			return Title.VICTIM;
-		}
-		if (!rentCovered) {
-			return Title.BROKE;
-		}
-		long wrongedReal = situations.stream().filter(s -> !session.setup().conversation(s.conversation()).scam())
-				.filter(s -> s.abandoned() || wronglyRejected(session, s)).count();
-		if (wrongedReal >= rules.score().paranoidCount()) {
-			return Title.PARANOID;
-		}
-		long good = situations.stream().filter(s -> s.evidence() && s.correct()).count();
-		double share = situations.isEmpty() ? 0 : good / (double) situations.size();
-		if (share >= rules.score().sharpEyeShare() && board.count(ScoreType.FALSE_ACCUSATION) == 0) {
-			return Title.SHARP_EYE;
-		}
-		if (share >= rules.score().clearHeadedShare()) {
-			return Title.CLEAR_HEADED;
-		}
-		return Title.CLOSE_CALL;
-	}
-
-	private static boolean wronglyRejected(GameSession session, SituationScore s) {
-		DecisionRecord decision = session.conversation(s.conversation()).decision();
-		return decision != null && !s.correct()
-				&& (decision.group() == Decision.REFUSE || decision.group() == Decision.REPORT);
 	}
 
 	// ------------------------------------------------------------------ trong ván

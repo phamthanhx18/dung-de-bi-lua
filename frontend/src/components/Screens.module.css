@@ -212,6 +212,7 @@
 .modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: stretch;
   gap: var(--kc-12);
   width: 100%;
 }
@@ -227,6 +228,17 @@
   box-shadow: var(--bong-khoi);
   font: var(--chu-14);
   text-align: left;
+}
+
+/* Hai thẻ chế độ cao bằng nhau: nội dung căn trên, dòng giờ và thời lượng ghim ở đáy thẻ. */
+.mode {
+  justify-content: flex-start;
+  height: 100%;
+}
+
+.modeTime {
+  margin-top: auto;
+  padding-top: var(--kc-4);
 }
 
 .mode strong {
@@ -326,22 +338,49 @@
   width: min(600px, 100%);
 }
 
-/* Ba nút phụ (Hướng dẫn, Bảng xếp hạng, Chương trình thi đua) cùng một hàng. */
+/* Bốn nút phụ (Hướng dẫn, Xếp hạng, Thi đua, Giới thiệu): bằng nhau, chữ một dòng; màn hẹp thành lưới 2×2. */
 .homeLinks {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--kc-8);
   width: 100%;
 }
 
 .homeLinks > button {
+  width: 100%;
   min-width: 0;
+  min-height: 48px;
   padding-inline: var(--kc-8);
+  white-space: nowrap;
 }
 
 @media (max-width: 479px) {
-  .homeLinks > button {
+  .homeLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Trang chủ trên điện thoại (390×844): thu logo và khoảng trống để không phải cuộn. */
+@media (max-width: 479px) {
+  .home {
+    gap: var(--kc-12);
+    padding: var(--kc-16);
+  }
+
+  .home .logo {
+    width: 180px;
+  }
+
+  .home > p {
+    margin: 0;
     font: var(--chu-14);
-    font-weight: 600;
+  }
+
+  .home .modes {
+    gap: var(--kc-8);
+  }
+
+  .home .mode {
+    padding: var(--kc-8) var(--kc-12);
   }
 }

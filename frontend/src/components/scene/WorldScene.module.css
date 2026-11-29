@@ -117,3 +117,45 @@
     font: var(--chu-12);
   }
 }
+
+/* Chú thích trên đầu nhân vật lúc thời gian trôi: đang làm gì, đang đi đâu */
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+  font-weight: 600;
+  animation: captionIn 0.25s ease-out;
+}
+
+@keyframes captionIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caption {
+    animation: none;
+  }
+}
+
+/* Hoạt động ngoài phòng: tranh minh họa phía trên chữ dẫn */
+.withArt {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 300px;
+}
+
+.vignette {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+}
+
+.captionLine {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-8);
+}

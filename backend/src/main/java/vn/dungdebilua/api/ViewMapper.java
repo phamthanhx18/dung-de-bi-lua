@@ -32,6 +32,8 @@ import vn.dungdebilua.game.GameClock;
 import vn.dungdebilua.game.GameModes;
 import vn.dungdebilua.game.OptimalPath;
 import vn.dungdebilua.game.Schedule;
+import vn.dungdebilua.scenario.Decision;
+import vn.dungdebilua.session.GameSession.Author;
 import vn.dungdebilua.game.GameSetup.ConversationSetup;
 import vn.dungdebilua.game.TemplateFiller;
 import vn.dungdebilua.game.TypingRules;
@@ -44,15 +46,13 @@ import vn.dungdebilua.scenario.DayScenario.Conversation;
 import vn.dungdebilua.scenario.DayScenario.RoleProfile;
 import vn.dungdebilua.scenario.DayScenario.RoleSign;
 import vn.dungdebilua.scenario.DayScenario.Sign;
-import vn.dungdebilua.api.Dto.BonusView;
-import vn.dungdebilua.api.Dto.MultiplierView;
-import vn.dungdebilua.api.Dto.RankingView;
 import vn.dungdebilua.api.Dto.SituationScoreView;
 import vn.dungdebilua.api.Dto.StandingView;
 import vn.dungdebilua.leaderboard.LeaderboardService;
 import vn.dungdebilua.api.Dto.ReplayLineView;
 import vn.dungdebilua.report.TeaseWriter;
 import vn.dungdebilua.report.TitleTexts;
+import vn.dungdebilua.scoring.DayGrade;
 import vn.dungdebilua.scoring.DayScorer;
 import vn.dungdebilua.scoring.DayScorer.DayScore;
 import vn.dungdebilua.scoring.DayScorer.SituationScore;
@@ -86,12 +86,14 @@ public class ViewMapper {
 	private final RankRules rankRules;
 	private final ScoreRules scoreRules;
 	private final vn.dungdebilua.scoring.LedgerRules ledgerRules;
+	private final vn.dungdebilua.scoring.GradeRules gradeRules;
 	private final TitleTexts titleTexts;
 
 	public ViewMapper(Scenarios scenarios, World world, DayTimeline timeline, GameModes modes, TypingRules typing,
 			RankRules rankRules, ScoreRules scoreRules, vn.dungdebilua.scoring.LedgerRules ledgerRules,
-			TitleTexts titleTexts) {
+			vn.dungdebilua.scoring.GradeRules gradeRules, TitleTexts titleTexts) {
 		this.ledgerRules = ledgerRules;
+		this.gradeRules = gradeRules;
 		this.typing = typing;
 		this.titleTexts = titleTexts;
 		this.rankRules = rankRules;
@@ -126,6 +128,10 @@ public class ViewMapper {
 				conversations.add(conversation(session, session.setup().definition(code), state));
 			}
 		}
+		// Cuộc riêng của các hậu quả đã xảy ra (cô Sáu nhắn chuyện khất tiền, bạn rủ đi ăn…).
+		for (String code : session.consequenceThreads()) {
+			conversations.add(conversation(session, session.setup().definition(code), session.conversation(code)));
+		}
 		var rules = modes.rules();
 		List<ToolView> tools = scenario().tools().stream()
 				.map(t -> new ToolView(t.code(), t.name(), rules.toolMinutes(t.code()), t.description())).toList();
@@ -144,7 +150,100 @@ public class ViewMapper {
 				new Dto.TypingView(typing.baseMs(), typing.perCharMs(), typing.minMs(), typing.maxMs(), typing.reducedGapMs(),
 						TypingRules.CARD_CHARACTERS),
 				rules.answerMinutes(), rules.counterMinutes(), player(session),
-				dayOver ? null : lapseScene(session.minute(), timeline.nextEvent(session)));
+				dayOver ? null : lapseScene(session.place(), session.minute(), timeline.nextEvent(session)), tasks(session),
+				plans(session), timeline.reminderMinutes());
+	}
+
+	/** Kế hoạch riêng của ngày; đã phải hủy thì gạch đi. Chỉ hủy sau hành động gây ra nó, nên không lộ gì trước. */
+	private List<Dto.PlanView> plans(GameSession session) {
+		int day = session.plan() == null ? 1 : session.plan().number();
+		return scenario().plansOn(day).stream().map(p -> new Dto.PlanView(p.code(), p.time(), p.text(), p.cost(),
+				session.planCancelled(p.code()))).toList();
+	}
+
+	/** Hậu quả đã xảy ra (theo giờ), rồi những hậu quả lẽ ra sẽ tới nếu ngày còn tiếp. */
+	private List<Dto.ConsequenceReport> consequences(GameSession session, List<ConversationReport> conversations) {
+		DayScenario s = scenario();
+		List<Dto.ConsequenceReport> result = new ArrayList<>();
+		session.consequences().entrySet().stream().sorted(java.util.Map.Entry.comparingByValue()).forEach(e -> {
+			DayScenario.Consequence c = s.consequence(e.getKey());
+			if (c != null) {
+				result.add(consequenceReport(session, c, conversations, GameClock.format(e.getValue()), true));
+			}
+		});
+		for (DayScenario.Consequence c : Consequences.pending(timeline, session, s)) {
+			if (c.notYet() != null) {
+				result.add(consequenceReport(session, c, conversations, null, false));
+			}
+		}
+		return List.copyOf(result);
+	}
+
+	private Dto.ConsequenceReport consequenceReport(GameSession session, DayScenario.Consequence c,
+			List<ConversationReport> conversations, String at, boolean happened) {
+		DayScenario s = scenario();
+		String text = Consequences.text(timeline, session, s, c, happened ? c.report() : c.notYet());
+		var scam = session.firstFlag(DayScenario.Trigger.BI_LUA);
+		String cause;
+		String hint = null;
+		if (c.trigger() == DayScenario.Trigger.BO_LO_NGUOI_THAT) {
+			String code = s.codeAt(c.related());
+			cause = "Vì bạn để lỡ " + session.setup().definition(code).sender() + ".";
+		}
+		else if (scam != null) {
+			ConversationReport source = conversations.stream().filter(r -> r.code().equals(scam.conversation()))
+					.findFirst().orElse(null);
+			cause = "Vì bạn đã làm theo " + session.setup().definition(scam.conversation()).sender() + ".";
+			SignReport first = source == null ? null : source.signs().stream()
+					.filter(sg -> sg.shown() && sg.messageIndex() != null)
+					.min(java.util.Comparator.comparing(SignReport::messageIndex)).orElse(null);
+			if (first != null) {
+				hint = "Dấu hiệu lẽ ra đã giúp bạn nhận ra: " + first.name() + ".";
+			}
+		}
+		else {
+			cause = "Vì số dư không còn đủ cho " + s.context().obligationLower() + ".";
+		}
+		if (hint == null && c.hint() != null) {
+			hint = Consequences.text(timeline, session, s, c, c.hint());
+		}
+		return new Dto.ConsequenceReport(c.code(), text, at, cause, hint, happened);
+	}
+
+	/** Việc bắt buộc của ngày theo thứ tự tin tới; khoản bắt buộc (tiền trọ…) in đậm và lấy hạn của khoản đó. */
+	private List<Dto.TaskView> tasks(GameSession session) {
+		Schedule schedule = session.schedule();
+		var obligation = scenario().context().obligation();
+		String main = obligation == null ? "CO_SAU" : obligation.conversation();
+		List<Dto.TaskView> tasks = new ArrayList<>();
+		for (String code : schedule.conversations()) {
+			Conversation conversation = session.setup().definition(code);
+			if (conversation.task() == null) {
+				continue;
+			}
+			boolean isMain = code.equals(main);
+			Integer deadline = isMain ? Integer.valueOf(schedule.rentDeadline()) : conversation.scored() ? schedule.deadline(code) : null;
+			ConversationState state = session.conversation(code);
+			Integer handledAt = handledAt(conversation, state);
+			String status = handledAt != null ? "HANDLED"
+					: !state.opened() ? "WAITING"
+							: deadline != null && session.minute() > deadline ? "OVERDUE" : "PENDING";
+			tasks.add(new Dto.TaskView(code, conversation.task(), deadline == null ? null : GameClock.format(deadline), isMain,
+					status, handledAt == null ? null : GameClock.format(handledAt)));
+		}
+		return tasks;
+	}
+
+	/** Phút người chơi xử lý xong việc: chốt quyết định (trừ hẹn lại), hoặc trả lời tin người thân. null là chưa. */
+	static Integer handledAt(Conversation conversation, ConversationState state) {
+		if (state.decision() != null && state.decision().group() != Decision.POSTPONE) {
+			return state.decision().minute();
+		}
+		if (conversation.alwaysReal()) {
+			return state.messages().stream().filter(m -> m.author() == Author.PLAYER).map(GameSession.Message::minute)
+					.findFirst().orElse(null);
+		}
+		return null;
 	}
 
 	private List<PlaceView> places(GameSession session) {
@@ -158,7 +257,7 @@ public class ViewMapper {
 			return List.of();
 		}
 		return world.peopleAt(session.place()).stream().map(person -> {
-			boolean present = world.isPresent(session, person);
+			boolean present = world.isHere(session, person);
 			List<MessageView> messages = new ArrayList<>();
 			for (GameSession.Message m : session.encounter(person.code())) {
 				messages.add(new MessageView(messages.size(), m.author().name(), m.text(),
@@ -170,8 +269,8 @@ public class ViewMapper {
 					&& session.schedule().includes(person.conversation())) {
 				receive = DayScorer.received(session, person) ? "RECEIVED" : "READY";
 			}
-			return new PersonView(person.code(), person.name(), person.image(), present,
-					present ? null : person.absentNote(), messages, (int) Math.max(0, person.maxTurns() - asked),
+			String note = present ? null : session.hasLeft(person.code()) ? person.name() + " đã đi rồi." : person.absentNote();
+			return new PersonView(person.code(), person.name(), person.image(), present, note, messages, (int) Math.max(0, person.maxTurns() - asked),
 					receive);
 		}).toList();
 	}
@@ -200,13 +299,41 @@ public class ViewMapper {
 		return TemplateFiller.fill(object.text(), truth);
 	}
 
+	/**
+	 * Chữ điền lên ảnh giấy tờ người gửi đã gửi kèm (theo dấu hiệu có cùng tệp ảnh trong bản vai đang chạy). Chỗ trống
+	 * nằm ngoài tầm nhìn thì bỏ, để giấy tờ không bao giờ làm lỗi lượt chơi.
+	 */
+	private static java.util.Map<String, String> documentText(RoleProfile profile, FactView view, String attachment) {
+		if (attachment == null || profile.signPool() == null) {
+			return null;
+		}
+		return profile.signPool().stream()
+				.filter(sign -> attachment.equals(sign.attachment()) && sign.documentText() != null)
+				.findFirst()
+				.map(sign -> {
+					java.util.Map<String, String> filled = new java.util.LinkedHashMap<>();
+					sign.documentText().forEach((box, text) -> {
+						String value;
+						try {
+							value = TemplateFiller.fill(text, view);
+						}
+						catch (IllegalStateException e) {
+							value = vn.dungdebilua.scenario.ScenarioValidator.PLACEHOLDER.matcher(text).replaceAll("");
+						}
+						filled.put(box, value);
+					});
+					return filled;
+				})
+				.orElse(null);
+	}
+
 	private ConversationView conversation(GameSession session, Conversation conversation, ConversationState state) {
 		RoleProfile profile = activeProfile(session, conversation);
 		FactView view = session.setup().toolView(conversation.code());
 		List<MessageView> messages = new ArrayList<>();
 		for (GameSession.Message m : state.messages()) {
 			messages.add(new MessageView(messages.size(), m.author().name(), m.text(), GameClock.format(m.minute()),
-					m.attachment(), paymentCard(profile, view, m.card())));
+					m.attachment(), paymentCard(profile, view, m.card()), documentText(profile, view, m.attachment())));
 		}
 		// Đã đóng tiền trọ thì ẩn các lệnh chuyển được giới thiệu là tiền trọ còn lại (giống nhau ở hai bản).
 		List<ActionView> actions = profile.actions().stream()
@@ -232,7 +359,7 @@ public class ViewMapper {
 		// Cuộc làm quen (Mẹ) không có yêu cầu nên không có hạn chờ với người chơi; tới giờ đó Mẹ chỉ nhắn nhắc.
 		Integer deadline = conversation.scored() ? session.schedule().deadline(conversation.code()) : null;
 		return new ConversationView(conversation.code(), conversation.sender(),
-				GameClock.format(session.schedule().arrival(conversation.code())), conversation.avatar(),
+				GameClock.format(session.arrival(conversation.code())), conversation.avatar(),
 				state.status().name(), messages, actions, conversation.tools().call().target(), lookups, evidence,
 				settled, DayTimeline.decided(conversation, state), deadline == null ? null : GameClock.format(deadline),
 				typing.paceOf(conversation.typingPace()), request(conversation),
@@ -241,7 +368,9 @@ public class ViewMapper {
 				conversation.source() == DayScenario.Source.DANH_BA,
 				state.call() == null ? null : state.call().name(), pendingTask(session, conversation, state),
 				actionCount(session, conversation, state), verifyMinutes(session, conversation, state),
-				state.decision() != null && state.decision().changeable());
+				state.decision() != null && state.decision().changeable(),
+				state.closedAt() == null ? null : GameClock.format(state.closedAt()),
+				conversation.contactType().name());
 	}
 
 	/** Bộ đếm trung tính của thẻ tình huống: số tin đã gửi, số lần kiểm chứng, số lệnh đã bấm. */
@@ -314,7 +443,8 @@ public class ViewMapper {
 
 	/** Luật chấm điểm gom một chỗ cho DayScorer. */
 	private DayScorer.Rules scoringRules() {
-		return new DayScorer.Rules(scenario(), modes.rules(), rankRules, scoreRules, ledgerRules, world.home());
+		return new DayScorer.Rules(scenario(), modes.rules(), rankRules, scoreRules, ledgerRules, gradeRules,
+				world.home());
 	}
 
 	private boolean rentCovered(GameSession session) {
@@ -350,21 +480,124 @@ public class ViewMapper {
 					+ " vẫn chưa trả được " + context.obligationLower() + " và tài khoản không còn đủ.";
 		}
 
+		DayGrade.Result grade = dayScore.grade();
 		List<ConversationReport> conversations = new ArrayList<>();
 		for (String code : session.schedule().conversations()) {
 			SituationScore situation = dayScore.situations().stream().filter(x -> x.conversation().equals(code))
 					.findFirst().orElse(null);
-			conversations.add(conversationReport(session, session.setup().definition(code), situation));
+			DayGrade.SituationGrade situationGrade = grade.situations().stream()
+					.filter(x -> x.conversation().equals(code)).findFirst().orElse(null);
+			conversations.add(conversationReport(session, session.setup().definition(code), situation, situationGrade));
 		}
+		List<Dto.TaskReport> tasks = grade.tasks().stream().map(t -> new Dto.TaskReport(t.conversation(), t.text(),
+				t.main(), t.deadline() == null ? null : GameClock.format(t.deadline()), t.status().name(),
+				t.at() == null ? null : GameClock.format(t.at()), t.points(), t.note())).toList();
+		List<SignReport> allSigns = conversations.stream().flatMap(c -> c.signs().stream()).filter(SignReport::shown)
+				.toList();
+		int caught = (int) allSigns.stream().filter(sg -> sg.caughtBy() != null).count();
+		Dto.GradeView gradeView = new Dto.GradeView(grade.score(), grade.maxScore(),
+				(int) Math.round(grade.ratio() * 100), dayScore.difficultyMultiplier(), dayScore.rankingScore());
 		return new Report(session.id(), session.nickname(), session.day(), session.schedule().mode(),
-				session.sleptAt() == null ? null : GameClock.format(session.sleptAt()), dayScore.alertness(), title.name(), title.label(), title.stamp(),
-				session.endReason(), session.balance(), board.moneyLost(), context.rent(), session.rentPaid(), rentCovered, rentSummary,
-				conversations, board.events().stream().map(e -> scoreEvent(session, e)).toList(), ranking(session, dayScore),
+				session.sleptAt() == null ? null : GameClock.format(session.sleptAt()), dayScore.alertness(), title.name(),
+				title.label(), title.stamp(), title.danger(), session.endReason(), session.balance(), board.moneyLost(),
+				context.rent(), session.rentPaid(), rentCovered, rentSummary, conversations,
+				board.events().stream().map(e -> scoreEvent(session, e)).toList(), gradeView, tasks,
+				happened(conversations, rentCovered, rentSummary), consequences(session, conversations),
+				tips(session, dayScore, conversations),
+				allSigns.size(), caught,
 				standing == null ? null : new StandingView(standing.rankToday(), standing.playersToday(),
 						standing.rankAll(), standing.playersAll(), standing.beatPercent(), standing.communityLine(),
 						standing.honor(), standing.frame()),
 				session.tease(), titleTexts.seriousLine(title), dayView(session.plan()), dayView(nextDay(session)),
 				player(session));
+	}
+
+	/** "Chuyện gì đã xảy ra": chỉ hậu quả đã thật sự xảy ra trong ván, theo giờ tin tới. */
+	private static List<String> happened(List<ConversationReport> conversations, boolean rentCovered,
+			String rentSummary) {
+		List<String> lines = new ArrayList<>();
+		for (ConversationReport c : conversations) {
+			if (c.moneyLost() > 0) {
+				lines.add("Mất " + GameService.money(c.moneyLost()) + " vào tay " + c.identity() + " (giả làm "
+						+ c.sender() + ").");
+			}
+			// Với kẻ lừa, lời ghi chú ("thoát được nhưng chưa chặn") không phải hậu quả đã xảy ra.
+			if (c.consequence() != null && !c.scam()) {
+				lines.add(c.sender() + ": " + c.consequence());
+			}
+		}
+		if (!rentCovered) {
+			lines.add(rentSummary);
+		}
+		return List.copyOf(lines);
+	}
+
+	/**
+	 * "Lần sau thử": tối đa 3 việc, mỗi việc là một thao tác làm được trong game (cách kiểm chứng đang mở, nút chặn,
+	 * trả lời trước hạn, xem tờ việc trong ngày). Xếp theo mức nặng của lỗi.
+	 */
+	private List<String> tips(GameSession session, DayScore score, List<ConversationReport> conversations) {
+		java.util.LinkedHashSet<String> tips = new java.util.LinkedHashSet<>();
+		DayGrade.Result grade = score.grade();
+		if (grade.hermit()) {
+			tips.add("Có thông báo thì rút máy ra trả lời ngay, đừng để tin nằm đó tới quá hạn.");
+		}
+		List<DayGrade.Outcome> order = List.of(DayGrade.Outcome.TRAPPED, DayGrade.Outcome.WRONGED_REAL,
+				DayGrade.Outcome.IGNORED_REAL, DayGrade.Outcome.OFF_TARGET, DayGrade.Outcome.REJECTED,
+				DayGrade.Outcome.IGNORED_SCAM);
+		for (DayGrade.Outcome outcome : order) {
+			for (DayGrade.SituationGrade g : grade.situations()) {
+				if (g.outcome() != outcome) {
+					continue;
+				}
+				ConversationReport c = report(conversations, g.conversation());
+				String verify = c.optimalPath() == null ? null : c.optimalPath().verification();
+				Integer deadline = session.schedule().deadline(g.conversation());
+				String tip = switch (outcome) {
+					case TRAPPED, OFF_TARGET, REJECTED -> verify == null ? null
+							: "Gặp tin như của " + c.sender() + ": " + lowerFirst(verify) + " trước khi quyết định.";
+					case WRONGED_REAL -> verify == null ? null
+							: "Trước khi chặn hay từ chối " + c.sender() + ": " + lowerFirst(verify) + ".";
+					case IGNORED_REAL -> "Trả lời " + c.sender()
+							+ (deadline == null ? "" : " trước " + GameClock.format(deadline)) + ", người thật đang chờ bạn.";
+					case IGNORED_SCAM -> "Thấy lạ ở " + c.sender()
+							+ " thì kiểm chứng rồi bấm “Chặn và báo cáo”, đừng để đó.";
+					default -> null;
+				};
+				if (tip != null) {
+					tips.add(tip);
+				}
+			}
+		}
+		for (DayGrade.TaskGrade t : grade.tasks()) {
+			if (t.status() == DayGrade.TaskStatus.MISSED) {
+				tips.add("Xem tờ “Hôm nay của " + scenario().character().callName() + "” và làm “" + t.text() + "”"
+						+ (t.deadline() == null ? "" : " trước " + GameClock.format(t.deadline())) + ".");
+			}
+		}
+		// Đã làm đúng cả: gợi ý nhanh hơn ở tình huống chốt chậm hơn mốc.
+		for (SituationScore s : score.situations()) {
+			ConversationReport c = report(conversations, s.conversation());
+			if (s.decideMinutes() != null && s.decideMinutes() > s.speedMark() && c.optimalPath() != null
+					&& c.optimalPath().verification() != null) {
+				tips.add("Với " + c.sender() + ", " + lowerFirst(c.optimalPath().verification()) + " là đủ: chỉ "
+						+ Math.max(1, c.optimalPath().minutes()) + " phút.");
+			}
+		}
+		if (tips.size() < 2) {
+			DayScenario.DayPlan next = nextDay(session);
+			tips.add(next != null ? "Sang " + next.name() + ": kẻ lừa khéo hơn, thử giữ cách kiểm chứng của hôm nay."
+					: "Chơi lại ngày này: người thật và kẻ lừa được rút lại, thử một cách kiểm chứng khác.");
+		}
+		return tips.stream().limit(3).toList();
+	}
+
+	private static ConversationReport report(List<ConversationReport> conversations, String code) {
+		return conversations.stream().filter(x -> x.code().equals(code)).findFirst().orElseThrow();
+	}
+
+	private static String lowerFirst(String text) {
+		return text.isEmpty() ? text : Character.toLowerCase(text.charAt(0)) + text.substring(1);
 	}
 
 	static Dto.DayView dayView(DayScenario.DayPlan plan) {
@@ -460,12 +693,41 @@ public class ViewMapper {
 			actions.add(conversation.sender() + (scam ? " (kẻ lừa)" : " (người thật)") + ": "
 					+ (done.isEmpty() ? "không làm gì" : done));
 		}
+		List<String> missed = new ArrayList<>();
+		for (DayGrade.TaskGrade t : score.grade().tasks()) {
+			String status = switch (t.status()) {
+				case DONE -> "xong" + (t.at() == null ? "" : " lúc " + GameClock.format(t.at()));
+				case LATE -> t.note() != null ? t.note().toLowerCase() : "xong nhưng trễ hạn";
+				case MISSED -> "bỏ lỡ";
+			};
+			actions.add("Việc bắt buộc “" + t.text() + "”: " + status);
+			if (t.status() == DayGrade.TaskStatus.MISSED) {
+				missed.add(t.text());
+			}
+		}
+		if (session.scoreboard().moneyLost() > 0) {
+			actions.add("Tổng tiền mất vào tay kẻ lừa: " + GameService.money(session.scoreboard().moneyLost()));
+		}
+		if (!rentCovered(session)) {
+			actions.add("Cuối ngày không còn đủ tiền cho " + scenario().context().obligationLower());
+		}
+		if (score.grade().actions() <= gradeRules.hermitMaxActions()) {
+			actions.add("Cả ngày chỉ làm " + score.grade().actions() + " việc trên điện thoại và ngoài đời");
+		}
 		if (session.sleptAt() != null) {
 			actions.add("Đi ngủ sớm lúc " + GameClock.format(session.sleptAt()));
 		}
+		session.consequences().forEach((code, minute) -> {
+			DayScenario.Consequence c = scenario().consequence(code);
+			if (c != null && c.report() != null) {
+				actions.add("Hậu quả lúc " + GameClock.format(minute) + ": "
+						+ Consequences.text(timeline, session, scenario(), c, c.report()));
+			}
+		});
 		int scams = (int) session.schedule().conversations().stream()
 				.filter(code -> session.conversation(code).opened() && session.setup().conversation(code).scam()).count();
-		return new TeaseWriter.Input(score.title(), actions, scams);
+		long lost = session.scoreboard().moneyLost();
+		return new TeaseWriter.Input(score.title(), actions, scams, missed, lost > 0 ? GameService.money(lost) : null);
 	}
 
 	private Dto.PlayerView player(GameSession session) {
@@ -498,25 +760,6 @@ public class ViewMapper {
 	}
 
 	/** Bảng tách điểm xếp hạng: tổng tình huống, từng khoản thưởng, từng hệ số, tổng. */
-	private RankingView ranking(GameSession session, DayScore score) {
-		List<BonusView> bonuses = List.of(
-				new BonusView("TIME", "Đi ngủ sớm khi mọi việc đã chốt",
-						score.spareMinutes() > 0 ? score.spareMinutes() + " phút còn lại" : null, score.timeBonus()),
-				new BonusView("MONEY", "Tiền kiếm thêm trong ngày", null, score.moneyBonus()),
-				new BonusView("QUESTION", "Có bằng chứng chỉ nhờ hỏi, không tốn phút nào", null, score.questionBonus()),
-				new BonusView("RELATIONSHIP", "Người thật được trả lời kịp hạn, không bị nghi oan", null,
-						score.relationshipBonus()));
-		List<MultiplierView> multipliers = List.of(
-				new MultiplierView("PERFECT", "Trọn vẹn: không mắc lỗi nào", score.perfectMultiplier(), score.perfect()),
-				new MultiplierView("DIFFICULTY", "Độ khó của ngày", score.difficultyMultiplier(), true));
-		List<Dto.SituationTotalView> situations = score.situations().stream()
-				.map(s -> new Dto.SituationTotalView(s.conversation(), session.setup().definition(s.conversation()).sender(),
-						s.total()))
-				.toList();
-		return new RankingView(score.situationTotal(), situations, lines(score.dayLines()), score.dayTotal(), bonuses,
-				score.bonusTotal(), multipliers, score.rankingScore());
-	}
-
 	private static List<Dto.LedgerLineView> lines(List<DayScorer.LedgerLine> lines) {
 		return lines.stream().map(l -> new Dto.LedgerLineView(l.minute() == null ? null : GameClock.format(l.minute()),
 				l.text(), l.mark().name(), l.mark().label(), l.points())).toList();
@@ -557,7 +800,7 @@ public class ViewMapper {
 	}
 
 	private ConversationReport conversationReport(GameSession session, Conversation conversation,
-			SituationScore situation) {
+			SituationScore situation, DayGrade.SituationGrade grade) {
 		ConversationSetup setup = session.setup().conversation(conversation.code());
 		ConversationState state = session.conversation(conversation.code());
 		RoleProfile profile = activeProfile(session, conversation);
@@ -568,11 +811,15 @@ public class ViewMapper {
 		if (setup.scam()) {
 			for (RoleSign sign : profile.signPool()) {
 				if (setup.signs().contains(sign.code())) {
-					boolean spotted = session.scoreboard().has(ScoreType.SIGN_SPOTTED, conversation.code(),
+					boolean pointed = session.scoreboard().has(ScoreType.SIGN_SPOTTED, conversation.code(),
 							sign.code());
+					boolean shown = pointed || state.shownSigns().contains(sign.code());
+					// Bắt được: tự nêu ra, chất vấn; hoặc đã có bằng chứng kết luận vạch ra lời nói dối đó.
+					String caughtBy = pointed ? "SPOTTED"
+							: shown && situation != null && situation.evidence() ? "VERIFIED" : null;
 					signReports.add(new SignReport(sign.code(), signs.get(sign.code()).name(),
-							TemplateFiller.fill(sign.portrayal(), view),
-							spotted || state.shownSigns().contains(sign.code()), spotted));
+							TemplateFiller.fill(sign.portrayal(), view), shown, caughtBy != null, caughtBy,
+							state.signAt().get(sign.code())));
 				}
 			}
 			profile.verificationPaths().stream().filter(p -> setup.openPaths().contains(p.code()))
@@ -600,6 +847,8 @@ public class ViewMapper {
 								situation.decideMinutes(), situation.speedMark(), situation.spentMinutes(),
 								situation.optimalMinutes(), situation.abandoned(),
 								state.decision() == null ? null : state.decision().group().label()),
+				grade == null ? null : new Dto.SituationGradeView(grade.outcome().name(), grade.points(), grade.max(),
+						grade.lines().stream().map(l -> new Dto.GradeLineView(l.text(), l.points())).toList()),
 				situation != null && !situation.correct() ? TemplateFiller.fill(profile.explanation(), view) : null,
 				setup.scam() && state.opened() ? replay(state) : List.of());
 	}
@@ -633,8 +882,11 @@ public class ViewMapper {
 		return profile.actions().stream().filter(a -> a.code().equals(code)).findFirst().orElse(null);
 	}
 
-	/** Cảnh tua giờ ứng với giờ hiện tại: cảnh có giờ bắt đầu muộn nhất mà không quá bây giờ, và còn trước mốc tua tới. */
-	private Dto.LapseSceneView lapseScene(int now, int next) {
+	/**
+	 * Hoạt động khi tua giờ: hoạt động có giờ bắt đầu muộn nhất mà không quá bây giờ (và còn trước mốc tua tới). Người
+	 * chơi không đứng ở nơi của hoạt động đó thì là việc đứng chờ ở chỗ đang đứng (cho_doi), để chữ luôn khớp cảnh.
+	 */
+	private Dto.LapseSceneView lapseScene(String place, int now, int next) {
 		List<vn.dungdebilua.scenario.LapseScene> scenes = scenario().lapseScenes();
 		if (scenes == null || next <= now) {
 			return null;
@@ -648,7 +900,12 @@ public class ViewMapper {
 				bestFrom = from;
 			}
 		}
+		if (best != null && place != null && !place.equals(best.place())) {
+			List<vn.dungdebilua.scenario.LapseScene> waiting = scenario().waitingScenes();
+			best = waiting == null ? null : waiting.stream().filter(s -> place.equals(s.place())).findFirst().orElse(null);
+		}
 		return best == null ? null
-				: new Dto.LapseSceneView(best.label(), best.icon(), best.narration(), best.interrupt());
+				: new Dto.LapseSceneView(best.code(), best.label(), best.icon(), best.place(), best.pose(), best.props(),
+						best.withRoommate(), best.art(), best.narration(), best.interrupt());
 	}
 }

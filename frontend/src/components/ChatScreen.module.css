@@ -372,3 +372,12 @@
 .barQuiet {
   opacity: 0.45;
 }
+
+/* Người gửi đã khép cuộc */
+.seen {
+  align-self: flex-end;
+  margin: calc(-1 * var(--kc-4)) 0 0;
+  color: var(--chu-mo);
+  font: var(--chu-12);
+}
+

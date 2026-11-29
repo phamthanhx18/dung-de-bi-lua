@@ -88,6 +88,17 @@ public final class GameGenerator {
 		int scamCount = least + random.nextInt(most - least + 1);
 		Collections.shuffle(candidates, random);
 		Set<String> scams = new HashSet<>(candidates.subList(0, scamCount));
+		// Kẻ lừa trà trộn vào ít nhất một việc bắt buộc trong ngày (viec_trong_ngay): đổi một cuộc lừa sang việc đó,
+		// giữ nguyên số cuộc lừa.
+		List<String> taskCandidates = candidates.stream()
+				.filter(code -> scenario.conversations().stream()
+						.anyMatch(c -> c.code().equals(code) && c.task() != null)).toList();
+		if (scamCount > 0 && !taskCandidates.isEmpty() && scams.stream().noneMatch(taskCandidates::contains)) {
+			List<String> current = new ArrayList<>(scams);
+			Collections.sort(current);
+			scams.remove(current.get(random.nextInt(current.size())));
+			scams.add(taskCandidates.get(random.nextInt(taskCandidates.size())));
+		}
 		// Trùm cuối và kẻ giả mạo trong trường hợp lai luôn là kẻ lừa.
 		scenario.conversations().stream().filter(c -> c.alwaysScam() && included.contains(c.code()))
 				.forEach(c -> scams.add(c.code()));
@@ -217,6 +228,16 @@ public final class GameGenerator {
 					new ConversationSetup(conversation.code(), true, readOnly(ownValues),
 							Collections.unmodifiableSet(known), readOnly(wrongGuesses), List.copyOf(signs), actions,
 							List.copyOf(openPaths), conversation, openWays, misleading));
+		}
+		// 6. Cuộc của các hậu quả: người thật, nằm im tới khi hậu quả xảy ra (không có trong lịch, không chấm điểm).
+		for (var consequence : orEmpty(scenario.consequences())) {
+			Conversation definition = consequence.definition();
+			Map<String, FactValue> ownValues = new LinkedHashMap<>();
+			if (definition.storyValues() != null) {
+				definition.storyValues().forEach((k, v) -> ownValues.put(k, new FactValue.Text(v)));
+			}
+			conversations.put(definition.code(), new ConversationSetup(definition.code(), false, readOnly(ownValues),
+					Set.of(), Map.of(), List.of(), List.of(), List.of(), definition, List.of(), null));
 		}
 		return new GameSetup(seed, attempt, readOnly(truth), Collections.unmodifiableSet(absent),
 				readOnly(conversations));

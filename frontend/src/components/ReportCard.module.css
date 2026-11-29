@@ -561,3 +561,172 @@
   color: var(--chu-phu);
   font-style: italic;
 }
+
+/* Điểm cuối ngày dưới con dấu: điểm lớn, điểm tối đa nhỏ */
+.gradeScore {
+  font: var(--chu-32);
+}
+
+.gradeMax {
+  font: var(--chu-14);
+  font-weight: 400;
+  color: var(--chu-phu);
+}
+
+.standing {
+  margin: 0;
+  font: var(--chu-14);
+  text-align: center;
+}
+
+.itemPoints {
+  margin-left: auto;
+  flex: none;
+  font: var(--chu-20);
+  font-weight: 700;
+}
+
+/* Việc bắt buộc: icon, việc, trạng thái, điểm */
+.taskList,
+.happened,
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  margin: 0;
+  padding: var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+}
+
+.taskList {
+  list-style: none;
+}
+
+.happened,
+.tips {
+  padding-left: calc(var(--kc-16) + var(--kc-16));
+}
+
+.taskRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0 var(--kc-8);
+}
+
+.taskRow > .caption {
+  grid-column: 2;
+}
+
+.taskRow > strong {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.taskMain {
+  font-weight: 600;
+}
+
+.taskMissed > :first-child {
+  color: var(--nguy-hiem);
+}
+
+.signLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nhan);
+  font: var(--chu-14);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Hậu quả có cốt truyện: chuyện đã xảy ra, vì sao, và dấu hiệu lẽ ra đã giúp nhận ra */
+.consequence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-left-width: 6px;
+  border-left-color: var(--nguy-hiem);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+}
+
+.consequence p {
+  margin: 0;
+}
+
+/* Dòng thời gian: thu gọn mặc định, dòng tóm tắt bấm được. */
+.timeline > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--kc-4) var(--kc-12);
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-phu);
+  box-shadow: var(--bong-khoi);
+  cursor: pointer;
+  list-style: none;
+}
+
+.timeline > summary::-webkit-details-marker {
+  display: none;
+}
+
+.timeline > summary h2 {
+  margin: 0;
+}
+
+.timeline[open] > summary {
+  margin-bottom: var(--kc-12);
+}
+
+.timeline:not([open]) > :not(summary) {
+  display: none;
+}
+
+/* Mục có sai sót: viền dày, nhãn "Nên xem lại". */
+.noteFlagged {
+  border: var(--vien-day);
+  border-color: var(--chu-y);
+}
+
+.flag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--kc-4);
+  padding: 0 var(--kc-8);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y);
+  color: var(--chu-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+/* Hàng tên người gửi: bấm để mở lại đoạn tin nhắn. */
+.personButton {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-12);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.personButton:hover .personName,
+.personButton:focus-visible .personName {
+  text-decoration: underline;
+}

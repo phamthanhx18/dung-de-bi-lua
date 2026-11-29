@@ -170,9 +170,9 @@ public class LeaderboardService {
 			int end = session.sleptAt() != null ? session.sleptAt()
 					: Math.min(session.minute(), session.schedule().end());
 			results.save(new GameResult(session.id(), session.nickname(), session.schedule().mode(), session.day(),
-					score.title().name(), score.alertness(), score.rankingScore(), score.situationTotal(),
-					score.timeBonus(), score.moneyBonus(), score.questionBonus(), score.relationshipBonus(),
-					score.perfectMultiplier(), score.difficultyMultiplier(), session.balance(),
+					// Cột thưởng và hệ số trọn vẹn giữ cho tương thích bảng cũ; luật mới không còn dùng (ghi 0 và 1).
+					score.title().name(), score.alertness(), score.rankingScore(), score.grade().score(), 0, 0, 0, 0, 1.0,
+					score.difficultyMultiplier(), session.balance(),
 					Math.max(0, end - session.schedule().start()), seen.size(), String.join(",", seen),
 					String.join(",", fallen), now, LocalDate.ofInstant(now, rules.zoneId()))
 					.withCharacter(session.character()).withPlayer(session.playerId()));

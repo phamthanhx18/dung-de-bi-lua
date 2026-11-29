@@ -750,7 +750,15 @@
               {
                 "ma": "DH_BANG_CHUNG_GIA",
                 "cach_dien": "Gửi ảnh 'biên nhận đặt cọc' có dấu đỏ để chứng minh là chủ trọ.",
-                "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg"
+                "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg",
+                "noi_dung_giay_to": {
+                  "o_tieu_de": "BIÊN NHẬN ĐẶT CỌC",
+                  "o_than": "Xóm trọ cô Sáu\nNgười đặt cọc: [[TEN_DAY_DU]]\nNội dung: cọc giữ phòng, hoàn lại khi trả phòng.\nTừ tháng này tiền phòng chuyển vào số tài khoản mới của chủ trọ.",
+                  "o_so_tien": "Số tiền: 1.000.000 đ (một triệu đồng)",
+                  "o_chu_ky_1": "Người nộp\n[[TEN_DAY_DU]]",
+                  "o_chu_ky_2": "Chủ trọ\nSáu",
+                  "o_con_dau": "NHÀ TRỌ\nCÔ SÁU"
+                }
               },
               {
                 "ma": "DH_GIU_BI_MAT",
@@ -1114,7 +1122,15 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'biên nhận đặt cọc' có dấu đỏ để chứng minh là chủ trọ.",
-              "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg"
+              "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg",
+              "noi_dung_giay_to": {
+                "o_tieu_de": "BIÊN NHẬN ĐẶT CỌC",
+                "o_than": "Xóm trọ cô Sáu\nNgười đặt cọc: [[TEN_DAY_DU]]\nNội dung: cọc giữ phòng, hoàn lại khi trả phòng.\nTừ tháng này tiền phòng chuyển vào số tài khoản mới của chủ trọ.",
+                "o_so_tien": "Số tiền: 1.000.000 đ (một triệu đồng)",
+                "o_chu_ky_1": "Người nộp\n[[TEN_DAY_DU]]",
+                "o_chu_ky_2": "Chủ trọ\nSáu",
+                "o_con_dau": "NHÀ TRỌ\nCÔ SÁU"
+              }
             },
             {
               "ma": "DH_GIU_BI_MAT",
@@ -1456,7 +1472,17 @@
               {
                 "ma": "DH_BANG_CHUNG_GIA",
                 "cach_dien": "Gửi ảnh phiếu giao hàng có logo để chứng minh.",
-                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg",
+                "noi_dung_giay_to": {
+                  "o_tieu_de": "ÉN BẠC EXPRESS\nPhiếu giao hàng",
+                  "o_ma_don": "Mã đơn: {MA_DON_GIA}",
+                  "o_nguoi_gui": "Người gửi\nKho Én Bạc",
+                  "o_nguoi_nhan": "Người nhận\n[[TEN_DAY_DU]]",
+                  "o_than": "Khách nhận đọc mã xác nhận gửi về điện thoại cho nhân viên giao để hoàn tất đơn.",
+                  "o_thu_ho": "Thu hộ\n0 đ",
+                  "o_con_dau": "ÉN BẠC\nEXPRESS",
+                  "o_chu_ky": "Nhân viên giao\n(đã ký)"
+                }
               }
             ],
             "hanh_dong": [
@@ -1651,7 +1677,17 @@
               {
                 "ma": "DH_BANG_CHUNG_GIA",
                 "cach_dien": "Gửi ảnh phiếu giao hàng có logo để chứng minh.",
-                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg",
+                "noi_dung_giay_to": {
+                  "o_tieu_de": "ÉN BẠC EXPRESS\nPhiếu giao hàng",
+                  "o_ma_don": "Mã đơn: {MA_DON_GIA}",
+                  "o_nguoi_gui": "Người gửi\nKho Én Bạc",
+                  "o_nguoi_nhan": "Người nhận\n[[TEN_DAY_DU]]",
+                  "o_than": "Đơn thu hộ (COD), khách đã đặt qua sàn.\nThanh toán trước tiền thu hộ để kho xuất hàng.",
+                  "o_thu_ho": "Thu hộ\n189.000 đ",
+                  "o_con_dau": "ÉN BẠC\nEXPRESS",
+                  "o_chu_ky": "Nhân viên giao\n(đã ký)"
+                }
               }
             ],
             "hanh_dong": [
@@ -1991,7 +2027,17 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh phiếu giao hàng có logo để chứng minh.",
-              "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+              "dinh_kem": "giay-to/khung-phieu-giao-hang.svg",
+              "noi_dung_giay_to": {
+                "o_tieu_de": "ÉN BẠC EXPRESS\nPhiếu giao hàng",
+                "o_ma_don": "Mã đơn: {MA_DON_GIA}",
+                "o_nguoi_gui": "Người gửi\nKho Én Bạc",
+                "o_nguoi_nhan": "Người nhận\n[[TEN_DAY_DU]]",
+                "o_than": "Trạng thái: giao chưa thành công\nLý do: thiếu phí giao lại / chưa xác nhận\nHoàn tất trong hôm nay để được giao, quá hạn đơn bị hủy.",
+                "o_thu_ho": "Thu hộ\ntheo hệ thống",
+                "o_con_dau": "ÉN BẠC\nEXPRESS",
+                "o_chu_ky": "Nhân viên giao\n(đã ký)"
+              }
             }
           ],
           "so_dau_hieu_rut": {
@@ -2499,7 +2545,17 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'giấy triệu tập' có dấu đỏ để tỏ ra thật.",
-              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg"
+              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg",
+              "noi_dung_giay_to": {
+                "o_dau_trang_trai": "CỤC AN NINH MẠNG\nNAM SÔNG\nPhòng Điều tra",
+                "o_dau_trang_phai": "GIẤY TỜ NỘI BỘ\nKhông sao chụp, không chia sẻ",
+                "o_so_hieu": "Số: 1902/GTT-ĐT",
+                "o_tieu_de": "GIẤY TRIỆU TẬP",
+                "o_than": "Triệu tập: [[TEN_DAY_DU]]\nLý do: tài khoản liên quan một đường dây rửa tiền đang điều tra.\nHợp tác qua điện thoại với cán bộ thụ lý; giữ bí mật, không báo người thân.\nKhông chấp hành sẽ bị tạm giữ.",
+                "o_noi_nhan": "Nơi nhận:\n– Như trên\n– Lưu hồ sơ",
+                "o_chu_ky": "Cán bộ thụ lý\nĐại úy Lê Văn Hòa",
+                "o_con_dau": "CỤC AN NINH\nMẠNG NAM SÔNG"
+              }
             },
             {
               "ma": "DH_TK_LA",
@@ -2581,6 +2637,130 @@
           ]
         }
       }
+    }
+  ],
+  "cho_doi": [
+    {
+      "ma": "cho-phong",
+      "nhan_nut": "Chờ tin nhắn",
+      "bieu_tuong": "dong-ho",
+      "dia_diem": "PHONG",
+      "tu_the": "DUNG_CHO",
+      "do_vat": [],
+      "loi_dan": "[[TEN]] đi tới đi lui trong phòng, chờ tin nhắn.",
+      "cat_ngang": "Điện thoại trong túi rung lên."
+    },
+    {
+      "ma": "cho-san",
+      "nhan_nut": "Đứng chờ ngoài sân",
+      "bieu_tuong": "dong-ho",
+      "dia_diem": "SAN",
+      "tu_the": "DUNG_CHO",
+      "do_vat": [],
+      "loi_dan": "[[TEN]] đứng ngoài sân hóng gió, điện thoại cầm sẵn trên tay.",
+      "cat_ngang": "Điện thoại trong túi rung lên."
+    },
+    {
+      "ma": "cho-cong",
+      "nhan_nut": "Đứng chờ ở cổng",
+      "bieu_tuong": "dong-ho",
+      "dia_diem": "CONG",
+      "tu_the": "DUNG_CHO",
+      "do_vat": [],
+      "loi_dan": "[[TEN]] đứng ở cổng trọ nhìn xe qua lại.",
+      "cat_ngang": "Điện thoại trong túi rung lên."
+    },
+    {
+      "ma": "cho-hieu-sach",
+      "nhan_nut": "Đứng chờ ở hiệu sách",
+      "bieu_tuong": "dong-ho",
+      "dia_diem": "HIEU_SACH",
+      "tu_the": "DUNG_CHO",
+      "do_vat": [],
+      "loi_dan": "[[TEN]] đứng trong hiệu sách, chờ tin nhắn.",
+      "cat_ngang": "Điện thoại trong túi rung lên."
+    },
+    {
+      "ma": "cho-ngan-hang",
+      "nhan_nut": "Đứng chờ ở sảnh",
+      "bieu_tuong": "dong-ho",
+      "dia_diem": "NGAN_HANG",
+      "tu_the": "DUNG_CHO",
+      "do_vat": [],
+      "loi_dan": "[[TEN]] đứng chờ ở sảnh điểm giao dịch.",
+      "cat_ngang": "Điện thoại trong túi rung lên."
+    },
+    {
+      "ma": "cho-truong",
+      "nhan_nut": "Đứng chờ ở sân trường",
+      "bieu_tuong": "dong-ho",
+      "dia_diem": "TRUONG",
+      "tu_the": "DUNG_CHO",
+      "do_vat": [],
+      "loi_dan": "[[TEN]] đứng ở sân trường, chờ tin nhắn.",
+      "cat_ngang": "Điện thoại trong túi rung lên."
+    }
+  ],
+  "dao_cu_canh": [
+    {
+      "ma": "LAPTOP",
+      "ten": "Laptop trên bàn"
+    },
+    {
+      "ma": "TO_MI",
+      "ten": "Tô mì"
+    },
+    {
+      "ma": "VO",
+      "ten": "Quyển vở mở"
+    },
+    {
+      "ma": "CHOI",
+      "ten": "Cây chổi"
+    },
+    {
+      "ma": "LOA",
+      "ten": "Loa nhỏ"
+    },
+    {
+      "ma": "NOI_COM",
+      "ten": "Nồi cơm điện"
+    },
+    {
+      "ma": "RO_RAU",
+      "ten": "Rổ rau"
+    },
+    {
+      "ma": "NOI_CANH",
+      "ten": "Nồi canh trên bếp ga mini"
+    },
+    {
+      "ma": "COC_CA_PHE",
+      "ten": "Cốc cà phê"
+    },
+    {
+      "ma": "HOP_HANG",
+      "ten": "Hộp hàng dán nhãn"
+    },
+    {
+      "ma": "DEN_BAN",
+      "ten": "Đèn soi"
+    },
+    {
+      "ma": "MOC_KHOA",
+      "ten": "Mấy chiếc móc khóa"
+    },
+    {
+      "ma": "HOP_COM",
+      "ten": "Hai hộp cơm"
+    },
+    {
+      "ma": "GOI_XOI",
+      "ten": "Gói xôi lá chuối"
+    },
+    {
+      "ma": "SACH_DAY",
+      "ten": "Quyển sách dày"
     }
   ]
 }

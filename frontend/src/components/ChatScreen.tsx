@@ -42,6 +42,8 @@ export interface NextStep {
 
 interface ChatScreenProps {
   conversation: ConversationView;
+  /** Xem lại từ biên bản: tin được đánh dấu và tên dấu hiệu kèm theo. */
+  highlight?: { message: number; label: string | null } | null;
   /** Nhịp hiện tin do máy chủ quy định. */
   typing: TypingView;
   /** Diễn lại từ sau tin có mã này (tin mở đầu vừa tới khi người chơi đang cầm máy). Không có thì mọi tin là lịch sử. */
@@ -63,6 +65,8 @@ interface ChatScreenProps {
   avatar?: string | null;
   /** Tin người chơi vừa gửi, đang chờ máy chủ trả lời. */
   pendingText: string | null;
+  /** Lời đáp người kia đang viết (chữ hiện dần); null khi không có. */
+  preview?: string[] | null;
   confirmation: Confirmation | null;
   /** Số phút một cuộc gọi xác minh tiêu tốn. */
   callMinutes: number;
@@ -98,6 +102,7 @@ const lastId = (messages: MessageView[]) => (messages.length ? messages[messages
 
 export function ChatScreen({
   conversation,
+  highlight = null,
   typing,
   replayAfter,
   waitingUntil,
@@ -110,6 +115,7 @@ export function ChatScreen({
   exposed,
   avatar,
   pendingText,
+  preview = null,
   confirmation,
   callMinutes,
   nextStep,
@@ -142,6 +148,17 @@ export function ChatScreen({
   const [revealed, setRevealed] = useState(() => ({ code: conversation.code, upTo: replayAfter ?? lastId(messages) }));
   if (revealed.code !== conversation.code) {
     setRevealed({ code: conversation.code, upTo: lastId(messages) });
+  }
+  // Lời đáp đã hiện dần qua bản xem trước: khi kết quả lượt tới thì hiện ngay, không diễn "đang nhập" lần nữa.
+  const [streamed, setStreamed] = useState(false);
+  if (preview && preview.length > 0 && !streamed) {
+    setStreamed(true);
+  }
+  if (streamed && !preview && !pendingText) {
+    setStreamed(false);
+    if (lastId(messages) > revealed.upTo) {
+      setRevealed({ code: conversation.code, upTo: lastId(messages) });
+    }
   }
   const upTo = readOnly || revealed.code !== conversation.code ? lastId(messages) : revealed.upTo;
   const visible = messages.filter((message) => message.id <= upTo);
@@ -191,7 +208,7 @@ export function ChatScreen({
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: "end" });
-  }, [visible.length, revealing, pendingText, confirmation]);
+  }, [visible.length, revealing, pendingText, confirmation, preview]);
 
   const blocked = conversation.status === "BLOCKED";
   /** Cuộc làm quen (không có yêu cầu cần chốt): thanh nút mờ đi, có gợi ý cho người chơi mới. */
@@ -206,14 +223,12 @@ export function ChatScreen({
       ? "Lừa đảo · đã chặn và báo cáo"
       : "Lừa đảo"
     : blocked
-      ? "Đã chặn"
-      : conversation.status === "ENDED"
-        ? "Đã kết thúc"
-        : null;
+      ? "Bạn đã chặn số này"
+      : contactStatus(conversation, now);
   const lockedReason = readOnly
     ? "Hết ngày rồi."
     : blocked
-      ? "Bạn đã chặn người này."
+      ? "Bạn đã chặn số này."
       : conversation.status === "ENDED"
         ? "Cuộc trò chuyện đã kết thúc."
         : busy
@@ -344,14 +359,34 @@ export function ChatScreen({
               author={message.author}
               text={message.text}
               attachment={message.attachment}
+              document={message.document}
               card={message.card}
               exposed={exposed}
               time={message.time}
+              highlight={highlight?.message === message.id ? (highlight.label ?? "Dấu hiệu") : null}
               avatar={endsGroup ? <Avatar name={conversation.sender} image={image} size={32} exposed={exposed} /> : null}
             />
           );
         })}
+        {/* Người gửi đã khép cuộc: tin nhắn thêm hiện "Đã gửi" rồi "Đã xem", không ai trả lời (trừ câu hỏi được trả lời trễ) */}
+        {conversation.busySince && !pendingText && visible[visible.length - 1]?.author === "PLAYER" && (
+          <SeenMark key={visible[visible.length - 1].id} />
+        )}
         {pendingText && <MessageBubble author="PLAYER" text={pendingText} pending />}
+        {pendingText &&
+          preview?.map((text, index) => (
+            <MessageBubble
+              key={`preview-${index}`}
+              author="SENDER"
+              text={text}
+              time=""
+              avatar={
+                index === preview.length - 1 ? (
+                  <Avatar name={conversation.sender} image={image} size={32} exposed={exposed} />
+                ) : null
+              }
+            />
+          ))}
         {(pendingText || (revealing && next?.author === "SENDER" && !reduced)) && <TypingBubble />}
         {exposed && (
           <div className={styles.stamp}>
@@ -588,4 +623,46 @@ function SheetOption({
       </span>
     </button>
   );
+}
+
+const SEEN_AFTER_MS = 1500;
+
+/** "Đã gửi", một lát sau thành "Đã xem" (tin gửi sau khi người kia đã khép cuộc). */
+function SeenMark() {
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSeen(true), SEEN_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return <p className={styles.seen}>{seen ? "Đã xem" : "Đã gửi"}</p>;
+}
+
+function minutesOf(time: string | null | undefined): number | null {
+  const match = time?.match(/^(\d{1,2}):(\d{2})$/);
+  return match ? Number(match[1]) * 60 + Number(match[2]) : null;
+}
+
+/**
+ * Dòng trạng thái ở đầu khung chat, theo loại liên lạc chứ không theo thật hay lừa. Người quen đã lưu: "Đang hoạt
+ * động" khi cuộc còn mở, đã khép thì "Hoạt động N phút trước" (tính từ tin cuối của họ, theo giờ trong ván). Cửa hàng,
+ * dịch vụ: "Thường trả lời trong vài giờ" sau khi khép. Số lạ, cuộc gọi: không có trạng thái.
+ */
+function contactStatus(conversation: ConversationView, now: string | null | undefined): string | null {
+  const closed = conversation.busySince !== null || conversation.status === "ENDED";
+  switch (conversation.contactType) {
+    case "SAVED": {
+      if (!closed) return "Đang hoạt động";
+      const last = [...conversation.messages].reverse().find((message) => message.author === "SENDER");
+      const from = minutesOf(last?.time ?? conversation.busySince);
+      const to = minutesOf(now);
+      if (from === null || to === null) return null;
+      const minutes = Math.max(0, to - from);
+      if (minutes < 1) return "Vừa hoạt động";
+      return minutes >= 60 ? `Hoạt động ${Math.floor(minutes / 60)} giờ trước` : `Hoạt động ${minutes} phút trước`;
+    }
+    case "BUSINESS":
+      return closed ? "Thường trả lời trong vài giờ" : null;
+    default:
+      return null;
+  }
 }

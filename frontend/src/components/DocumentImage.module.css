@@ -1,0 +1,143 @@
+/* Ảnh giấy tờ gửi kèm: khung art/export/giay-to + chữ của kịch bản. Đơn vị chữ tính theo khung 800×1100. */
+.plain,
+.thumb {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--kc-8);
+  background: var(--nen-chinh);
+}
+
+.thumb {
+  position: relative;
+  padding: 0;
+  color: var(--chu-chinh);
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.hint {
+  position: absolute;
+  right: var(--kc-8);
+  bottom: var(--kc-8);
+  padding: 0 var(--kc-8);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  font: var(--chu-12);
+  font-weight: 600;
+}
+
+.sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--chu-chinh);
+}
+
+.paper {
+  fill: var(--nen-chinh);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: var(--chu-chinh);
+  font-family: var(--font-noi-dung);
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.body {
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 28px;
+}
+
+.heading {
+  align-items: center;
+  font-family: var(--font-tieu-de);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.amount {
+  align-items: center;
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.centered {
+  align-items: center;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* Con dấu: chữ đỏ trong vòng tròn, xoay nghiêng (đúng như người gửi khoe "có dấu đỏ"). */
+.stamp {
+  align-items: center;
+  border: 6px solid var(--do-chuan);
+  border-radius: 50%;
+  color: var(--do-chuan);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-14deg);
+  opacity: 0.85;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kc-12);
+  padding: var(--kc-16);
+  background: color-mix(in srgb, var(--chu-chinh) 70%, transparent);
+}
+
+.large {
+  width: min(560px, 100%, calc((100vh - 120px) * 800 / 1100));
+  border: var(--vien-day);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  overflow: hidden;
+}
+
+.close {
+  padding: var(--kc-8) var(--kc-24);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  font: var(--chu-16);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.close:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+/* Chữ ký: tên ở đầu ô, chừa chỗ cho con dấu đóng đè phía dưới. */
+.signature {
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 4px;
+  font-size: 24px;
+  text-align: center;
+}

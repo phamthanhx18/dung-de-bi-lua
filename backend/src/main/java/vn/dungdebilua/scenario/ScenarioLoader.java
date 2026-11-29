@@ -25,7 +25,7 @@ public final class ScenarioLoader {
 	/** Các khóa một kịch bản được ghi đè ở cấp cuộc; cong_cu ghi đè từng phần (goi_xac_minh, tra_cuu...). */
 	private static final Set<String> STORY_FIELDS = Set.of("nguon", "nguoi_gui", "mo_ta_nguoi_gui", "avatar",
 			"ghi_chu_vai", "gia_tri", "yeu_cau", "tin_mo_dau", "tin_mo_dau_bien_the", "cach_kiem_chung", "cong_cu",
-			"chi_ngay", "tin_mo_dau_cham", "bang_chung_mau_thuan");
+			"chi_ngay", "tin_mo_dau_cham", "bang_chung_mau_thuan", "loai_lien_lac");
 
 	private ScenarioLoader() {
 	}
@@ -74,7 +74,7 @@ public final class ScenarioLoader {
 
 	/** Mảng dùng chung: mục của nhân vật cùng mã thì thay mục chung ngay tại chỗ, mục mới thêm vào cuối. */
 	private static final List<String> MERGED_LISTS = List.of("to_chuc", "du_kien", "kenh_kiem_chung", "dia_diem",
-			"nguoi_ngoai_doi", "vat_the", "dau_hieu", "cong_cu");
+			"nguoi_ngoai_doi", "vat_the", "dau_hieu", "cong_cu", "cho_doi", "dao_cu_canh", "hau_qua");
 
 	/**
 	 * Ghép chung.json với file nhân vật: điền tham số [[KHOA]] (nhan_vat.tham_so, cuộc có thể ghi đè bằng tham_so
@@ -178,10 +178,97 @@ public final class ScenarioLoader {
 	/** Bung kịch bản rồi đọc thành DayScenario (chưa kiểm tra). Không sửa cây truyền vào. */
 	public static DayScenario fromTree(ObjectNode root) throws IOException {
 		ObjectNode copy = root.deepCopy();
+		if (copy.get("hau_qua") instanceof ArrayNode consequences) {
+			for (JsonNode node : consequences) {
+				ObjectNode conversation = consequenceConversation(copy, (ObjectNode) node);
+				expandStories(conversation);
+				((ObjectNode) node).set("cuoc", conversation);
+			}
+		}
 		for (JsonNode conversation : copy.withArray("cuoc_tro_chuyen")) {
 			expandStories((ObjectNode) conversation);
 		}
 		return MAPPER.treeToValue(copy, DayScenario.class);
+	}
+
+	/** Trường chỉ dùng để dựng cuộc trò chuyện của hậu quả; đọc xong thì bỏ khỏi mục hau_qua. */
+	private static final List<String> CONSEQUENCE_ONLY = List.of("nguoi_gui", "mo_ta_nguoi_gui", "avatar", "nguon",
+			"nhip_go", "ho_so", "ghi_chu_vai", "muc_tieu");
+
+	/**
+	 * Cuộc trò chuyện của một hậu quả: người gửi luôn là người thật, giọng lấy từ hồ sơ bản thật của cuộc dua_tren
+	 * (hoặc ho_so khai tại chỗ), không có yêu cầu, không chấm điểm, nói một hai câu rồi chào.
+	 */
+	private static ObjectNode consequenceConversation(ObjectNode root, ObjectNode node) {
+		String code = node.path("ma").asText();
+		ObjectNode base = null;
+		if (node.hasNonNull("dua_tren")) {
+			for (JsonNode c : root.path("cuoc_tro_chuyen")) {
+				if (c.path("ma").asText().equals(node.get("dua_tren").asText())) {
+					base = (ObjectNode) c;
+				}
+			}
+			if (base == null) {
+				throw new IllegalArgumentException("Hậu quả " + code + ": không có cuộc " + node.get("dua_tren").asText());
+			}
+		}
+		ObjectNode c = MAPPER.createObjectNode();
+		c.put("ma", code);
+		for (String key : List.of("nguoi_gui", "mo_ta_nguoi_gui", "avatar", "nguon", "nhip_go", "gia_tri")) {
+			JsonNode value = node.has(key) ? node.get(key) : base == null ? null : base.get(key);
+			if (value != null) {
+				c.set(key, value.deepCopy());
+			}
+		}
+		if (!c.has("nguoi_gui")) {
+			throw new IllegalArgumentException("Hậu quả " + code + ": thiếu nguoi_gui hoặc dua_tren");
+		}
+		String sender = c.get("nguoi_gui").asText();
+		if (!c.has("mo_ta_nguoi_gui")) {
+			c.put("mo_ta_nguoi_gui", sender);
+		}
+		if (!c.has("nguon")) {
+			c.put("nguon", "DANH_BA");
+		}
+		c.put("luon_that", true);
+		c.set("tin_mo_dau", MAPPER.createArrayNode());
+		c.set("du_kien_lien_quan", MAPPER.createArrayNode());
+		if (node.hasNonNull("ghi_chu_vai")) {
+			c.set("ghi_chu_vai", node.get("ghi_chu_vai"));
+		}
+		ObjectNode tools = c.putObject("cong_cu");
+		JsonNode call = base == null ? null : base.path("cong_cu").get("goi_xac_minh");
+		if (call == null) {
+			ObjectNode made = MAPPER.createObjectNode();
+			made.put("goi_ai", "số của " + sender + " đã lưu");
+			made.putObject("that").put("bat_may", sender + " bắt máy, đúng giọng người quen.")
+					.put("khong_bat_may", sender + " không bắt máy.");
+			call = made;
+		}
+		tools.set("goi_xac_minh", call.deepCopy());
+		tools.set("tra_cuu", MAPPER.createArrayNode());
+		tools.putObject("hoi_ban_cung_phong").put("noi_that", "Người quen nhắn mà, trả lời đi.")
+				.put("noi_lua", "Người quen nhắn mà, trả lời đi.");
+		JsonNode source = node.has("ho_so") ? node.get("ho_so") : base.path("ban").path("that");
+		ObjectNode profile = MAPPER.createObjectNode();
+		for (String key : List.of("la_ai", "tinh_cach", "giong_van", "phan_ung_khi_bi_nghi")) {
+			if (source.hasNonNull(key)) {
+				profile.set(key, source.get(key).deepCopy());
+			}
+		}
+		String goal = node.path("muc_tieu").asText("Trả lời tự nhiên một hai câu rồi chào.");
+		profile.put("muc_tieu", goal);
+		ObjectNode step = profile.putArray("cac_buoc").addObject();
+		step.put("ma", "KET").put("ten", "Trả lời rồi chào").put("mo_ta", goal);
+		step.putArray("tin_mau");
+		profile.putArray("dieu_kien_ket_thuc").addObject().put("ma", "DA_XONG_VIEC")
+				.put("khi", "Người chơi đã trả lời.").put("ket_qua", "Chào một câu rồi thôi.");
+		profile.putArray("hanh_dong");
+		profile.putArray("dau_hieu_duoc_phep");
+		profile.put("so_luot_toi_da", 10);
+		c.putObject("ban").set("that", profile);
+		CONSEQUENCE_ONLY.forEach(node::remove);
+		return c;
 	}
 
 	/**

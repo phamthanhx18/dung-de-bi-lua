@@ -55,6 +55,10 @@ public final class Dto {
 	public record ReceiveRequest(String sessionId, String person) {
 	}
 
+	/** Kết thúc cảnh gặp mặt: refuse = Từ chối nhận (chỉ khi có hàng để nhận), còn lại là Rời đi. */
+	public record LeaveRequest(String sessionId, String person, boolean refuse) {
+	}
+
 	// --- Phản hồi trong lúc chơi ---
 
 	public record ErrorResponse(String error, String message) {
@@ -90,11 +94,33 @@ public final class Dto {
 			boolean finished, long balance, long rent, String rentDeadline, String rentWarningTime, int score,
 			int scoreBasis, String nextEventTime, List<ConversationView> conversations, List<ToolView> tools, String place, List<PlaceView> places,
 			List<PersonView> people, List<ObjectView> objects, TypingView typing, int answerMinutes, int counterMinutes,
-			PlayerView player, LapseSceneView lapseScene) {
+			PlayerView player, LapseSceneView lapseScene, List<TaskView> tasks, List<PlanView> plans,
+			int reminderMinutes) {
+	}
+
+	/**
+	 * Một việc bắt buộc trong ngày ("Hôm nay của …"). status: WAITING (tin chưa tới), PENDING, HANDLED (đã chốt hoặc đã
+	 * trả lời người thân), OVERDUE (quá hạn chưa chốt). Chỉ dựa vào việc người chơi đã làm, không lộ bản thật hay lừa.
+	 */
+	/** Kế hoạch riêng trong ngày (không bắt buộc); cancelled khi đã phải hủy vì một hậu quả. */
+	public record PlanView(String code, String time, String text, long cost, boolean cancelled) {
+	}
+
+	/**
+	 * Một hậu quả ở biên bản. happened = false: ngày đã hết trước khi nó kịp xảy ra (text là "lẽ ra…").
+	 *
+	 * @param cause vì sao ("Vì bạn làm theo …"); hint: dấu hiệu hoặc việc lẽ ra đã giúp tránh
+	 */
+	public record ConsequenceReport(String code, String text, String at, String cause, String hint,
+			boolean happened) {
+	}
+
+	public record TaskView(String conversation, String text, String deadline, boolean main, String status, String at) {
 	}
 
 	/** Việc nhân vật làm khi bấm Chờ ở khung giờ này (nhãn nút, icon, lời dẫn, câu cắt ngang); null thì nút ghi "Chờ tới". */
-	public record LapseSceneView(String label, String icon, String narration, String interrupt) {
+	public record LapseSceneView(String code, String label, String icon, String place, String pose, List<String> props,
+			boolean withRoommate, String art, String narration, String interrupt) {
 	}
 
 	/**
@@ -150,13 +176,15 @@ public final class Dto {
 	 * decision: LAM_THEO, HEN_LAI, TU_CHOI, CHAN_BAO_CAO hoặc null; chỉ chốt một lần, không nói đúng hay sai.
 	 * evidence gồm cả bằng chứng thu ngoài đời (kind WORLD), kể cả thu trước khi tin tới.
 	 * contact: người gửi nhắn từ số đã lưu trong danh bạ (nhãn nguồn, cân bằng giữa bản thật và bản lừa), để ứng
-	 * dụng Danh bạ trong máy liệt kê.
+	 * dụng Danh bạ trong máy liệt kê. contactType: SAVED | UNKNOWN | BUSINESS | CALL (khai trong kịch bản, giống nhau ở
+	 * hai bản), quyết định dòng trạng thái ở đầu khung chat.
 	 */
 	public record ConversationView(String code, String sender, String time, String avatar, String status,
 			List<MessageView> messages, List<ActionView> actions, String callTarget, List<LookupView> lookups,
 			List<EvidenceView> evidence, boolean settled, boolean decided, String deadline, double typingPace,
 			RequestView request, String decision, String decisionLabel, boolean contact, String call,
-			String pendingTask, int actionCount, int verifyMinutes, boolean changeable) {
+			String pendingTask, int actionCount, int verifyMinutes, boolean changeable, String busySince,
+			String contactType) {
 	}
 
 	/**
@@ -167,7 +195,11 @@ public final class Dto {
 	}
 
 	/** author: SENDER, PLAYER, SYSTEM. card: thẻ thông tin chuyển khoản, null nếu là tin thường. */
-	public record MessageView(int id, String author, String text, String time, String attachment, PaymentCard card) {
+	public record MessageView(int id, String author, String text, String time, String attachment, PaymentCard card,
+			java.util.Map<String, String> document) {
+		public MessageView(int id, String author, String text, String time, String attachment, PaymentCard card) {
+			this(id, author, text, time, attachment, card, null);
+		}
 	}
 
 	/** Thông tin chuyển khoản người gửi đưa ra, hiện thành thẻ riêng trong khung chat. */
@@ -201,22 +233,38 @@ public final class Dto {
 
 	/** sleptAt: giờ đi ngủ sớm, null nếu ngày chạy tới hết. */
 	/**
-	 * score: Độ cảnh giác cuối ngày (0–100). ranking: bảng tách điểm xếp hạng. standing: hạng trên bảng xếp hạng, null
-	 * nếu chưa ghi được kết quả.
+	 * score: Độ cảnh giác cuối ngày (0–100). grade: điểm cuối ngày so với điểm tối đa và điểm xếp hạng. tasks: việc
+	 * bắt buộc (xong, trễ, bỏ lỡ). happened: hậu quả đã thật sự xảy ra. tips: 2–3 việc nên thử lần sau, đều làm được
+	 * trong game. signsShown/signsCaught: số thủ đoạn kẻ lừa đã dùng và số người chơi bắt được. standing: hạng trên
+	 * bảng xếp hạng, null nếu chưa ghi được kết quả. titleDanger: con dấu in đỏ (đã mất tiền).
 	 */
 	public record Report(String sessionId, String nickname, int day, String mode, String sleptAt, int score,
-			String title, String titleLabel, String stamp, String endReason, long balance, long moneyLost, long rent,
-			boolean rentPaid, boolean rentCovered, String rentSummary, List<ConversationReport> conversations,
-			List<ScoreEventView> scoreEvents, RankingView ranking, StandingView standing, String tease,
-			String seriousLine, DayView dayInfo, DayView nextDay, PlayerView player) {
+			String title, String titleLabel, String stamp, boolean titleDanger, String endReason, long balance,
+			long moneyLost, long rent, boolean rentPaid, boolean rentCovered, String rentSummary,
+			List<ConversationReport> conversations, List<ScoreEventView> scoreEvents, GradeView grade,
+			List<TaskReport> tasks, List<String> happened, List<ConsequenceReport> consequences, List<String> tips,
+			int signsShown, int signsCaught,
+			StandingView standing, String tease, String seriousLine, DayView dayInfo, DayView nextDay,
+			PlayerView player) {
 	}
 
-	public record RankingView(int situationTotal, List<SituationTotalView> situations, List<LedgerLineView> dayLines,
-			int dayTotal, List<BonusView> bonuses, int bonusTotal, List<MultiplierView> multipliers, long total) {
+	/**
+	 * Điểm cuối ngày: score trên maxScore (chỉ tính những gì đã xảy ra), percent = tỉ lệ làm tròn; rankingScore =
+	 * sàn(max(0, score) × difficulty).
+	 */
+	public record GradeView(int score, int maxScore, int percent, double difficulty, long rankingScore) {
 	}
 
-	/** Điểm một tình huống trong bảng tách điểm xếp hạng. */
-	public record SituationTotalView(String code, String sender, int total) {
+	/** Một việc bắt buộc ở biên bản. status: DONE | LATE | MISSED; at là giờ xử lý xong (null nếu chưa). */
+	public record TaskReport(String conversation, String text, boolean main, String deadline, String status,
+			String at, int points, String note) {
+	}
+
+	/** Điểm một tình huống: kết cục (DayGrade.Outcome), điểm, điểm tối đa, từng dòng. */
+	public record SituationGradeView(String outcome, int points, int max, List<GradeLineView> lines) {
+	}
+
+	public record GradeLineView(String text, int points) {
 	}
 
 	/**
@@ -224,14 +272,6 @@ public final class Dto {
 	 * hiển thị (Cần, Thừa, Thiếu, Sai, Lẽ ra nên, Tốc độ). time null là không gắn giờ.
 	 */
 	public record LedgerLineView(String time, String text, String mark, String label, int points) {
-	}
-
-	/** detail: chú thích thêm (ví dụ số phút còn lại), có thể null. */
-	public record BonusView(String code, String label, String detail, int points) {
-	}
-
-	/** applied: hệ số này có được áp dụng ở ván này không (value là 1 nếu không). */
-	public record MultiplierView(String code, String label, double value, boolean applied) {
 	}
 
 	/** honor: danh hiệu thời hạn người chơi đang giữ ("Mắt thần của tuần"); frame: khung avatar 1, 2, 3 hoặc null. */
@@ -255,7 +295,7 @@ public final class Dto {
 	 */
 	public record ConversationReport(String code, String sender, String time, boolean scam, String identity,
 			String avatar, String status, long moneyLost, List<SignReport> signs, List<String> verificationTips,
-			String consequence, OptimalPathView optimalPath, SituationScoreView score,
+			String consequence, OptimalPathView optimalPath, SituationScoreView score, SituationGradeView grade,
 			String explanation, List<ReplayLineView> replay) {
 	}
 
@@ -274,7 +314,12 @@ public final class Dto {
 	public record OptimalPathView(String verification, int minutes, String decision) {
 	}
 
-	/** shown: kẻ lừa đã thể hiện thủ đoạn này trong cuộc; spotted: người chơi đã chỉ ra. */
-	public record SignReport(String code, String name, String portrayal, boolean shown, boolean spotted) {
+	/**
+	 * shown: kẻ lừa đã thể hiện thủ đoạn này trong cuộc; spotted: người chơi đã chỉ ra (hoặc đã vạch ra bằng bằng
+	 * chứng); caughtBy: SPOTTED (nêu ra, chất vấn) | VERIFIED (bằng chứng kết luận) | null; messageIndex: tin đầu
+	 * tiên thể hiện thủ đoạn này (null nếu không rõ).
+	 */
+	public record SignReport(String code, String name, String portrayal, boolean shown, boolean spotted,
+			String caughtBy, Integer messageIndex) {
 	}
 }

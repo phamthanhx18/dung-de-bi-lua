@@ -10,17 +10,13 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * Mọi mức điểm, đặt ở game.score.* trong application.properties.
  *
  * Các khoản điểm lẻ (points) giờ chỉ là thông báo trong ván và nhật ký ở biên bản; điểm xếp hạng và Độ cảnh giác
- * tính theo tình huống (DayScorer, RankRules).
+ * tính theo tình huống (DayGrade, GradeRules).
  *
  * @param startingScore    Độ cảnh giác khi chưa chốt tình huống nào (trung tính)
  * @param points           điểm của từng loại sự kiện, khóa là tên ScoreType
- * @param sharpEyeShare    tỉ lệ tình huống có cả bằng chứng lẫn quyết định đúng để thành Mắt thần
- * @param clearHeadedShare tỉ lệ đó để thành Tỉnh táo
- * @param paranoidCount    số người thật bị từ chối sai, chặn hoặc bỏ lửng để thành Đa nghi
  */
 @ConfigurationProperties("game.score")
-public record ScoreRules(int startingScore, Map<String, Integer> points, double sharpEyeShare,
-		double clearHeadedShare, int paranoidCount) {
+public record ScoreRules(int startingScore, Map<String, Integer> points) {
 
 	public static final int MIN_SCORE = 0;
 	public static final int MAX_SCORE = 100;

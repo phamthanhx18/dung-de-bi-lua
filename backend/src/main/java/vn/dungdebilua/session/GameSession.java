@@ -16,6 +16,7 @@ import vn.dungdebilua.game.GameSetup;
 import vn.dungdebilua.game.RunningClock;
 import vn.dungdebilua.game.Schedule;
 import vn.dungdebilua.scenario.DayScenario.DayPlan;
+import vn.dungdebilua.scenario.DayScenario.Trigger;
 import vn.dungdebilua.scenario.Decision;
 import vn.dungdebilua.scoring.ScoreRules;
 import vn.dungdebilua.scoring.Scoreboard;
@@ -90,6 +91,8 @@ public class GameSession {
 	private Integer sleptAt;
 	private long balance;
 	private boolean rentPaid;
+	/** Phút trả khoản bắt buộc; null nếu chưa trả. */
+	private Integer rentPaidAt;
 	private String endReason;
 	private boolean finished;
 	/** Biệt danh người chơi tự đặt; chỉ dùng cho biên bản và bảng xếp hạng. */
@@ -302,6 +305,25 @@ public class GameSession {
 		return presence;
 	}
 
+	/**
+	 * Người ngoài đời đã rời cảnh sau một hành động chốt (nhận hàng, từ chối nhận, xong giao dịch, người chơi rời đi).
+	 * Giá trị true là đi hẳn trong ngày (shipper đã giao xong); false là chỉ vắng tới khi người chơi đi chỗ khác.
+	 */
+	private final Map<String, Boolean> leftPeople = new LinkedHashMap<>();
+
+	public boolean hasLeft(String person) {
+		return leftPeople.containsKey(person);
+	}
+
+	public void markLeft(String person, boolean forGood) {
+		leftPeople.merge(person, forGood, Boolean::logicalOr);
+	}
+
+	/** Người chơi đi chỗ khác: ai chỉ tạm rời cảnh thì lần sau tới lại vẫn gặp. */
+	public void forgetTemporaryLeaves() {
+		leftPeople.values().removeIf(forGood -> !forGood);
+	}
+
 	/** Lời qua lại khi nói chuyện trực tiếp với một người ngoài đời. */
 	public List<Message> encounter(String personCode) {
 		return encounters.computeIfAbsent(personCode, code -> new ArrayList<>());
@@ -353,8 +375,76 @@ public class GameSession {
 		}
 	}
 
-	public void markRentPaid() {
+	public void markRentPaid(int minute) {
+		if (!rentPaid) {
+			rentPaidAt = minute;
+		}
 		rentPaid = true;
+	}
+
+	public Integer rentPaidAt() {
+		return rentPaidAt;
+	}
+
+	// ------------------------------------------------------------------ hậu quả
+
+	/** Cờ hậu quả: chuyện gì, ở cuộc nào, bao nhiêu tiền, lúc mấy giờ. Ghi lần đầu mỗi loại là đủ để kích hoạt. */
+	public record ConsequenceFlag(Trigger kind, String conversation, long amount, int minute) {
+	}
+
+	private final List<ConsequenceFlag> flags = new ArrayList<>();
+	/** Mã hậu quả đã xảy ra → giờ xảy ra; cùng với cuộc trò chuyện đã nhận tin của nó. */
+	private final Map<String, Integer> consequencesFired = new LinkedHashMap<>();
+	private final Map<String, String> consequenceThreads = new LinkedHashMap<>();
+	private final Set<String> cancelledPlans = new LinkedHashSet<>();
+
+	public void flag(Trigger kind, String conversation, long amount, int minute) {
+		flags.add(new ConsequenceFlag(kind, conversation, amount, minute));
+	}
+
+	/** Cờ đầu tiên của loại này; null nếu chưa có. */
+	public ConsequenceFlag firstFlag(Trigger kind) {
+		return flags.stream().filter(f -> f.kind() == kind).findFirst().orElse(null);
+	}
+
+	public List<ConsequenceFlag> flags() {
+		return Collections.unmodifiableList(flags);
+	}
+
+	public void markConsequence(String code, String thread, int minute) {
+		consequencesFired.putIfAbsent(code, minute);
+		consequenceThreads.putIfAbsent(code, thread);
+	}
+
+	public Integer consequenceAt(String code) {
+		return consequencesFired.get(code);
+	}
+
+	public Map<String, Integer> consequences() {
+		return Collections.unmodifiableMap(consequencesFired);
+	}
+
+	/** Cuộc riêng của hậu quả đã mở (không gộp vào cuộc có sẵn), theo thứ tự xảy ra. */
+	public List<String> consequenceThreads() {
+		return consequenceThreads.entrySet().stream().filter(e -> e.getKey().equals(e.getValue()))
+				.map(Map.Entry::getKey).toList();
+	}
+
+	public void cancelPlan(String code) {
+		cancelledPlans.add(code);
+	}
+
+	public boolean planCancelled(String code) {
+		return cancelledPlans.contains(code);
+	}
+
+	/** Giờ tin đầu tiên của cuộc: theo lịch, hoặc lúc hậu quả xảy ra với cuộc riêng của hậu quả. */
+	public int arrival(String code) {
+		if (schedule.includes(code)) {
+			return schedule.arrival(code);
+		}
+		Integer at = consequencesFired.get(code);
+		return at == null ? minute : at;
 	}
 
 	public boolean finished() {
@@ -446,6 +536,7 @@ public class GameSession {
 		private final java.util.Map<Integer, String> intents = new java.util.TreeMap<>();
 		/** Thủ đoạn kẻ lừa đã thể hiện trong cuộc (theo ghi chú ẩn của AI, ảnh giấy tờ đã gửi). */
 		private final java.util.Set<String> shownSigns = new java.util.LinkedHashSet<>();
+		private final java.util.Map<String, Integer> signAt = new java.util.LinkedHashMap<>();
 		private final Set<String> unlockedActions = new LinkedHashSet<>();
 		private final Set<String> doneActions = new LinkedHashSet<>();
 		private final Map<String, Evidence> evidence = new LinkedHashMap<>();
@@ -544,6 +635,58 @@ public class GameSession {
 			this.status = status;
 		}
 
+		/** Câu trả lời trễ cho câu hỏi gửi lúc người gửi đang bận; hiện ra lúc minute (giờ trong ván). */
+		public record LateReply(int minute, List<String> texts, String intent) {
+		}
+
+		/** Giờ người gửi khép cuộc ("đang bận"); null là còn trò chuyện. Áp dụng như nhau cho người thật và kẻ lừa. */
+		private Integer closedAt;
+		private LateReply lateReply;
+
+		public Integer closedAt() {
+			return closedAt;
+		}
+
+		/** Người gửi đã khép cuộc: tin sau đó chỉ hiện "Đã xem", không gọi AI đóng vai. */
+		public boolean busy() {
+			return closedAt != null;
+		}
+
+		public void close(int minute) {
+			if (closedAt == null) {
+				closedAt = minute;
+			}
+		}
+
+		/** Người gửi nhắn lại vì một hậu quả: cuộc mở lại để người chơi trả lời. */
+		public void reopen(String roleNote) {
+			closedAt = null;
+			lateReply = null;
+			status = Status.OPEN;
+			if (roleNote != null) {
+				roleNotes.add(roleNote);
+			}
+		}
+
+		private final List<String> roleNotes = new ArrayList<>();
+
+		/** Hoàn cảnh thêm cho AI đóng vai (hậu quả gửi vào cuộc có sẵn). */
+		public List<String> roleNotes() {
+			return Collections.unmodifiableList(roleNotes);
+		}
+
+		public LateReply lateReply() {
+			return lateReply;
+		}
+
+		public void scheduleLateReply(LateReply reply) {
+			lateReply = reply;
+		}
+
+		public void clearLateReply() {
+			lateReply = null;
+		}
+
 		public List<Message> messages() {
 			return Collections.unmodifiableList(messages);
 		}
@@ -560,8 +703,15 @@ public class GameSession {
 			return java.util.Collections.unmodifiableMap(intents);
 		}
 
-		public void markSignShown(String sign) {
+		/** @param messageIndex vị trí tin đầu tiên thể hiện thủ đoạn này (để biên bản đánh dấu) */
+		public void markSignShown(String sign, int messageIndex) {
 			shownSigns.add(sign);
+			signAt.putIfAbsent(sign, messageIndex);
+		}
+
+		/** Thủ đoạn đã thể hiện, kèm vị trí tin đầu tiên thể hiện nó. */
+		public java.util.Map<String, Integer> signAt() {
+			return java.util.Collections.unmodifiableMap(signAt);
 		}
 
 		public java.util.Set<String> shownSigns() {

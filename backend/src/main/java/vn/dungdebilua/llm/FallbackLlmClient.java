@@ -1,9 +1,14 @@
 package vn.dungdebilua.llm;
 
+import java.util.function.Function;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Gọi nhà cung cấp chính; nếu lỗi hoặc quá hạn mức thì chuyển sang nhà cung cấp dự phòng và ghi log. */
+/**
+ * Gọi nhà cung cấp chính; lỗi, quá hạn (llm.timeout-seconds) hoặc quá hạn mức thì chuyển sang nhà cung cấp dự phòng
+ * và ghi log (không ghi khóa API). Cả hai đều lỗi thì ném LlmException để nơi gọi dùng câu dự phòng.
+ */
 public class FallbackLlmClient implements LlmClient {
 
 	private static final Logger log = LoggerFactory.getLogger(FallbackLlmClient.class);
@@ -28,9 +33,18 @@ public class FallbackLlmClient implements LlmClient {
 
 	@Override
 	public String complete(LlmRequest request) {
+		return call(client -> client.complete(request));
+	}
+
+	@Override
+	public String stream(LlmRequest request, java.util.function.Consumer<String> onText) {
+		return call(client -> client.stream(request, onText));
+	}
+
+	private String call(Function<LlmClient, String> call) {
 		if (primary.isConfigured()) {
 			try {
-				return primary.complete(request);
+				return call.apply(primary);
 			}
 			catch (LlmException e) {
 				if (!secondary.isConfigured()) {
@@ -47,6 +61,6 @@ public class FallbackLlmClient implements LlmClient {
 		else {
 			log.warn("LLM {} chưa cấu hình, dùng {}", primary.name(), secondary.name());
 		}
-		return secondary.complete(request);
+		return call.apply(secondary);
 	}
 }

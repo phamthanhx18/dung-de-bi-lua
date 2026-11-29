@@ -32,15 +32,18 @@ class TeaseRulesTest {
 	}
 
 	@Test
-	void everyTitleHasFourValidFallbacksAndASeriousLine() throws Exception {
-		TeaseRules real = new TeaseRules(25, "ngu,đần", "vietcombank,momo");
+	void everyTitleHasThreeValidFallbacksAToneAndASeriousLine() throws Exception {
+		TeaseRules real = new TeaseRules(40, "ngu,đần", "vietcombank,momo");
 		TitleTexts texts = new TitleTexts(real);
 		for (Title title : Title.values()) {
 			assertThat(texts.fallbacks(title)).hasSize(TitleTexts.FALLBACK_COUNT);
 			assertThat(texts.seriousLine(title)).isNotBlank();
+			assertThat(texts.tone(title)).isNotBlank();
 		}
+		// Ở ẩn cả ngày: câu dự phòng nào cũng nêu việc đã bỏ lỡ.
+		assertThat(texts.fallbacks(Title.HERMIT)).allSatisfy(line -> assertThat(line).contains(TitleTexts.MISSED_TASKS));
 		// Nạn nhân và Suýt dính: không phải lỗi của bạn, gọi ngân hàng khóa giao dịch, trình báo.
-		for (Title title : List.of(Title.VICTIM, Title.CLOSE_CALL)) {
+		for (Title title : List.of(Title.SCAMMED, Title.CLOSE_CALL)) {
 			assertThat(texts.seriousLine(title)).contains("không phải lỗi của bạn").contains("khóa giao dịch")
 					.contains("trình báo");
 		}

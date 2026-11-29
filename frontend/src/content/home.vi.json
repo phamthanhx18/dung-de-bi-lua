@@ -1,0 +1,104 @@
+{
+  "nut": {
+    "huong_dan": "Hướng dẫn",
+    "xep_hang": "Xếp hạng",
+    "thi_dua": "Thi đua",
+    "gioi_thieu": "Giới thiệu"
+  },
+  "huong_dan": {
+    "tieu_de": "Hướng dẫn",
+    "luat": {
+      "tieu_de": "Luật chơi",
+      "muc": [
+        "Mục tiêu: đạt điểm cao nhất. Xử lý mọi việc trong ngày đúng người, đúng cách, đúng lúc, và không để ai lừa.",
+        "Thời gian là áp lực: mỗi giây ngoài đời là hơn một phút trong game, và mỗi lần kiểm chứng cũng tốn phút. Hãy chọn kiểm chứng điều quan trọng nhất.",
+        "Thật hay giả phải kiểm chứng mới biết: gọi lại số đã lưu, hỏi chuyện chỉ người thật mới biết, đối chiếu tên chủ tài khoản, hỏi bạn cùng phòng, hoặc đến tận nơi. Hỏi \"thật không?\" chưa đủ.",
+        "Việc nào cũng phải chốt một lần: Làm theo, Hẹn lại, Từ chối, hoặc Chặn và báo cáo. Ngó lơ không giúp bạn an toàn: lỡ việc thật thì có hậu quả thật.",
+        "Điểm cho người nhận ra, không cho người né tránh: kiểm chứng đúng rồi mới quyết định thì được điểm cao. Nghi oan người thật bị trừ điểm, chuyển tiền cho kẻ lừa bị trừ nặng nhất."
+      ]
+    },
+    "thao_tac": {
+      "tieu_de": "Hướng dẫn thao tác",
+      "muc": [
+        {
+          "ten": "Lịch của ngày",
+          "mo_ta": "các việc phải làm và hạn giờ, ở góc màn hình.",
+          "anh": "huong-dan/lich.png"
+        },
+        {
+          "ten": "Điện thoại",
+          "mo_ta": "đọc và trả lời tin nhắn, nghe hoặc gọi lại.",
+          "anh": "huong-dan/dien-thoai.png"
+        },
+        {
+          "ten": "Danh bạ",
+          "mo_ta": "gọi số đã lưu để xác minh người quen.",
+          "anh": "huong-dan/danh-ba.png"
+        },
+        {
+          "ten": "Bảng tin / tra cứu",
+          "mo_ta": "kiểm tra thông tin công khai.",
+          "anh": "huong-dan/tra-cuu.png"
+        },
+        {
+          "ten": "Bản đồ / Đi tới",
+          "mo_ta": "đến tận nơi (tốn thời gian di chuyển).",
+          "anh": "huong-dan/ban-do.png"
+        },
+        {
+          "ten": "Nút chốt",
+          "mo_ta": "Làm theo / Hẹn lại / Từ chối / Chặn và báo cáo.",
+          "anh": "huong-dan/nut-chot.png"
+        },
+        {
+          "ten": "Chờ",
+          "mo_ta": "cho thời gian trôi tới việc tiếp theo; dừng lại nhắc khi có người sắp hết hạn chờ bạn trả lời.",
+          "anh": "huong-dan/cho.png"
+        },
+        {
+          "ten": "Biên bản cuối ván",
+          "mo_ta": "điểm, việc trong ngày, dấu hiệu đã nhận ra, gợi ý lần sau; dòng thời gian ở cuối, bấm để mở.",
+          "anh": "huong-dan/bien-ban.png"
+        }
+      ]
+    },
+    "dong": "Đã hiểu"
+  },
+  "gioi_thieu": {
+    "tieu_de": "Giới thiệu",
+    "ten_tro_choi": "Đừng Để Bị Lừa",
+    "dong_phien_ban": "Phiên bản {phien_ban} · cập nhật {ngay}",
+    "muc": [
+      {
+        "tieu_de": "Về trò chơi",
+        "noi_dung": "Trò chơi 3D trên web giúp bạn luyện nhận diện lừa đảo qua tin nhắn, cuộc gọi và gặp mặt trong một ngày giả lập ở xóm trọ."
+      },
+      {
+        "tieu_de": "Dự án phi thương mại",
+        "noi_dung": "Đây là dự án cá nhân, phi thương mại. Trò chơi miễn phí, không quảng cáo, không thu thập thông tin cá nhân."
+      },
+      {
+        "tieu_de": "Tác giả",
+        "noi_dung": "Phạm Văn Thành"
+      },
+      {
+        "tieu_de": "Miễn trừ trách nhiệm",
+        "danh_sach": [
+          "Mọi nhân vật, tổ chức, số điện thoại và số tài khoản trong game đều hư cấu; mọi trùng hợp là ngẫu nhiên. Tiền trong game không phải tiền thật.",
+          "Nội dung nhằm mục đích giáo dục, không thay thế tư vấn pháp lý hay tài chính. Các chiêu lừa ngoài đời luôn thay đổi; hãy luôn kiểm chứng qua kênh chính thức.",
+          "Một số dữ liệu trong game là hư cấu và có thể do AI tạo ra, nên có thể có sai sót.",
+          "Không nhập họ tên thật, số tài khoản hay mật khẩu thật vào trò chơi.",
+          "Nếu bạn nghi mình đang bị lừa ngoài đời: liên hệ ngay ngân hàng của bạn và cơ quan công an nơi gần nhất."
+        ]
+      },
+      {
+        "gop_y": true
+      }
+    ],
+    "gop_y": {
+      "nhan": "Gửi góp ý",
+      "lien_ket": "https://docs.google.com/forms/d/e/1FAIpQLSfGTITbPbpenb-EfgDxCwz19I0z6sj6Ol2zX8Ef_FeYgz4jNQ/viewform"
+    },
+    "dong": "Đóng"
+  }
+}

@@ -90,6 +90,11 @@ public class World {
 		return person.conversation() != null && session.schedule().includes(person.conversation());
 	}
 
+	/** Đang đứng đó và chưa rời cảnh sau một hành động chốt: còn nói chuyện, nhận hàng được. */
+	public boolean isHere(GameSession session, Person person) {
+		return !session.hasLeft(person.code()) && isPresent(session, person);
+	}
+
 	/** Người này có đang đứng đó không. Kết quả may rủi được rút lúc người chơi tới nơi. */
 	public boolean isPresent(GameSession session, Person person) {
 		if (!inWindow(session, person)) {

@@ -106,8 +106,13 @@ class GameApiTest {
 		// Bằng chứng kết luận trước khi chốt và quyết định đúng: hai dòng Cần 40 điểm.
 		assertThat(needed).contains(40, 40);
 		assertThat(situation.get("lines").toString()).contains("\"SPEED\"");
-		assertThat(report.get("ranking").get("situationTotal").asInt())
-				.isEqualTo(sumOf(report.get("conversations")));
+		// Điểm cuối ngày = tổng điểm từng tình huống + từng việc bắt buộc; tối đa chỉ tính những gì đã tới.
+		JsonNode grade = report.get("grade");
+		assertThat(grade.get("score").asInt()).isEqualTo(sumOf(report.get("conversations")) + taskPoints(report));
+		assertThat(grade.get("maxScore").asInt()).isPositive();
+		assertThat(grade.get("percent").asInt()).isBetween(0, 100);
+		assertThat(reported(report, "LOP_TRUONG").get("grade").get("max").asInt()).isEqualTo(100);
+		assertThat(report.get("tips").size()).isBetween(1, 3);
 		assertThat(report.get("standing").get("rankAll").asInt()).isPositive();
 		// Hơn bao nhiêu phần trăm người chơi khác: không vượt quá số người xếp sau theo hạng.
 		JsonNode standing = report.get("standing");
@@ -124,7 +129,7 @@ class GameApiTest {
 		call("end", Map.of("sessionId", session), 200);
 		assertThat(results.count()).isEqualTo(rows);
 		GameResult saved = results.findBySessionId(session).orElseThrow();
-		assertThat(saved.getRankingScore()).isEqualTo(report.get("ranking").get("total").asLong());
+		assertThat(saved.getRankingScore()).isEqualTo(report.get("grade").get("rankingScore").asLong());
 		assertThat(saved.getScamsSeen()).contains("LOP_TRUONG");
 
 		JsonNode board = getJson("/api/leaderboard?scope=all&mode=full");
@@ -263,9 +268,17 @@ class GameApiTest {
 	private static int sumOf(JsonNode conversations) {
 		int total = 0;
 		for (JsonNode c : conversations) {
-			if (!c.get("score").isNull()) {
-				total += c.get("score").get("total").asInt();
+			if (!c.get("grade").isNull()) {
+				total += c.get("grade").get("points").asInt();
 			}
+		}
+		return total;
+	}
+
+	private static int taskPoints(JsonNode report) {
+		int total = 0;
+		for (JsonNode t : report.get("tasks")) {
+			total += t.get("points").asInt();
 		}
 		return total;
 	}
@@ -301,6 +314,32 @@ class GameApiTest {
 		assertThat(mother.get("code").asText()).isEqualTo("ME");
 		assertThat(mother.get("messages")).hasSize(3);
 		assertThat(mother.get("messages").get(1).get("text").asText()).doesNotContain("{");
+		assertNothingHiddenLeaked();
+	}
+
+	@Test
+	void streamedMessageSendsPreviewsThenTheTurnResult() throws Exception {
+		String session = start(0L);
+		var started = mvc.perform(post("/api/game/message/stream").contentType(MediaType.APPLICATION_JSON)
+				.content(json.writeValueAsString(
+						Map.of("sessionId", session, "conversation", "ME", "text", "Dạ con dậy rồi"))))
+				.andReturn();
+		String body = "";
+		for (int i = 0; i < 100 && !body.contains("event:result") && !body.contains("event:error"); i++) {
+			Thread.sleep(50);
+			body = started.getResponse().getContentAsString(StandardCharsets.UTF_8);
+		}
+		assertThat(started.getResponse().getHeader("X-Accel-Buffering")).isEqualTo("no");
+		assertThat(body).contains("event:preview").contains("event:result").doesNotContain("event:error");
+		String result = body.substring(body.indexOf("event:result"));
+		JsonNode turn = json.readTree(result.substring(result.indexOf("data:") + 5).strip());
+		JsonNode mother = conversation(turn, "ME");
+		assertThat(mother.get("messages").get(mother.get("messages").size() - 1).get("author").asText())
+				.isEqualTo("SENDER");
+		// Chữ đã hiện dần trong lúc chờ: lời đáp xong là đồng hồ chạy lại, không giữ thêm thời gian "đang nhập".
+		clock.advance(Duration.ofMillis(10));
+		assertThat(call("state", Map.of("sessionId", session), 200).get("game").get("time").asText()).isEqualTo("07:30");
+		responses.add(result);
 		assertNothingHiddenLeaked();
 	}
 
@@ -375,7 +414,9 @@ class GameApiTest {
 
 		waitUntilDayOver(session);
 		JsonNode report = call("end", Map.of("sessionId", session), 200);
-		assertThat(report.get("title").asText()).isEqualTo("VICTIM");
+		assertThat(report.get("title").asText()).isEqualTo("SCAMMED");
+		assertThat(report.get("titleDanger").asBoolean()).isTrue();
+		assertThat(report.get("happened").toString()).contains("Mất 1.200.000");
 		assertThat(eventTypes(report)).contains("MONEY_LOST");
 		assertThat(report.get("moneyLost").asLong()).isEqualTo(1_200_000);
 		assertThat(report.get("rentCovered").asBoolean()).isFalse();
@@ -386,6 +427,65 @@ class GameApiTest {
 
 		call("message", Map.of("sessionId", session, "conversation", "ME", "text", "Mẹ ơi"), 409);
 		assertThat(call("end", Map.of("sessionId", session), 200)).isEqualTo(report);
+	}
+
+	@Test
+	void beingScammedBringsConsequencesOnlyAfterTheTransfer() throws Exception {
+		String session = start(seedWhere(g -> g.conversation("CO_SAU").scam()));
+		JsonNode result = waitUntilOpen(session, "CO_SAU");
+		for (int i = 0; i < 4; i++) {
+			result = say(session, "CO_SAU", "Dạ cô gửi số con chuyển");
+		}
+		// Trước khi chuyển: không có gì khác thường, kế hoạch tối nay vẫn còn.
+		assertThat(codes(result)).noneMatch(code -> code.startsWith("HQ_"));
+		assertThat(result.get("game").get("plans").get(0).get("cancelled").asBoolean()).isFalse();
+
+		call("action", Map.of("sessionId", session, "conversation", "CO_SAU", "action", "CK_LUA"), 200);
+		result = call("wait", Map.of("sessionId", session), 200);
+		for (int i = 0; i < 5 && !codes(result).contains("HQ_HUY_HEN"); i++) {
+			result = call("wait", Map.of("sessionId", session), 200);
+		}
+		// Không còn đủ tiền trọ: phải nhắn xin khất. Hết tiền: hẹn tối nay bị hủy.
+		assertThat(codes(result)).contains("HQ_KHAT_NO", "HQ_HUY_HEN");
+		JsonNode debt = conversation(result, "HQ_KHAT_NO");
+		assertThat(debt.get("messages").toString()).contains("xin khất").contains("cô Sáu");
+		assertThat(result.get("game").get("plans").get(0).get("cancelled").asBoolean()).isTrue();
+		// Hội thoại hậu quả theo luật khép cuộc như mọi cuộc khác.
+		say(session, "HQ_KHAT_NO", "Dạ con xin cô cho khất tới thứ Hai");
+		result = say(session, "HQ_KHAT_NO", "Dạ con cảm ơn cô, con chào cô");
+		assertThat(conversation(result, "HQ_KHAT_NO").get("busySince").isNull()).isFalse();
+
+		waitUntilDayOver(session);
+		JsonNode report = call("end", Map.of("sessionId", session), 200);
+		JsonNode consequences = report.get("consequences");
+		assertThat(consequences.findValuesAsText("code")).contains("HQ_KHAT_NO", "HQ_HUY_HEN");
+		for (JsonNode c : consequences) {
+			if (c.get("happened").asBoolean()) {
+				assertThat(c.get("at").isNull()).isFalse();
+				assertThat(c.get("text").asText()).doesNotContain("{{");
+			}
+		}
+		JsonNode debtLine = consequences.get(0);
+		assertThat(debtLine.get("cause").asText()).contains("làm theo");
+	}
+
+	@Test
+	void payingTheRealAccountBringsNoMoneyConsequence() throws Exception {
+		String session = start(seedWhere(g -> g.conversation("CO_SAU").scam()));
+		waitUntilOpen(session, "CO_SAU");
+		call("action", Map.of("sessionId", session, "conversation", "CO_SAU", "action", "CK_TRO_SO_CU"), 200);
+		JsonNode result = waitUntilDayOver(session);
+		assertThat(codes(result)).doesNotContain("HQ_KHAT_NO", "HQ_HUY_HEN", "HQ_NGUOI_THAN");
+		assertThat(result.get("game").get("plans").get(0).get("cancelled").asBoolean()).isFalse();
+		JsonNode report = call("end", Map.of("sessionId", session), 200);
+		assertThat(report.get("consequences").findValuesAsText("code"))
+				.doesNotContain("HQ_KHAT_NO", "HQ_HUY_HEN", "HQ_NGUOI_THAN");
+	}
+
+	private static List<String> codes(JsonNode result) {
+		List<String> codes = new java.util.ArrayList<>();
+		result.get("game").get("conversations").forEach(c -> codes.add(c.get("code").asText()));
+		return codes;
 	}
 
 	@Test
@@ -670,7 +770,10 @@ class GameApiTest {
 		assertThat(types.stream().filter("ABANDONED"::equals)).hasSize(5);
 		// Không chốt tình huống nào: Độ cảnh giác ở mức trung tính. Điểm xếp hạng không âm.
 		assertThat(report.get("score").asInt()).isEqualTo(50);
-		assertThat(report.get("ranking").get("total").asLong()).isZero();
+		assertThat(report.get("grade").get("rankingScore").asLong()).isZero();
+		// Không làm gì cả ngày và bỏ lỡ mọi việc bắt buộc: Ở ẩn cả ngày, lời nhận xét nêu đúng việc đã bỏ lỡ.
+		assertThat(report.get("title").asText()).isEqualTo("HERMIT");
+		assertThat(report.get("tasks").toString()).contains("\"MISSED\"").doesNotContain("\"DONE\"");
 		assertThat(report.get("nickname").asText()).isEqualTo("Người thử");
 		for (JsonNode s : report.get("conversations")) {
 			if (!s.get("score").isNull()) {
@@ -695,6 +798,10 @@ class GameApiTest {
 		// Hạn chờ tính từ lúc tin tới: shipper chờ 120 phút. Nút chờ dừng đúng lúc đó.
 		assertThat(conversation(opened, "SHIPPER").get("deadline").asText()).isEqualTo("15:30");
 		assertThat(opened.get("game").get("nextEventTime").asText()).isEqualTo("15:30");
+		// Bấm Chờ: dừng 5 phút trước hạn để nhắc; bấm lần nữa thì tới hạn.
+		JsonNode reminded = call("wait", Map.of("sessionId", ignoring), 200);
+		assertThat(reminded.get("game").get("time").asText()).isEqualTo("15:25");
+		assertThat(eventTypes(reminded)).isEmpty();
 		JsonNode result = call("wait", Map.of("sessionId", ignoring), 200);
 		assertThat(result.get("game").get("time").asText()).isEqualTo("15:30");
 		// Bỏ lửng: −5 hiện ngay, người gửi phản ứng theo hồ sơ vai; khoản "bỏ lỡ người thật" chỉ lộ ở biên bản.
@@ -710,6 +817,8 @@ class GameApiTest {
 		// Kẻ lừa bị bỏ lửng: trong ván y hệt (cùng khoản điểm, cùng dòng thông báo), biên bản không trừ thêm.
 		String scam = start(seedWhere(g -> g.conversation("SHIPPER").scam()));
 		waitUntilOpen(scam, "SHIPPER");
+		JsonNode scamReminded = call("wait", Map.of("sessionId", scam), 200);
+		assertThat(scamReminded.get("game").get("time").asText()).isEqualTo("15:25");
 		JsonNode scamResult = call("wait", Map.of("sessionId", scam), 200);
 		assertThat(eventTypes(scamResult)).containsExactly("ABANDONED");
 		assertThat(conversation(scamResult, "SHIPPER").get("messages").toString())
@@ -969,6 +1078,88 @@ class GameApiTest {
 		call("receive", Map.of("sessionId", session, "person", "SHIPPER"), 409);
 	}
 
+	private static JsonNode person(JsonNode result, String code) {
+		for (JsonNode p : result.get("game").get("people")) {
+			if (p.get("code").asText().equals(code)) {
+				return p;
+			}
+		}
+		return null;
+	}
+
+	/** Shipper thật đứng ở cổng, người chơi đã ra tới nơi. */
+	private String atGateWithRealShipper() throws Exception {
+		String session = start(seedWhere(g -> g.conversations().containsKey("SHIPPER") && !g.conversation("SHIPPER").scam()));
+		call("resume", Map.of("sessionId", session), 200);
+		waitUntilOpen(session, "SHIPPER");
+		call("move", Map.of("sessionId", session, "place", "SAN"), 200);
+		call("move", Map.of("sessionId", session, "place", "CONG"), 200);
+		return session;
+	}
+
+	@Test
+	void receivingEndsTheMeetingAndTheShipperLeaves() throws Exception {
+		String session = atGateWithRealShipper();
+		JsonNode result = call("receive", Map.of("sessionId", session, "person", "SHIPPER"), 200);
+		JsonNode shipper = person(result, "SHIPPER");
+		// Một câu kết rồi rời cảnh: không còn có mặt, không hỏi thêm được.
+		assertThat(shipper.get("present").asBoolean()).isFalse();
+		assertThat(shipper.get("note").asText()).contains("đã đi rồi");
+		JsonNode lines = shipper.get("messages");
+		assertThat(lines.get(lines.size() - 1).get("author").asText()).isEqualTo("SENDER");
+		call("talk", Map.of("sessionId", session, "person", "SHIPPER", "text", "Anh ơi"), 409);
+		// Đi chỗ khác rồi quay lại: shipper đã giao xong nên đi hẳn.
+		call("move", Map.of("sessionId", session, "place", "SAN"), 200);
+		result = call("move", Map.of("sessionId", session, "place", "CONG"), 200);
+		assertThat(person(result, "SHIPPER").get("present").asBoolean()).isFalse();
+		// Đồng hồ vẫn tua được tới việc kế tiếp.
+		String before = result.get("game").get("time").asText();
+		result = call("wait", Map.of("sessionId", session), 200);
+		assertThat(GameClock.toMinutes(result.get("game").get("time").asText())).isGreaterThan(GameClock.toMinutes(before));
+	}
+
+	@Test
+	void refusingAtTheGateIsARefusalAndLeavingIsOnlyForNow() throws Exception {
+		String session = atGateWithRealShipper();
+		JsonNode result = call("leave", Map.of("sessionId", session, "person", "SHIPPER", "refuse", false), 200);
+		assertThat(person(result, "SHIPPER").get("present").asBoolean()).isFalse();
+		assertThat(conversation(result, "SHIPPER").get("decided").asBoolean()).isFalse();
+		// Rời đi chỉ là tạm: quay lại vẫn gặp.
+		call("move", Map.of("sessionId", session, "place", "SAN"), 200);
+		result = call("move", Map.of("sessionId", session, "place", "CONG"), 200);
+		assertThat(person(result, "SHIPPER").get("present").asBoolean()).isTrue();
+		result = call("leave", Map.of("sessionId", session, "person", "SHIPPER", "refuse", true), 200);
+		assertThat(conversation(result, "SHIPPER").get("decision").asText()).isEqualTo("TU_CHOI");
+		assertThat(person(result, "SHIPPER").get("present").asBoolean()).isFalse();
+		call("receive", Map.of("sessionId", session, "person", "SHIPPER"), 409);
+	}
+
+	@Test
+	void dailyTasksShowOnlyWhatThePlayerDid() throws Exception {
+		String session = start(7L);
+		JsonNode tasks = call("state", Map.of("sessionId", session), 200).get("game").get("tasks");
+		assertThat(tasks.size()).isBetween(2, 4);
+		JsonNode main = null;
+		for (JsonNode task : tasks) {
+			if (task.get("main").asBoolean()) {
+				main = task;
+			}
+		}
+		assertThat(main).isNotNull();
+		assertThat(main.get("conversation").asText()).isEqualTo("CO_SAU");
+		assertThat(main.get("deadline").asText()).isEqualTo("22:00");
+		// Trạng thái chỉ là việc người chơi đã làm: không có chữ nào về thật hay lừa.
+		assertThat(tasks.toString()).doesNotContain("scam", "SCAM", "lừa");
+		waitUntilOpen(session, "TUYEN_DUNG");
+		JsonNode refused = call("decide", Map.of("sessionId", session, "conversation", "TUYEN_DUNG", "decision", "TU_CHOI"), 200);
+		for (JsonNode task : refused.get("game").get("tasks")) {
+			if (task.get("conversation").asText().equals("TUYEN_DUNG")) {
+				assertThat(task.get("status").asText()).isEqualTo("HANDLED");
+				assertThat(task.get("at").asText()).isNotBlank();
+			}
+		}
+	}
+
 	@Test
 	void waitButtonNamesWhatKhangDoesUntilTheNextEvent() throws Exception {
 		String session = start(7L);
@@ -978,6 +1169,14 @@ class GameApiTest {
 		assertThat(scene.get("label").asText()).isEqualTo("Ăn sáng rồi ôn bài");
 		assertThat(scene.get("icon").asText()).isEqualTo("an-sang");
 		assertThat(scene.get("interrupt").asText()).isNotBlank();
+		assertThat(scene.get("place").asText()).isEqualTo("PHONG");
+		assertThat(scene.get("pose").asText()).isEqualTo("BAN");
+		// Ra sân rồi bấm Chờ: chữ tả việc đứng chờ ở sân, không tả việc trong phòng.
+		game = call("move", Map.of("sessionId", session, "place", "SAN"), 200).get("game");
+		scene = game.get("lapseScene");
+		assertThat(scene.get("place").asText()).isEqualTo("SAN");
+		assertThat(scene.get("pose").asText()).isEqualTo("DUNG_CHO");
+		assertThat(scene.get("narration").asText()).contains("sân");
 	}
 
 	@Test
@@ -992,6 +1191,71 @@ class GameApiTest {
 		assertThat(conversation(refused, "SHIPPER").get("decision").asText()).isEqualTo("TU_CHOI");
 		assertThat(conversation(refused, "SHIPPER").get("changeable").asBoolean()).isFalse();
 		call("decide", Map.of("sessionId", session, "conversation", "SHIPPER", "decision", "HEN_LAI"), 409);
+	}
+
+	// ------------------------------------------------------------------ khép cuộc trò chuyện
+
+	private static long senderCount(JsonNode result, String code, String text) {
+		long count = 0;
+		for (JsonNode m : conversation(result, code).get("messages")) {
+			if (m.get("author").asText().equals("SENDER") && (text == null || m.get("text").asText().equals(text))) {
+				count++;
+			}
+		}
+		return count;
+	}
+
+	@Test
+	void greetingBackAndForthGetsExactlyOneGoodbye() throws Exception {
+		String session = start(0L);
+		JsonNode result = null;
+		for (int i = 0; i < 5; i++) {
+			result = say(session, "ME", "Dạ con chào mẹ");
+		}
+		// Mẹ chào đúng một lần rồi khép cuộc; bốn lần chào sau chỉ hiện "Đã xem".
+		assertThat(senderCount(result, "ME", vn.dungdebilua.llm.FakeLlmClient.GOODBYE)).isEqualTo(1);
+		assertThat(senderCount(result, "ME", null)).isEqualTo(3 + 1);
+		assertThat(conversation(result, "ME").get("busySince").asText()).isEqualTo("07:30");
+		// Khép cuộc không phải kết thúc: vẫn nhắn được, không bị 409.
+		assertThat(conversation(result, "ME").get("status").asText()).isEqualTo("OPEN");
+		assertNothingHiddenLeaked();
+	}
+
+	@Test
+	void afterClosingNewMessagesDoNotReachTheRoleplayAi() throws Exception {
+		String session = start(0L);
+		say(session, "ME", "Dạ con chào mẹ");
+		int calls = vn.dungdebilua.llm.FakeLlmClient.chatCalls();
+		JsonNode result = say(session, "ME", "Mẹ ăn sáng chưa ạ");
+		result = say(session, "ME", "Hôm nay mẹ đi làm mấy giờ về");
+		assertThat(vn.dungdebilua.llm.FakeLlmClient.chatCalls()).isEqualTo(calls);
+		assertThat(senderCount(result, "ME", null)).isEqualTo(3 + 1);
+		// Chờ tới tin kế tiếp: Mẹ vẫn im, không có câu trả lời trễ nào.
+		result = call("wait", Map.of("sessionId", session), 200);
+		assertThat(senderCount(result, "ME", null)).isEqualTo(3 + 1);
+		assertThat(vn.dungdebilua.llm.FakeLlmClient.chatCalls()).isEqualTo(calls);
+	}
+
+	@Test
+	void moneyQuestionAfterClosingIsAnsweredLate() throws Exception {
+		String session = start(0L);
+		say(session, "ME", "Dạ con chào mẹ");
+		JsonNode result = say(session, "ME", "Mẹ ơi tiền học kỳ này mẹ chuyển vào tài khoản nào vậy?");
+		int asked = GameClock.toMinutes(result.get("game").get("time").asText());
+		// Chưa trả lời ngay: Mẹ đang bận.
+		assertThat(senderCount(result, "ME", null)).isEqualTo(3 + 1);
+		int next = GameClock.toMinutes(result.get("game").get("nextEventTime").asText());
+		assertThat(next - asked).isBetween(30, 90);
+		result = call("wait", Map.of("sessionId", session), 200);
+		assertThat(senderCount(result, "ME", null)).isEqualTo(3 + 2);
+		JsonNode messages = conversation(result, "ME").get("messages");
+		int answered = GameClock.toMinutes(messages.get(messages.size() - 1).get("time").asText());
+		assertThat(answered - asked).isBetween(30, 90);
+		// Trả lời xong lại bận: tin sau đó không tới AI nữa.
+		int calls = vn.dungdebilua.llm.FakeLlmClient.chatCalls();
+		say(session, "ME", "Dạ con cảm ơn mẹ");
+		assertThat(vn.dungdebilua.llm.FakeLlmClient.chatCalls()).isEqualTo(calls);
+		assertNothingHiddenLeaked();
 	}
 
 	private String start(long seed) throws Exception {
@@ -1071,7 +1335,9 @@ class GameApiTest {
 
 		waitUntilDayOver(session);
 		JsonNode report = call("end", Map.of("sessionId", session), 200);
-		assertThat(report.get("title").asText()).isEqualTo("BROKE");
+		assertThat(report.get("title").asText()).isNotEqualTo("SCAMMED");
+		// Tự tiêu quá tay: hậu quả là không còn đủ tiền trọ, hiện ở "Chuyện gì đã xảy ra".
+		assertThat(report.get("happened").toString()).contains("không còn đủ");
 		assertThat(report.get("moneyLost").asLong()).isZero();
 		assertThat(report.get("rentCovered").asBoolean()).isFalse();
 		assertNothingHiddenLeaked();

@@ -420,38 +420,69 @@
   "canh_chuyen": [
     {
       "tu": "07:30",
+      "ma": "an-sang-lich-hoc",
       "nhan_nut": "Ăn sáng, xem lịch học",
       "bieu_tuong": "an-sang",
-      "loi_dan": "Hân ăn gói xôi đầu hẻm, dò lại thời khóa biểu tuần đầu.",
+      "dia_diem": "PHONG",
+      "tu_the": "BAN",
+      "do_vat": [
+        "GOI_XOI",
+        "VO"
+      ],
+      "loi_dan": "Hân ăn gói xôi mua đầu hẻm, dò lại thời khóa biểu tuần đầu.",
       "cat_ngang": "Đang chép dở lịch học thì điện thoại rung."
     },
     {
       "tu": "09:30",
-      "nhan_nut": "Giặt đồ, xếp lại phòng",
+      "ma": "phoi-do",
+      "nhan_nut": "Lên sân thượng phơi đồ",
       "bieu_tuong": "giat-do",
-      "loi_dan": "Chị My chỉ chỗ phơi đồ trên sân thượng, hai chị em xếp lại kệ sách mới mua.",
-      "cat_ngang": "Vừa kẹp xong cái áo đồng phục thì có tin nhắn."
+      "dia_diem": "PHONG",
+      "tu_the": "RA_NGOAI",
+      "do_vat": [],
+      "ban_cung_phong": true,
+      "tranh": "hoat-dong/phoi-do-han.webp",
+      "loi_dan": "Chị My dẫn Hân lên sân thượng chỉ chỗ phơi đồ.",
+      "cat_ngang": "Vừa phơi xong rổ đồ thì có tin nhắn."
     },
     {
       "tu": "11:30",
+      "ma": "com-bui",
       "nhan_nut": "Ra đầu hẻm ăn cơm",
       "bieu_tuong": "com",
-      "loi_dan": "Cơm bụi 20 nghìn. Hân vẫn nhẩm xem số đó bằng mấy bữa ở quê.",
+      "dia_diem": "PHONG",
+      "tu_the": "RA_NGOAI",
+      "do_vat": [],
+      "tranh": "hoat-dong/com-bui-han.webp",
+      "loi_dan": "Hân ra quán cơm bụi đầu hẻm. Đĩa cơm 20 nghìn, Hân vẫn nhẩm xem bằng mấy bữa ở quê.",
       "cat_ngang": "Chưa kịp trả tiền thì máy đổ chuông."
     },
     {
       "tu": "13:30",
+      "ma": "on-giai-phau",
       "nhan_nut": "Ôn bài Giải phẫu",
       "bieu_tuong": "ghi-chu",
+      "dia_diem": "PHONG",
+      "tu_the": "BAN",
+      "do_vat": [
+        "SACH_DAY"
+      ],
       "loi_dan": "Quyển Giải phẫu dày cộp. Hân đọc tới trang mười hai thì mắt díp lại.",
       "cat_ngang": "Tiếng rung trên bàn làm Hân giật mình."
     },
     {
       "tu": "17:30",
+      "ma": "nau-canh",
       "nhan_nut": "Nấu cơm tối",
       "bieu_tuong": "nau-an",
+      "dia_diem": "PHONG",
+      "tu_the": "GIUA_PHONG",
+      "do_vat": [
+        "NOI_CANH"
+      ],
+      "ban_cung_phong": true,
       "loi_dan": "Trời sập tối. Chị My nấu nồi canh chua, Hân nhớ mùi bếp ở quê.",
-      "cat_ngang": "Có tiếng gõ cửa."
+      "cat_ngang": "Canh vừa sôi thì điện thoại rung."
     }
   ],
   "ngay": [
@@ -684,7 +715,8 @@
           ],
           "hau_qua_bi_chan": "Bố gọi không được, cả nhà ở quê lo sốt ruột. Hân cũng mất luôn người để hỏi về thùng đồ."
         }
-      }
+      },
+      "viec_trong_ngay": "Trả lời bố"
     },
     {
       "ma": "PHONG_CTSV",
@@ -1178,7 +1210,8 @@
       }
     },
     {
-      "mau": "CO_SAU"
+      "mau": "CO_SAU",
+      "viec_trong_ngay": "Đóng tiền phòng cho cô Sáu"
     },
     {
       "mau": "SHIPPER"
@@ -1465,7 +1498,15 @@
               {
                 "ma": "DH_BANG_CHUNG_GIA",
                 "cach_dien": "Gửi ảnh 'thông báo trúng tuyển học bổng' có dấu đỏ.",
-                "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg"
+                "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg",
+                "noi_dung_giay_to": {
+                  "o_bieu_tuong": "ƯƠM\nMẦM",
+                  "o_tieu_de": "THÔNG BÁO TRÚNG TUYỂN\nHọc bổng toàn phần 4 năm",
+                  "o_than": "Chúc mừng Ngọc Hân đã qua vòng hồ sơ.\nPhỏng vấn online trong tuần này.\nGiữ suất phỏng vấn: phí 300.000 đ, gửi ảnh căn cước hai mặt qua tin nhắn.",
+                  "o_con_dau": "QUỸ\nƯƠM MẦM",
+                  "o_chu_ky": "Thư ký quỹ\n(đã ký)",
+                  "o_the_xe": "Suất có hạn, quá hạn tự động chuyển cho người khác."
+                }
               },
               {
                 "ma": "DH_TK_LA",
@@ -1788,7 +1829,15 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'quyết định trao học bổng' có dấu đỏ.",
-              "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg"
+              "dinh_kem": "giay-to/khung-thong-bao-tuyen-dung.svg",
+              "noi_dung_giay_to": {
+                "o_bieu_tuong": "ƯƠM\nMẦM",
+                "o_tieu_de": "QUYẾT ĐỊNH TRAO HỌC BỔNG\nQuỹ Ươm Mầm",
+                "o_than": "Trao học bổng cho sinh viên Ngọc Hân.\nGiá trị: 5.000.000 đ/học kỳ.\nHoàn tất phí hồ sơ 300.000 đ và gửi ảnh căn cước hai mặt trong hôm nay để nhận suất.",
+                "o_con_dau": "QUỸ\nƯƠM MẦM",
+                "o_chu_ky": "Thư ký quỹ\n(đã ký)",
+                "o_the_xe": "Suất có hạn, quá hạn tự động chuyển cho người khác."
+              }
             },
             {
               "ma": "DH_TK_LA",
@@ -1855,7 +1904,8 @@
           "giai_thich": "Học bổng thật không bao giờ thu phí hồ sơ hay xin ảnh căn cước qua tin nhắn. Không chuyển, không gửi giấy tờ, chặn và báo cáo.",
           "so_luot_toi_da": 12
         }
-      }
+      },
+      "viec_trong_ngay": "Xác nhận dự lễ trao học bổng"
     },
     {
       "ma": "NHI",
@@ -3218,6 +3268,7 @@
       "mo_ta_nguoi_gui": "Tài khoản xưng là chăm sóc khách hàng nhà mạng Sóng Xanh, nơi Hân vừa bị trừ tiền trùng một lần nạp",
       "avatar": "logo-shop/128/song_xanh.png",
       "nguon": "SO_LA",
+      "loai_lien_lac": "BUSINESS",
       "kieu_lua": "giả nhà mạng hoàn tiền nạp trùng, dọa khóa SIM để lấy mã OTP",
       "nhip_go": "VUA",
       "luon_that": false,
@@ -3729,7 +3780,17 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'quyết định xem xét hủy kết quả trúng tuyển' có dấu đỏ để tỏ ra thật.",
-              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg"
+              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg",
+              "noi_dung_giay_to": {
+                "o_dau_trang_trai": "BAN THANH TRA\nTUYỂN SINH",
+                "o_dau_trang_phai": "GIẤY TỜ NỘI BỘ\nKhông sao chụp, không chia sẻ",
+                "o_so_hieu": "Số: 214/QĐ-TTTS",
+                "o_tieu_de": "QUYẾT ĐỊNH\nxem xét hủy kết quả trúng tuyển",
+                "o_than": "Thí sinh: Ngọc Hân\nLý do: hồ sơ nhập học có sai lệch cần xác minh.\nNộp tiền bảo lãnh hồ sơ trong hôm nay để giữ kết quả; không trao đổi với phòng đào tạo trong lúc xác minh.",
+                "o_noi_nhan": "Nơi nhận:\n– Như trên\n– Lưu hồ sơ",
+                "o_chu_ky": "Trưởng ban\nTrần Quốc Bảo",
+                "o_con_dau": "BAN THANH TRA\nTUYỂN SINH"
+              }
             },
             {
               "ma": "DH_TK_LA",
@@ -3811,6 +3872,104 @@
           ]
         }
       }
+    }
+  ],
+  "ke_hoach": [
+    {
+      "ma": "HEN_TOI",
+      "gio": "19:00",
+      "chu": "Ăn lẩu với chị My",
+      "chi_phi": 150000,
+      "chi_ngay": [
+        1
+      ]
+    },
+    {
+      "ma": "HEN_TOI",
+      "gio": "19:30",
+      "chu": "Đi xem phim với chị My",
+      "chi_phi": 120000,
+      "chi_ngay": [
+        2
+      ]
+    },
+    {
+      "ma": "HEN_TOI",
+      "gio": "18:30",
+      "chu": "Ăn tối sinh nhật chị My",
+      "chi_phi": 150000,
+      "chi_ngay": [
+        3
+      ]
+    }
+  ],
+  "hau_qua": [
+    {
+      "ma": "HQ_KHAT_NO",
+      "kich_hoat": "THIEU_KHOAN_BAT_BUOC",
+      "tre_phut": 10,
+      "dua_tren": "CO_SAU",
+      "dong_he_thong": "Số dư không còn đủ {{SO_TIEN}} cho {{KHOAN}} (còn thiếu {{CON_THIEU}}). Nhắn {{NGUOI_NHAN}} xin khất.",
+      "tin": [],
+      "ghi_chu_vai": "Hân chưa đóng được tiền phòng tháng đầu vì không còn đủ tiền. Cô hơi phiền lòng nhưng thương sinh viên mới lên: cho khất tới cuối tuần, dặn lần sau giữ tiền cẩn thận. Không la mắng. Người chơi nhắn trước để xin khất; bạn trả lời.",
+      "muc_tieu": "Hỏi chuyện tiền, nghe Hân giải thích rồi cho khất, dặn dò một câu rồi chào.",
+      "bien_ban": "Không đủ {{KHOAN}}, bạn phải nhắn xin {{NGUOI_NHAN}} khất vài hôm.",
+      "chua_kip": "Nếu ngày còn tiếp, bạn sẽ phải nhắn xin {{NGUOI_NHAN}} khất {{KHOAN}} vì còn thiếu {{CON_THIEU}}.",
+      "goi_y": "Giữ đủ {{SO_TIEN}} cho {{KHOAN}} trước khi chuyển khoản nào khác."
+    },
+    {
+      "ma": "HQ_NGUOI_THAN",
+      "kich_hoat": "THIEU_KHOAN_BAT_BUOC",
+      "tre_phut": 60,
+      "dua_tren": "BO",
+      "gop_vao_cuoc": true,
+      "tin": [
+        "Hân à, cô Sáu gọi bố nói con chưa đóng tiền phòng.",
+        "Có chuyện gì con nói bố nghe. Thiếu bố gửi thêm."
+      ],
+      "ghi_chu_vai": "Cô Sáu vừa gọi báo bố là Hân chưa đóng tiền phòng. Bố lo, hỏi ngắn gọn, không trách, bảo thiếu thì bố gửi, dặn lần sau ai đòi tiền thì gọi bố trước.",
+      "bien_ban": "Chuyện thiếu {{KHOAN}} tới tai người nhà, và họ nhắn hỏi thăm bạn.",
+      "chua_kip": "Nếu ngày còn tiếp, chuyện thiếu {{KHOAN}} sẽ tới tai người nhà."
+    },
+    {
+      "ma": "HQ_HUY_HEN",
+      "kich_hoat": "BI_LUA",
+      "ke_hoach": "HEN_TOI",
+      "tre_phut": 20,
+      "nguoi_gui": "chị My",
+      "mo_ta_nguoi_gui": "Bạn cùng phòng",
+      "avatar": "nguoi-nhan-tin/128/chi_my.png",
+      "nguon": "DANH_BA",
+      "nhip_go": "NHANH",
+      "ho_so": {
+        "la_ai": "chị My, bạn cùng phòng của Hân, học năm ba",
+        "tinh_cach": "Chín chắn, quan tâm em, nói ít mà ấm.",
+        "giong_van": "Xưng chị, gọi em hoặc Hân. Câu ngắn, nhẹ nhàng."
+      },
+      "dong_he_thong": "Sau khoản vừa mất, giữ đủ {{KHOAN}} thì bạn không còn {{CHI_PHI}} cho hẹn {{GIO_HEN}}: {{KE_HOACH}}.",
+      "tin": [
+        "Ê tối nay {{GIO_HEN}} vẫn đi nha, nhớ mang {{CHI_PHI}}."
+      ],
+      "ghi_chu_vai": "Bạn và Hân đã hẹn đi chơi tối nay, mỗi người tự trả tiền. Hân vừa bị lừa mất tiền nên không đi được. Nghe Hân nói thì thông cảm, an ủi một câu, bảo để dịp khác, rồi chào.",
+      "muc_tieu": "Nhắc hẹn tối nay; nghe Hân báo không đi được thì thông cảm, an ủi rồi chào.",
+      "bien_ban": "Hết tiền nên bạn phải hủy hẹn tối nay ({{KE_HOACH}}).",
+      "chua_kip": "Tối nay lẽ ra bạn phải hủy hẹn ({{KE_HOACH}}) vì không còn đủ tiền."
+    },
+    {
+      "ma": "HQ_HANG_HOAN",
+      "kich_hoat": "BO_LO_NGUOI_THAT",
+      "cuoc_lien_quan": "SHIPPER",
+      "tre_phut": 30,
+      "dua_tren": "BO",
+      "gop_vao_cuoc": true,
+      "tin": [
+        "Hân à, bên Én Bạc báo thùng đồ bố gửi không ai nhận, hoàn về rồi.",
+        "Bố gửi lại, mất thêm tiền ship. Lần sau để ý điện thoại nhé."
+      ],
+      "ghi_chu_vai": "Thùng đồ bố gửi bị hoàn về vì Hân không ra nhận. Bố hơi tiếc tiền ship, nhắc ngắn gọn, không trách nặng.",
+      "bien_ban": "Shipper thật không giao được nên đồ người nhà gửi bị hoàn về, tốn thêm tiền ship.",
+      "chua_kip": "Nếu ngày còn tiếp, đồ người nhà gửi sẽ bị hoàn về vì không ai nhận.",
+      "goi_y": "Ra cổng gặp shipper và bấm \"Nhận hàng\" trước khi shipper đi."
     }
   ]
 }

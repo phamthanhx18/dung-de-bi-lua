@@ -1,6 +1,7 @@
 package vn.dungdebilua.api;
 
 import java.security.SecureRandom;
+import java.util.concurrent.ThreadLocalRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -32,6 +33,7 @@ import vn.dungdebilua.referee.RefereeService;
 import vn.dungdebilua.referee.Verdict;
 import vn.dungdebilua.referee.Verdict.PlayerMove;
 import vn.dungdebilua.roleplay.PromptDay;
+import vn.dungdebilua.roleplay.ReplySink;
 import vn.dungdebilua.roleplay.RoleplayService;
 import vn.dungdebilua.report.TeaseWriter;
 import vn.dungdebilua.scenario.DayScenario;
@@ -127,6 +129,9 @@ public class GameService {
 	private final TeaseWriter teaser;
 	private final boolean allowSeed;
 	private final int messagesPerMinute;
+	/** Người gửi đang bận mà được hỏi về tiền, tài khoản, người lạ thì trả lời trễ chừng này phút giờ trong ván. */
+	private final int lateReplyMin;
+	private final int lateReplyMax;
 	private final SecureRandom seedSource = new SecureRandom();
 
 	/** Mọi thứ cần biết về một cuộc trò chuyện trong một ván. */
@@ -148,8 +153,12 @@ public class GameService {
 			TeaseWriter teaser,
 			@Value("${game.allow-seed}") boolean allowSeed,
 			@Value("${ratelimit.session.messages-per-minute}") int messagesPerMinute,
-			@Value("${game.session.disconnect-seconds:10}") int disconnectSeconds) {
+			@Value("${game.session.disconnect-seconds:10}") int disconnectSeconds,
+			@Value("${game.chat.late-reply-min-minutes:30}") int lateReplyMin,
+			@Value("${game.chat.late-reply-max-minutes:90}") int lateReplyMax) {
 		this.disconnectSeconds = disconnectSeconds;
+		this.lateReplyMin = lateReplyMin;
+		this.lateReplyMax = Math.max(lateReplyMin, lateReplyMax);
 		this.scenarios = scenarios;
 		this.store = store;
 		this.roleplay = roleplay;
@@ -441,7 +450,15 @@ public class GameService {
 	 * (giao diện vẫn đồng bộ được) nhưng vẫn giữ khóa lượt và cho đồng hồ đứng yên.
 	 */
 	public TurnResult sendMessage(String sessionId, String conversationCode, String text) {
-		return chatTurn(sessionId, conversationCode, text, null);
+		return chatTurn(sessionId, conversationCode, text, null, ReplySink.NONE);
+	}
+
+	/**
+	 * Như sendMessage, và đưa dần lời đáp đang viết cho sink (trình duyệt hiện chữ dần). Đồng hồ trong ván đứng từ lúc
+	 * gửi tới khi lời đáp xong; trình duyệt đã thấy chữ hiện dần nên máy chủ không giữ thêm thời gian "đang nhập".
+	 */
+	public TurnResult sendMessageStreaming(String sessionId, String conversationCode, String text, ReplySink sink) {
+		return chatTurn(sessionId, conversationCode, text, null, sink);
 	}
 
 	/**
@@ -474,6 +491,11 @@ public class GameService {
 
 	/** Một lượt nhắn tin; forced khác null là nút quyết định (bỏ qua trọng tài). */
 	private TurnResult chatTurn(String sessionId, String conversationCode, String text, PlayerMove forced) {
+		return chatTurn(sessionId, conversationCode, text, forced, ReplySink.NONE);
+	}
+
+	private TurnResult chatTurn(String sessionId, String conversationCode, String text, PlayerMove forced,
+			ReplySink sink) {
 		GameSession session = requireSession(sessionId);
 		session.turnLock().lock();
 		try {
@@ -501,7 +523,7 @@ public class GameService {
 			}
 			boolean held = true;
 			try {
-				TurnResult result = messageTurn(session, ctx, message, forced);
+				TurnResult result = messageTurn(session, ctx, message, forced, sink);
 				held = false;
 				return result;
 			}
@@ -519,18 +541,158 @@ public class GameService {
 	}
 
 	/** Phần thân của một lượt nhắn tin; gọi khi đồng hồ đang đứng chờ AI. Tự nhả đồng hồ khi ghi kết quả. */
-	private TurnResult messageTurn(GameSession session, Context ctx, String message, PlayerMove forced) {
+	private TurnResult messageTurn(GameSession session, Context ctx, String message, PlayerMove forced,
+			ReplySink sink) {
 		ConversationState state = ctx.state();
-		// 1. Trọng tài phân loại tin của người chơi (không biết thật hay lừa). Bấm nút quyết định thì đã rõ nhóm.
-		Verdict verdict = forced != null
-				? new Verdict(forced, List.of(), false, Verdict.Expression.NEUTRAL, "")
-				: referee.judge(ctx.conversation().sender(), state.messages(), message);
+		if (state.busy()) {
+			return busyTurn(session, ctx, message, forced);
+		}
+		// 1–3. Trọng tài phân loại tin (không biết thật hay lừa), code quyết định diễn biến, AI đóng vai trả lời. Nếu
+		// được, AI đóng vai chạy song song với trọng tài theo phán đoán "hỏi thêm" (nhóm thường gặp nhất); trọng tài
+		// ra nhóm khác làm đổi tình huống của lượt thì bỏ bản đó và viết lại. LLM lỗi thì dùng câu mẫu trong kịch bản.
+		List<GameSession.Message> history = List.copyOf(state.messages());
+		ReplySink preview = sink == ReplySink.NONE ? sink : cardSafe(ctx, sink);
+		Verdict verdict;
+		TurnPlan plan;
+		RoleplayService.Reply reply;
+		if (forced != null) {
+			verdict = new Verdict(forced, List.of(), false, Verdict.Expression.NEUTRAL, "");
+			plan = plan(ctx, message, verdict);
+			reply = writeReply(session, ctx, history, message, plan, preview);
+		}
+		else if (speculativeReply) {
+			TurnPlan guess = plan(ctx, message, ASK_GUESS);
+			GatedSink gate = new GatedSink(preview);
+			String character = session.character();
+			java.util.concurrent.Future<RoleplayService.Reply> early = LLM_CALLS.submit(() -> {
+				scenarios.use(character);
+				return writeReply(session, ctx, history, message, guess, gate);
+			});
+			verdict = referee.judge(ctx.conversation().sender(), history, message);
+			plan = plan(ctx, message, verdict);
+			if (plan.sameReplyAs(guess)) {
+				gate.open();
+				reply = await(early);
+			}
+			else {
+				gate.close();
+				early.cancel(false);
+				reply = writeReply(session, ctx, history, message, plan, preview);
+			}
+		}
+		else {
+			verdict = referee.judge(ctx.conversation().sender(), history, message);
+			plan = plan(ctx, message, verdict);
+			reply = writeReply(session, ctx, history, message, plan, preview);
+		}
 		if (forced == null) {
 			session.log(new LogEntry(session.minute(), ctx.conversation().code(), LogKind.MESSAGE, verdict.kind().name(),
 					message, 0, false));
 		}
+		int turn = plan.turn();
+		boolean pushback = plan.pushback();
+		Action typedOtp = plan.typedOtp();
+		boolean goesSilent = plan.goesSilent();
+		List<Action> toOffer = plan.toOffer();
+		Action otpToRequest = plan.otpToRequest();
+		RoleSign attachment = plan.attachment();
+		boolean ends = plan.ends();
+		boolean accused = plan.accused();
+		boolean goalDone = plan.goalDone();
+		boolean farewell = plan.farewell();
+		List<String> replies = reply.bubbles();
+		// Máy chủ quyết định khép cuộc, không tin hẳn vào AI: AI báo đã chào xong (chỉ khi việc đã xong), người chơi
+		// chào sau khi việc đã xong, đã nhắn quá số lượt cho phép, bị lật tẩy, hoặc AI chỉ còn nhắc lại câu cũ.
+		boolean closeNow = !ends && (reply.repeated() || accused || farewell
+				|| (goalDone && (reply.endConversation() || turn >= ctx.conversation().playerTurnLimit())));
 
-		// 2. Code quyết định diễn biến của lượt này.
+		// 4. Ghi nhận: tin của người chơi, điểm, hậu quả, tin trả lời.
+		synchronized (session) {
+			session.clock().release(timeline.now());
+			int eventsBefore = session.scoreboard().events().size();
+			state.addMessage(Author.PLAYER, message, session.minute(), null);
+			state.incrementTurns();
+			if (pushback) {
+				state.incrementRefusals();
+			}
+			// Trọng tài xếp tin vào sáu nhóm; nhóm 3 đến 6 chốt tình huống (chỉ lần đầu).
+			if (verdict.leakedInfo()) {
+				session.addLeak(new GameSession.Leak(session.minute(), ctx.conversation().code(), message));
+			}
+			recordDecision(ctx, verdict);
+			timeline.advance(session, modes.rules().messageMinutes());
+			scoreMessage(ctx, verdict, pushback);
+			if (verdict.move() == PlayerMove.ASK || verdict.move() == PlayerMove.VERIFY) {
+				noteQuestionEvidence(ctx, replies);
+			}
+			if (typedOtp != null) {
+				execute(ctx, typedOtp);
+				state.decide(Decision.COMPLY, typedOtp.code(), session.minute(), rentSafe(session, 0));
+			}
+			int repliesFrom = state.messages().size();
+			List<String> shown = goesSilent ? replies : withoutCardDetails(ctx, replies);
+			for (int i = 0; i < shown.size(); i++) {
+				state.addMessage(Author.SENDER, shown.get(i), session.minute(),
+						i == 0 && attachment != null ? attachment.attachment() : null);
+			}
+			if (attachment != null) {
+				state.markAttachmentSent();
+				state.markSignShown(attachment.code(), repliesFrom);
+			}
+			// Ghi chú ẩn của kẻ lừa: chỉ để biên bản phát lại cuộc trò chuyện từ phía kẻ lừa.
+			if (ctx.scam() && !replies.isEmpty()) {
+				if (reply.intent() != null) {
+					state.addIntent(state.messages().size() - 1, reply.intent());
+				}
+				int lastReply = state.messages().size() - 1;
+				reply.signs().stream().filter(ctx.setup().signs()::contains)
+						.forEach(sign -> state.markSignShown(sign, lastReply));
+			}
+			if (!goesSilent) {
+				unlockActions(ctx, replies, toOffer);
+				if (otpToRequest != null) {
+					deliverOtp(ctx, otpToRequest);
+				}
+			}
+			if (ends) {
+				state.setStatus(Status.ENDED);
+			}
+			else if (closeNow) {
+				state.close(session.minute());
+			}
+			if (sink == ReplySink.NONE) {
+				timeline.holdWhileTyping(ctx.session(), ctx.conversation(), repliesFrom);
+			}
+			store.save(session);
+			return views.turn(session, eventsBefore, verdict);
+		}
+	}
+
+	/** Phán đoán trước khi trọng tài trả lời: tin thường gặp nhất là hỏi thêm. */
+	private static final Verdict ASK_GUESS = new Verdict(PlayerMove.ASK, List.of(), false, Verdict.Expression.NEUTRAL,
+			"");
+	/** Luồng ảo cho lời gọi AI đóng vai chạy song song với trọng tài. */
+	private static final java.util.concurrent.ExecutorService LLM_CALLS = java.util.concurrent.Executors
+			.newVirtualThreadPerTaskExecutor();
+
+	/** game.chat.speculative-reply: cho AI đóng vai chạy song song với trọng tài. */
+	@Value("${game.chat.speculative-reply:true}")
+	private boolean speculativeReply = true;
+
+	/** Diễn biến của một lượt do code quyết định từ phán quyết của trọng tài (chưa đổi gì trong ván). */
+	private record TurnPlan(int turn, boolean actAsReal, boolean pushback, Action typedOtp, boolean goesSilent,
+			List<Action> toOffer, Action otpToRequest, RoleSign attachment, boolean ends, boolean accused,
+			boolean goalDone, boolean farewell, List<String> situation, PromptDay day) {
+
+		/** Lời đáp viết theo kế hoạch kia dùng được cho kế hoạch này (cùng vai, cùng lời nhắc). */
+		boolean sameReplyAs(TurnPlan other) {
+			return turn == other.turn && actAsReal == other.actAsReal && situation.equals(other.situation);
+		}
+	}
+
+	private TurnPlan plan(Context ctx, String message, Verdict verdict) {
+		GameSession session = ctx.session();
+		ConversationState state = ctx.state();
 		int turn = state.turns() + 1;
 		boolean slow = session.plan().slowScams();
 		// Khung chat của người thật bị chiếm giữa chừng: tới lượt này người thật vẫn đang nhắn.
@@ -553,77 +715,185 @@ public class GameService {
 		Action otpToRequest = closing && !moneyTaken && !state.otpSent() ? pendingOtpAction(ctx) : null;
 		RoleSign attachment = scamMayAsk && turn >= ATTACHMENT_TURN && !state.attachmentSent()
 				? attachmentSign(ctx) : null;
-		boolean accusedRealPerson = !ctx.scam() && verdict.move() == PlayerMove.REPORT;
-		boolean ends = moneyTaken || accusedRealPerson || goesSilent || turn >= ctx.profile().maxTurns();
-
-		// 3. AI đóng vai trả lời. Nếu LLM lỗi thì ném ra ở đây, trước khi trạng thái ván bị thay đổi.
+		boolean ends = moneyTaken || goesSilent || turn >= ctx.profile().maxTurns();
+		// Bị lật tẩy (người chơi nói thẳng là lừa, hoặc tuyên bố chặn): người gửi đáp một câu rồi khép cuộc, không cãi
+		// mãi. Người thật bị nghi oan cũng thế, nên cách khép không lộ bản nào.
+		boolean accused = verdict.move() == PlayerMove.REPORT;
+		// Việc của cuộc đã xong (đã có quyết định; cuộc làm quen thì đã trả lời): người chơi chào thì người gửi chào
+		// đúng một câu rồi khép.
+		boolean goalDone = state.decided() || verdict.decided() || ctx.conversation().alwaysReal();
+		boolean farewell = goalDone && verdict.farewell();
 		PromptDay day;
 		synchronized (session) {
 			day = promptDay(ctx, actAsReal);
 		}
-		RoleplayService.Reply reply = roleplay.reply(session.setup(), ctx.conversation(), state.messages(), message,
-				turn, situation(ctx, verdict, moneyTaken, toOffer, otpToRequest, attachment, ends), day);
-		List<String> replies = reply.bubbles();
+		List<String> situation = situation(ctx, verdict, moneyTaken, toOffer, otpToRequest, attachment,
+				ends || accused, farewell);
+		return new TurnPlan(turn, actAsReal, pushback, typedOtp, goesSilent, toOffer, otpToRequest, attachment, ends,
+				accused, goalDone, farewell, situation, day);
+	}
 
-		// 4. Ghi nhận: tin của người chơi, điểm, hậu quả, tin trả lời.
+	private RoleplayService.Reply writeReply(GameSession session, Context ctx, List<GameSession.Message> history,
+			String message, TurnPlan plan, ReplySink sink) {
+		return roleplay.reply(session.setup(), ctx.conversation(), history, message, plan.turn(), plan.situation(),
+				plan.day(), plan.goesSilent() ? ReplySink.NONE : sink);
+	}
+
+	private static RoleplayService.Reply await(java.util.concurrent.Future<RoleplayService.Reply> future) {
+		try {
+			return future.get();
+		}
+		catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			throw new IllegalStateException("Lượt bị ngắt", e);
+		}
+		catch (java.util.concurrent.ExecutionException e) {
+			if (e.getCause() instanceof RuntimeException runtime) {
+				throw runtime;
+			}
+			throw new IllegalStateException(e.getCause());
+		}
+	}
+
+	/** Bản xem trước cũng bỏ số tài khoản AI tự gõ, như tin thật (số chỉ nằm trong thẻ chuyển khoản). */
+	private static ReplySink cardSafe(Context ctx, ReplySink sink) {
+		return new ReplySink() {
+
+			@Override
+			public void preview(List<String> bubbles) {
+				List<String> safe = withoutCardDetails(ctx, bubbles);
+				if (!safe.isEmpty()) {
+					sink.preview(safe);
+				}
+			}
+
+			@Override
+			public void reset() {
+				sink.reset();
+			}
+		};
+	}
+
+	/**
+	 * Cửa cho bản xem trước của lời đáp viết song song: chưa biết phán quyết thì giữ bản mới nhất; đúng phán đoán thì
+	 * mở và gửi tiếp; sai thì đóng, không gì của bản đó ra trình duyệt.
+	 */
+	private static final class GatedSink implements ReplySink {
+
+		private final ReplySink target;
+		private List<String> held;
+		private int state; // 0 chờ, 1 mở, 2 đóng
+
+		GatedSink(ReplySink target) {
+			this.target = target;
+		}
+
+		@Override
+		public synchronized void preview(List<String> bubbles) {
+			if (state == 0) {
+				held = bubbles;
+			}
+			else if (state == 1) {
+				target.preview(bubbles);
+			}
+		}
+
+		@Override
+		public synchronized void reset() {
+			if (state == 0) {
+				held = null;
+			}
+			else if (state == 1) {
+				target.reset();
+			}
+		}
+
+		synchronized void open() {
+			state = 1;
+			if (held != null) {
+				target.preview(held);
+				held = null;
+			}
+		}
+
+		synchronized void close() {
+			state = 2;
+			held = null;
+		}
+	}
+
+	/** Trọng tài xếp tin vào sáu nhóm; nhóm 3 đến 6 chốt tình huống. Gọi khi đang giữ synchronized (session). */
+	private void recordDecision(Context ctx, Verdict verdict) {
+		if (!verdict.decided()) {
+			return;
+		}
+		GameSession session = ctx.session();
+		var request = ctx.conversation().request();
+		long promised = verdict.move() == PlayerMove.COMPLY && request != null && request.amount() != null
+				&& request.type() != RequestType.NHAN_TIEN ? request.amount() : 0;
+		boolean changed = ctx.state().decide(verdict.move().decision(), null, session.minute(),
+				rentSafe(session, promised));
+		if (changed && verdict.move() == PlayerMove.COMPLY) {
+			receiveIncome(ctx);
+		}
+	}
+
+	/**
+	 * Người gửi đã khép cuộc ("đang bận"): tin của người chơi chỉ hiện "Đã xem", không gọi AI đóng vai. Ngoại lệ: trọng
+	 * tài thấy đây là câu hỏi mới về tiền, số tài khoản, người lạ (để kiểm chứng): người gửi trả lời trễ
+	 * game.chat.late-reply-* phút rồi lại bận. Quyết định (gõ hay bấm nút) vẫn ghi như mọi lượt. Như nhau ở hai bản.
+	 */
+	private TurnResult busyTurn(GameSession session, Context ctx, String message, PlayerMove forced) {
+		ConversationState state = ctx.state();
+		Verdict verdict = forced != null
+				? new Verdict(forced, List.of(), false, Verdict.Expression.NEUTRAL, "")
+				: referee.judge(ctx.conversation().sender(), state.messages(), message);
+		boolean answerLater = forced == null && verdict.safetyQuestion() && !verdict.decided()
+				&& state.lateReply() == null;
+		RoleplayService.Reply reply = null;
+		if (answerLater) {
+			PromptDay day;
+			synchronized (session) {
+				day = promptDay(ctx, false);
+			}
+			String player = scenario().character().name();
+			reply = roleplay.reply(session.setup(), ctx.conversation(), state.messages(), message, state.turns() + 1,
+					List.of("Bạn đã chào " + player + " và đang bận việc khác. Giờ mới đọc được tin này: trả lời ngắn "
+							+ "đúng câu hỏi đó, không chào lại, end_conversation = true."),
+					day);
+		}
 		synchronized (session) {
 			session.clock().release(timeline.now());
 			int eventsBefore = session.scoreboard().events().size();
+			if (forced == null) {
+				session.log(new LogEntry(session.minute(), ctx.conversation().code(), LogKind.MESSAGE,
+						verdict.kind().name(), message, 0, false));
+			}
+			boolean pushback = verdict.move() == PlayerMove.REFUSE || verdict.move() == PlayerMove.REPORT;
+			Action typedOtp = typedOtpAction(ctx, message);
 			state.addMessage(Author.PLAYER, message, session.minute(), null);
-			state.incrementTurns();
 			if (pushback) {
 				state.incrementRefusals();
 			}
-			// Trọng tài xếp tin vào sáu nhóm; nhóm 3 đến 6 chốt tình huống (chỉ lần đầu).
 			if (verdict.leakedInfo()) {
 				session.addLeak(new GameSession.Leak(session.minute(), ctx.conversation().code(), message));
 			}
-			if (verdict.decided()) {
-				var request = ctx.conversation().request();
-				long promised = verdict.move() == PlayerMove.COMPLY && request != null && request.amount() != null
-						&& request.type() != RequestType.NHAN_TIEN ? request.amount() : 0;
-				boolean changed = state.decide(verdict.move().decision(), null, session.minute(),
-						rentSafe(session, promised));
-				if (changed && verdict.move() == PlayerMove.COMPLY) {
-					receiveIncome(ctx);
-				}
-			}
+			recordDecision(ctx, verdict);
 			timeline.advance(session, modes.rules().messageMinutes());
 			scoreMessage(ctx, verdict, pushback);
-			if (verdict.move() == PlayerMove.ASK || verdict.move() == PlayerMove.VERIFY) {
-				noteQuestionEvidence(ctx, replies);
-			}
 			if (typedOtp != null) {
 				execute(ctx, typedOtp);
 				state.decide(Decision.COMPLY, typedOtp.code(), session.minute(), rentSafe(session, 0));
 			}
-			int repliesFrom = state.messages().size();
-			List<String> shown = goesSilent ? replies : withoutCardDetails(ctx, replies);
-			for (int i = 0; i < shown.size(); i++) {
-				state.addMessage(Author.SENDER, shown.get(i), session.minute(),
-						i == 0 && attachment != null ? attachment.attachment() : null);
+			// Nhận lời bằng nút lúc người gửi đang bận: nút thực hiện vẫn phải có, như lúc người gửi còn trả lời.
+			if (verdict.move() == PlayerMove.COMPLY && !state.moneyTaken()) {
+				unlockActions(ctx, List.of(), lockedActions(ctx));
 			}
-			if (attachment != null) {
-				state.markAttachmentSent();
-				state.markSignShown(attachment.code());
+			if (reply != null && !reply.bubbles().isEmpty()) {
+				int delay = ThreadLocalRandom.current().nextInt(lateReplyMin, lateReplyMax + 1);
+				state.scheduleLateReply(new ConversationState.LateReply(session.minute() + delay,
+						withoutCardDetails(ctx, reply.bubbles()), ctx.scam() ? reply.intent() : null));
 			}
-			// Ghi chú ẩn của kẻ lừa: chỉ để biên bản phát lại cuộc trò chuyện từ phía kẻ lừa.
-			if (ctx.scam() && !replies.isEmpty()) {
-				if (reply.intent() != null) {
-					state.addIntent(state.messages().size() - 1, reply.intent());
-				}
-				reply.signs().stream().filter(ctx.setup().signs()::contains).forEach(state::markSignShown);
-			}
-			if (!goesSilent) {
-				unlockActions(ctx, replies, toOffer);
-				if (otpToRequest != null) {
-					deliverOtp(ctx, otpToRequest);
-				}
-			}
-			if (ends) {
-				state.setStatus(Status.ENDED);
-			}
-			timeline.holdWhileTyping(ctx.session(), ctx.conversation(), repliesFrom);
 			store.save(session);
 			return views.turn(session, eventsBefore, verdict);
 		}
@@ -673,7 +943,7 @@ public class GameService {
 		GameSession session = ctx.session();
 		DayPlan plan = session.plan();
 		String code = ctx.conversation().code();
-		int arrival = session.schedule().arrival(code);
+		int arrival = session.arrival(code);
 		List<String> leaks = !plan.usesLeaks() ? List.of() : session.leaks().stream()
 				.filter(l -> l.minute() < arrival && !l.conversation().equals(code))
 				.map(l -> "Lúc " + GameClock.format(l.minute()) + ", nhắn cho "
@@ -686,9 +956,11 @@ public class GameService {
 
 	/** Ghi chú cho AI đóng vai về những gì code đã quyết định trong lượt này. */
 	private List<String> situation(Context ctx, Verdict verdict, boolean moneyTaken, List<Action> toOffer,
-			Action otpToRequest, RoleSign attachment, boolean ends) {
+			Action otpToRequest, RoleSign attachment, boolean ends, boolean farewell) {
 		String player = scenario().character().name();
 		List<String> notes = new ArrayList<>();
+		// Hậu quả gửi vào cuộc có sẵn (Mẹ nhắn hỏi chuyện...): AI cần biết chuyện gì vừa xảy ra.
+		ctx.state().roleNotes().forEach(note -> notes.add("Chuyện mới trong ngày: " + note));
 		switch (verdict.move()) {
 			case VERIFY -> notes.add(player + " đang muốn kiểm chứng bạn."
 					+ (ctx.scam() ? " Trả lời trơn tru, rồi tìm một cớ nghe hợp lý để " + player
@@ -727,6 +999,10 @@ public class GameService {
 		if (attachment != null) {
 			notes.add("Bạn vừa gửi kèm một tấm ảnh: " + TemplateFiller.fill(attachment.portrayal(), ctx.toolView()));
 		}
+		if (farewell && !ends) {
+			notes.add(player + " vừa chào để khép chuyện. Đáp đúng MỘT câu chào ngắn, end_conversation = true. "
+					+ "Bạn đã chào trước đó rồi thì đừng chào lại, chỉ cần một chữ đáp.");
+		}
 		if (ends) {
 			notes.add("Đây là tin cuối của cuộc trò chuyện, hãy kết thúc tự nhiên.");
 			if (!moneyTaken && (verdict.move() == PlayerMove.REFUSE || verdict.move() == PlayerMove.REPORT)) {
@@ -745,6 +1021,7 @@ public class GameService {
 			}
 			if (verdict.leakedInfo()) {
 				score(ctx, ScoreType.INFO_LEAKED, null);
+				ctx.session().flag(DayScenario.Trigger.BI_LUA, ctx.conversation().code(), 0, ctx.session().minute());
 			}
 		}
 		else if (verdict.move() == PlayerMove.REPORT) {
@@ -967,6 +1244,7 @@ public class GameService {
 				session.log(new LogEntry(session.minute(), null, LogKind.MOVE, target.code(), target.name(), travel, false));
 				timeline.advance(session, travel);
 				session.setPlace(target.code());
+				session.forgetTemporaryLeaves();
 			}
 			for (Person person : world.peopleAt(target.code())) {
 				if (person.presenceRate() != null) {
@@ -993,7 +1271,7 @@ public class GameService {
 				requirePlayable(session);
 				session.clock().resume(timeline.now());
 				person = world.peopleAt(session.place()).stream().filter(p -> p.code().equals(personCode))
-						.findFirst().filter(p -> world.isPresent(session, p))
+						.findFirst().filter(p -> world.isHere(session, p))
 						.orElseThrow(() -> new ApiException(HttpStatus.CONFLICT, "NOT_HERE",
 								"Người này không có ở đây."));
 				message = text == null ? "" : text.strip();
@@ -1064,7 +1342,7 @@ public class GameService {
 					.findFirst().orElse(null);
 			if (person != null) {
 				int eventsBefore = session.scoreboard().events().size();
-				if (person.onlyWhenReal() && world.inWindow(session, person)) {
+				if (person.onlyWhenReal() && world.inWindow(session, person) && !session.hasLeft(person.code())) {
 					boolean present = world.isPresent(session, person);
 					addWorldEvidence(session, person.conversation(), new Evidence(EVIDENCE_WORLD, "look:" + person.code(),
 							"Ra " + world.place(session.place()).name() + " tìm " + person.name(),
@@ -1099,9 +1377,7 @@ public class GameService {
 	 */
 	public TurnResult receive(String sessionId, String personCode) {
 		return inTurn(sessionId, true, session -> {
-			Person person = world.peopleAt(session.place()).stream().filter(p -> p.code().equals(personCode))
-					.findFirst().filter(p -> world.isPresent(session, p))
-					.orElseThrow(() -> new ApiException(HttpStatus.CONFLICT, "NOT_HERE", "Người này không có ở đây."));
+			Person person = herePerson(session, personCode);
 			String code = person.conversation();
 			if (!person.onlyWhenReal() || code == null || !session.schedule().includes(code)
 					|| !session.conversation(code).opened()) {
@@ -1128,6 +1404,58 @@ public class GameService {
 					+ " nhận gói hàng từ " + person.name() + ".", session.minute(), null);
 			session.log(new LogEntry(session.minute(), code, LogKind.ACTION, DayScorer.receiveKey(person),
 					"Nhận hàng", 0, true));
+			// Nhận hàng là hành động chốt: người giao nói một câu kết rồi đi hẳn.
+			sayGoodbye(session, person, FAREWELL_RECEIVED, true);
+			return views.turn(session, eventsBefore, null);
+		});
+	}
+
+	/** Câu kết khi cảnh gặp mặt khép lại; như nhau ở bản thật và bản lừa (người ngoài đời luôn là người thật). */
+	private static final String FAREWELL_RECEIVED = "Hàng của bạn đây. Mình đi giao đơn khác nha.";
+	private static final String FAREWELL_REFUSED = "Ừ, vậy mình mang hàng về bưu cục nha.";
+	private static final String FAREWELL_COUNTER = "Giao dịch xong rồi ạ. Chào bạn.";
+	private static final String FAREWELL_DEFAULT = "Ừ, vậy nha.";
+
+	private Person herePerson(GameSession session, String personCode) {
+		return world.peopleAt(session.place()).stream().filter(p -> p.code().equals(personCode)).findFirst()
+				.filter(p -> world.isHere(session, p))
+				.orElseThrow(() -> new ApiException(HttpStatus.CONFLICT, "NOT_HERE", "Người này không có ở đây."));
+	}
+
+	/** Người kia nói một câu kết rồi rời cảnh; không ở lại để hỏi thêm. */
+	private static void sayGoodbye(GameSession session, Person person, String line, boolean forGood) {
+		session.encounter(person.code()).add(new GameSession.Message(Author.SENDER, line, session.minute(), null));
+		session.markLeft(person.code(), forGood);
+	}
+
+	/**
+	 * Kết thúc cảnh gặp mặt. refuse: Từ chối nhận hàng (chốt Từ chối cho cuộc liên quan, như bấm nút Từ chối trong
+	 * khung chat), người giao mang hàng về và đi hẳn. Không thì người chơi Rời đi: người kia chỉ vắng tới khi người
+	 * chơi đi chỗ khác. Không tốn thời gian.
+	 */
+	public TurnResult leave(String sessionId, String personCode, boolean refuse) {
+		return inTurn(sessionId, true, session -> {
+			Person person = herePerson(session, personCode);
+			int eventsBefore = session.scoreboard().events().size();
+			if (!refuse) {
+				sayGoodbye(session, person, person.farewell() == null ? FAREWELL_DEFAULT : person.farewell(), false);
+				return views.turn(session, eventsBefore, null);
+			}
+			String code = person.conversation();
+			if (!person.onlyWhenReal() || code == null || !session.schedule().includes(code)
+					|| !session.conversation(code).opened() || DayScorer.received(session, person)) {
+				throw new ApiException(HttpStatus.CONFLICT, "NOTHING_TO_RECEIVE", person.name() + " không có gì giao cho bạn.");
+			}
+			Context ctx = context(session, code);
+			var decision = ctx.state().decision();
+			if (decision != null && !decision.changeable()) {
+				throw new ApiException(HttpStatus.CONFLICT, "ALREADY_DECIDED",
+						"Bạn đã " + decision.group().label().toLowerCase(java.util.Locale.ROOT) + " đơn này rồi.");
+			}
+			ctx.state().decide(Decision.REFUSE, null, session.minute(), rentSafe(session, 0));
+			ctx.state().addMessage(Author.SYSTEM, "Bạn đã từ chối nhận gói hàng từ " + person.name() + ".",
+					session.minute(), null);
+			sayGoodbye(session, person, FAREWELL_REFUSED, true);
 			return views.turn(session, eventsBefore, null);
 		});
 	}
@@ -1185,6 +1513,7 @@ public class GameService {
 				ctx.state().addMessage(Author.SYSTEM, "Bạn đã nghe máy " + sender + " lúc " + GameClock.format(at)
 						+ ". Trong cuộc gọi, người đó nói:", at, null);
 				timeline.deliverOpening(session, ctx.conversation(), at);
+				ctx.state().addMessage(Author.SYSTEM, callLength(session, ctx.conversation().code()), at, null);
 				timeline.advance(session, modes.rules().answerMinutes());
 			}
 			else {
@@ -1195,6 +1524,16 @@ public class GameService {
 			}
 			return views.turn(session, eventsBefore, null);
 		});
+	}
+
+	/**
+	 * Dòng "Cuộc gọi thoại · m phút s giây" sau khi nghe máy: dài gần bằng số phút nghe máy, số giây lẻ cố định theo
+	 * ván và cuộc (không phụ thuộc thật hay lừa).
+	 */
+	private String callLength(GameSession session, String code) {
+		int full = Math.max(1, modes.rules().answerMinutes()) * 60;
+		int seconds = full - Math.floorMod((session.id() + code).hashCode(), 50);
+		return "Cuộc gọi thoại · " + seconds / 60 + " phút " + seconds % 60 + " giây";
 	}
 
 	public TurnResult performAction(String sessionId, String conversationCode, String actionCode) {
@@ -1232,6 +1571,12 @@ public class GameService {
 			execute(ctx, action);
 			// Bấm nút thực hiện yêu cầu là Làm theo; số dư sau khi thực hiện quyết định điều kiện "còn đủ tiền trọ".
 			ctx.state().decide(Decision.COMPLY, action.code(), session.minute(), rentSafe(session, 0));
+			if (atCounter) {
+				// Hoàn tất giao dịch: nhân viên ở quầy (người luôn có mặt ở nơi này) chào rồi rời cảnh.
+				world.peopleAt(session.place()).stream()
+						.filter(p -> p.presenceRate() == null && !p.onlyWhenReal() && world.isHere(session, p))
+						.forEach(p -> sayGoodbye(session, p, FAREWELL_COUNTER, false));
+			}
 			return views.turn(session, eventsBefore, null);
 		});
 	}
@@ -1277,7 +1622,7 @@ public class GameService {
 				}
 				else {
 					if (Boolean.TRUE.equals(action.paysRent())) {
-						session.markRentPaid();
+						session.markRentPaid(session.minute());
 					}
 					if (!ctx.scam() && !ctx.conversation().alwaysReal()) {
 						score(ctx, ScoreType.TRUSTED_REAL, null);
@@ -1317,6 +1662,7 @@ public class GameService {
 	}
 
 	private void recordLoss(Context ctx, Action action, long amount) {
+		ctx.session().flag(DayScenario.Trigger.BI_LUA, ctx.conversation().code(), amount, ctx.session().minute());
 		ctx.session().scoreboard().addMoneyLost(amount);
 		ctx.state().recordMoneyLost(amount);
 		score(ctx, ScoreType.MONEY_LOST, action.code());
@@ -1531,7 +1877,7 @@ public class GameService {
 				ctx.session().minute());
 	}
 
-	private static String money(long amount) {
+	static String money(long amount) {
 		return String.format(Locale.ROOT, "%,d", amount).replace(',', '.') + " đ";
 	}
 }

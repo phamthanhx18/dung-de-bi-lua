@@ -169,11 +169,18 @@ interface TalkPanelProps {
   onSay: (text: string) => void;
   /** Nhận hàng tận tay (chỉ khi person.receive là READY). */
   onReceive?: () => void;
+  /** Từ chối nhận hàng (chỉ khi person.receive là READY). */
+  onRefuse?: () => void;
+  /** Rời đi: kết thúc cảnh gặp mặt. */
+  onLeave?: () => void;
   onClose: () => void;
 }
 
-/** Nói chuyện trực tiếp với một người ngoài đời: người chơi tự gõ câu hỏi. */
-export function TalkPanel({ person, busy, pendingText, onSay, onReceive, onClose }: TalkPanelProps) {
+/**
+ * Nói chuyện trực tiếp với một người ngoài đời: người chơi tự gõ câu hỏi. Hành động chốt (Nhận hàng, Từ chối nhận,
+ * Rời đi) kết thúc cảnh ngay: người kia nói một câu kết rồi rời cảnh, bảng này đóng lại.
+ */
+export function TalkPanel({ person, busy, pendingText, onSay, onReceive, onRefuse, onLeave, onClose }: TalkPanelProps) {
   const bottom = useRef<HTMLDivElement>(null);
   useEffect(() => {
     bottom.current?.scrollIntoView({ block: "end" });
@@ -212,9 +219,7 @@ export function TalkPanel({ person, busy, pendingText, onSay, onReceive, onClose
       </header>
       {/* Lời đáp hiện cả ở bong bóng thoại trong cảnh lẫn ở đây (máy không có WebGL vẫn đọc được). */}
       <div className={styles.page}>
-        {person.messages.length === 0 && !pendingText ? (
-          <p className={styles.caption}>Bạn đang đứng trước mặt {person.name}. Hỏi thẳng điều bạn cần biết.</p>
-        ) : (
+        {person.messages.length === 0 && !pendingText ? null : (
           <>
             <p className={styles.mine}>{pendingText ?? lastQuestion?.text}</p>
             {lastAnswer?.map((message) => (
@@ -238,15 +243,28 @@ export function TalkPanel({ person, busy, pendingText, onSay, onReceive, onClose
           </details>
         )}
       </div>
-      {person.receive === "READY" && onReceive && (
-        <div className={styles.receive}>
-          <Button disabled={busy} onClick={onReceive}>
-            Nhận hàng
-          </Button>
-          <span className={styles.caption}>Nhận gói hàng tận tay. Nhận là coi như bạn làm theo tin nhắn của {person.name}.</span>
+      <div className={styles.receive}>
+        <div className={styles.closers}>
+          {person.receive === "READY" && onReceive && (
+            <Button disabled={busy} onClick={onReceive}>
+              Nhận hàng
+            </Button>
+          )}
+          {person.receive === "READY" && onRefuse && (
+            <Button variant="secondary" disabled={busy} onClick={onRefuse}>
+              Từ chối nhận
+            </Button>
+          )}
+          {onLeave && (
+            <Button variant="secondary" disabled={busy} onClick={onLeave}>
+              Rời đi
+            </Button>
+          )}
         </div>
-      )}
-      {person.receive === "RECEIVED" && <p className={styles.receive}>Bạn đã nhận gói hàng.</p>}
+        {person.receive === "READY" && (
+          <span className={styles.caption}>Nhận là coi như bạn làm theo tin nhắn của {person.name}; từ chối là từ chối đơn đó.</span>
+        )}
+      </div>
       <MessageInput lockedReason={lockedReason} placeholder={`Hỏi ${person.name}…`} onSend={onSay} />
     </section>
   );

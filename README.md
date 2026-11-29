@@ -25,8 +25,9 @@ mình đã làm gì, cách nhanh nhất lẽ ra là gì, và kẻ lừa đã đ�
 - **Ba nhân vật, ba ngày khó dần.** Minh Khang, Thảo Vy, Ngọc Hân. Mỗi người có hoàn cảnh và khoản phải trả riêng.
 - **Không lộ đáp án.** Trình duyệt chỉ giữ mã phiên. Ai là kẻ lừa, sự thật của ngày, điểm số đều nằm ở máy chủ và
   chỉ hiện ở biên bản cuối ngày.
-- **Biên bản và bảng xếp hạng.** Sổ hành động từng tình huống, cách tối ưu, xem lại cuộc trò chuyện từ phía kẻ lừa,
-  danh hiệu, thẻ chia sẻ, bảng xếp hạng theo ngày, tuần, tháng.
+- **Biên bản và bảng xếp hạng.** Điểm và nhãn, việc trong ngày, chuyện đã xảy ra, dấu hiệu đã nhận ra, gợi ý lần sau,
+  dòng thời gian (chỗ nên xem lại xếp đầu, bấm để mở lại đoạn tin), xem lại từ phía kẻ lừa, thẻ chia sẻ, bảng xếp hạng
+  theo ngày, tuần, tháng.
 
 ## Công nghệ
 

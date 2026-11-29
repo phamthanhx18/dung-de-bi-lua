@@ -1,0 +1,84 @@
+/* Tờ ghi chú việc trong ngày: giấy vàng nhạt, chữ đen chì */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-8);
+  padding: var(--kc-12) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y-nhat);
+  color: var(--chu-chinh);
+}
+
+.compact {
+  padding: var(--kc-8) var(--kc-12);
+  gap: var(--kc-4);
+}
+
+.title {
+  font: var(--chu-12);
+  font-weight: 600;
+  color: var(--chu-phu);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--kc-8);
+  font: var(--chu-14);
+}
+
+.compact .item {
+  font: var(--chu-12);
+}
+
+.main {
+  font-weight: 600;
+}
+
+.when {
+  color: var(--chu-phu);
+  font: var(--chu-12);
+  white-space: nowrap;
+}
+
+/* Đã xử lý: gạch ngang, mờ đi */
+.HANDLED > span:nth-child(2) {
+  text-decoration: line-through;
+  color: var(--chu-phu);
+}
+
+.OVERDUE .when {
+  color: var(--nguy-hiem);
+  font-weight: 600;
+}
+
+.PENDING,
+.WAITING {
+  color: var(--chu-chinh);
+}
+
+/* Kế hoạch riêng: chữ thường, không bắt buộc; bị hủy vì hết tiền thì gạch đi */
+.plan {
+  color: var(--chu-phu);
+}
+
+.cancelled > span:nth-child(2) {
+  text-decoration: line-through;
+  color: var(--chu-phu);
+}
+
+.cancelled .when {
+  color: var(--nguy-hiem);
+  font-weight: 600;
+}

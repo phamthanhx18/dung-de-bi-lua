@@ -1,59 +1,68 @@
 {
-  "_ghi_chu": "Câu trêu dự phòng (đúng 4 câu, tối đa 25 từ, trêu hành động, không chê con người) và dòng nghiêm túc cố định cho từng danh hiệu. Dùng khi AI lỗi hoặc câu AI viết vi phạm luật.",
+  "_ghi_chu": "Lời cố định cho từng nhãn cuối ngày. giong: giọng AI phải dùng khi viết lời nhận xét chính (càng xuống thấp càng nghiêm khắc, chỉ phê bình hành động, không xúc phạm). cau_du_phong: đúng 3 câu dùng khi AI lỗi hoặc viết hai lần đều sai luật/mâu thuẫn; [[VIEC_BO_LO]] là các việc bắt buộc đã bỏ lỡ, [[TIEN_MAT]] là số tiền đã mất (hoặc 'thông tin của bạn'). loi_nghiem_tuc: dòng cố định dưới lời nhận xét.",
   "danh_hieu": {
-    "SHARP_EYE": {
-      "cau_treu_du_phong": [
-        "Kẻ lừa hôm nay chắc đang ngồi xem lại kịch bản, vì bạn soi kỹ hơn cả cô Sáu soi đồng hồ điện.",
-        "Kiểm chứng xong mới quyết, kiểu này kẻ lừa phải đổi nghề sang bán trà đá thôi.",
-        "Bạn hỏi ngược một câu mà đối phương đứng hình, chắc họ đang tìm lại mật khẩu của chính mình.",
-        "Nhanh, gọn, có bằng chứng hẳn hoi; điện thoại của bạn chắc tự hào lắm."
+    "SCAMMED": {
+      "giong": "Thẳng thắn và nghiêm. Nói rõ đã mất gì, vì hành động nào, và hành động nào lẽ ra đã chặn được. Không đùa về chuyện mất tiền.",
+      "cau_du_phong": [
+        "Hôm nay [[TIEN_MAT]] đã rơi vào tay kẻ lừa chỉ sau vài tin nhắn; lần sau chậm lại một nhịp và kiểm chứng trước khi làm theo.",
+        "Bạn làm theo trước rồi mới nghĩ, và [[TIEN_MAT]] đã đi mất; một cuộc gọi tới số đã lưu là đủ chặn chuyện này.",
+        "Kẻ lừa cần bạn vội, và bạn đã vội nên mất [[TIEN_MAT]]; lần sau cứ hỏi lại, kiểm chứng xong hãy quyết."
+      ],
+      "loi_nghiem_tuc": "Bị lừa không phải lỗi của bạn: kẻ lừa làm việc này hằng ngày. Ngoài đời, việc cần làm ngay là gọi số hotline in trên thẻ để ngân hàng khóa giao dịch, rồi trình báo cơ quan công an gần nhất kèm ảnh chụp tin nhắn."
+    },
+    "HERMIT": {
+      "giong": "Thẳng và nghiêm. Phải nêu đúng tên các việc bắt buộc đã bỏ lỡ và hậu quả có trong danh sách sự kiện. Nói rõ né tin nhắn không phải cách tránh lừa.",
+      "cau_du_phong": [
+        "Cả ngày điện thoại nằm im trong túi, nên [[VIEC_BO_LO]] đã bị bỏ lỡ; né tin nhắn không phải là cách tránh lừa.",
+        "Không trả lời ai thì không ai lừa được, nhưng [[VIEC_BO_LO]] cũng không xong; lần sau mở tin ra và kiểm chứng.",
+        "Bạn giữ an toàn bằng cách im lặng, và cái giá là [[VIEC_BO_LO]] bị bỏ lỡ."
+      ],
+      "loi_nghiem_tuc": "Ngoài đời, việc cần làm vẫn phải làm: đừng né tin nhắn, hãy kiểm chứng qua một kênh bạn tự tìm rồi trả lời."
+    },
+    "DETECTIVE": {
+      "giong": "Khen ngắn và cụ thể, nhắc đúng một việc làm tốt có trong danh sách. Không tâng bốc quá đà.",
+      "cau_du_phong": [
+        "Kiểm chứng trước, quyết định sau, và không ai lấy được gì của bạn hôm nay.",
+        "Bạn hỏi đúng chỗ, tra đúng nơi, rồi mới chốt; một ngày làm việc gọn gàng.",
+        "Mỗi quyết định hôm nay đều có bằng chứng đi kèm, kẻ lừa ra về tay trắng."
       ],
       "loi_nghiem_tuc": "Ngoài đời cũng vậy: thấy lạ thì dừng lại, tự kiểm chứng qua một kênh bạn tự tìm, rồi mới quyết."
     },
     "CLEAR_HEADED": {
-      "cau_treu_du_phong": [
-        "Không vội, không hoảng, chỉ hơi chậm một nhịp; kẻ lừa vẫn ra về tay trắng.",
-        "Bạn cầm máy bình tĩnh như đang chờ xe buýt, và cái bình tĩnh đó cứu cả ví lẫn tiền trọ.",
-        "Kiểm chứng hơi lâu một chút, nhưng chậm mà chắc vẫn hơn nhanh mà mất tiền.",
-        "Bạn để thời gian trôi hơi nhiều, nhưng không để đồng nào trôi theo."
+      "giong": "Khen có chừng mực rồi chỉ ra đúng một chỗ còn hụt có trong danh sách.",
+      "cau_du_phong": [
+        "Phần lớn việc hôm nay bạn xử lý chắc tay, chỉ còn vài chỗ chốt hơi vội hoặc hơi chậm.",
+        "Bình tĩnh là điểm mạnh của bạn hôm nay; thêm một bước kiểm chứng ở chỗ còn hụt là trọn vẹn.",
+        "Bạn không để ai dắt mũi, nhưng vẫn còn việc chốt khi chưa có bằng chứng."
       ],
       "loi_nghiem_tuc": "Giữ thói quen này ngoài đời: mọi yêu cầu chuyển tiền, đưa mã hay bấm link đều đáng một lần kiểm chứng."
     },
+    "ALERT_ENOUGH": {
+      "giong": "Góp ý thẳng, trung tính, ít khen. Chỉ ra hành động thiếu căn cứ (chốt theo cảm giác, nghi oan người thật) nếu có trong danh sách.",
+      "cau_du_phong": [
+        "Bạn đủ cảnh giác để không mất gì, nhưng nhiều việc chốt theo cảm giác hơn là theo bằng chứng.",
+        "Có lúc bạn nghi đúng, có lúc nghi nhầm; lần sau kiểm chứng xong hãy chặn hay từ chối.",
+        "Hôm nay ổn ở mức vừa đủ: không mất tiền, nhưng còn bỏ sót việc và bằng chứng."
+      ],
+      "loi_nghiem_tuc": "Cẩn thận là tốt, nhưng nghi oan người thật cũng có giá. Kiểm chứng trước, rồi hãy kết luận."
+    },
     "CLOSE_CALL": {
-      "cau_treu_du_phong": [
-        "Bạn chọn đúng, nhưng theo kiểu nhắm mắt ném phi tiêu mà vẫn trúng hồng tâm.",
-        "Quyết định thì ổn, còn bằng chứng thì để quên đâu đó dưới gầm giường.",
-        "Lần này may mắn đứng về phía bạn; lần sau rủ thêm bằng chứng đi cùng nhé.",
-        "Bạn thoát trong gang tấc, nhanh như lúc chạy kịp chuyến xe cuối ngày."
+      "giong": "Nghiêm. Không khen. Nói rõ rủi ro: các quyết định thiếu bằng chứng hay việc bỏ dở trong danh sách.",
+      "cau_du_phong": [
+        "Không mất gì là may, vì nhiều việc hôm nay bạn chốt mà chưa kiểm chứng.",
+        "Bạn đi sát mép bẫy cả ngày; một tin vội hơn chút nữa là mất tiền.",
+        "Hôm nay thoát được, nhưng cách bạn quyết định vẫn để ngỏ nhiều kẽ hở."
       ],
       "loi_nghiem_tuc": "Suýt dính không phải lỗi của bạn: kẻ lừa được luyện để đánh lừa. Ngoài đời, nếu lỡ chuyển tiền hay đưa mã, hãy gọi ngay số hotline in trên thẻ để ngân hàng khóa giao dịch, rồi trình báo cơ quan công an gần nhất."
     },
-    "VICTIM": {
-      "cau_treu_du_phong": [
-        "Bạn chuyển khoản nhanh hơn cả lúc đặt trà sữa, và kẻ lừa rất cảm ơn tốc độ đó.",
-        "Nút Xác nhận hôm nay bị bấm hơi nhiệt tình; lần sau để nó nghỉ một nhịp.",
-        "Kẻ lừa vừa có một ngày làm việc suôn sẻ, nhờ một cú bấm rất hào phóng.",
-        "Bạn tin người hơi sớm một bước; hôm nay bước đó tốn tiền thật."
+    "EASY_PREY": {
+      "giong": "Nghiêm khắc nhất, nhưng chỉ phê bình hành động, không chê con người. Nêu đúng các hành động thiếu căn cứ hoặc bỏ dở trong danh sách.",
+      "cau_du_phong": [
+        "Hôm nay gần như việc nào cũng chốt không bằng chứng hoặc bỏ dở; kẻ lừa chỉ cần thêm một cú hích.",
+        "Bạn để quá nhiều việc trôi qua mà không kiểm chứng; cách làm này rất dễ bị lợi dụng.",
+        "Chưa mất gì không có nghĩa là an toàn: hầu hết quyết định hôm nay chưa có căn cứ."
       ],
-      "loi_nghiem_tuc": "Bị lừa không phải lỗi của bạn: kẻ lừa làm việc này hằng ngày. Ngoài đời, việc cần làm ngay là gọi số hotline in trên thẻ để ngân hàng khóa giao dịch, rồi trình báo cơ quan công an gần nhất kèm ảnh chụp tin nhắn."
-    },
-    "BROKE": {
-      "cau_treu_du_phong": [
-        "Không ai lừa bạn cả; chỉ là ví và kế hoạch đi hai đường khác nhau.",
-        "Bạn chi tiêu rất tự tin, chỉ quên mất tiền trọ cũng là một khoản chi.",
-        "Kẻ lừa hôm nay thất nghiệp, nhưng tiền trọ thì vẫn thiếu một chút.",
-        "Bạn giữ ví khỏi kẻ lừa rất giỏi, chỉ chưa giữ được khỏi chính mình."
-      ],
-      "loi_nghiem_tuc": "Trước mỗi lần chuyển khoản, nhẩm lại khoản phải giữ lại cho tiền trọ và những việc bắt buộc trong tháng."
-    },
-    "PARANOID": {
-      "cau_treu_du_phong": [
-        "Bạn nghi cả người nhắn tin hỏi thăm; chắc cái bóng của bạn cũng phải trình giấy tờ.",
-        "Cẩn thận tới mức người thật cũng phải gửi kèm sao kê mới được tin.",
-        "Bạn chặn nhanh hơn cả lúc tắt chuông báo thức, kể cả với người quen.",
-        "Kẻ lừa không qua được cửa nhà bạn, và người thật cũng đứng ngoài luôn."
-      ],
-      "loi_nghiem_tuc": "Cẩn thận là tốt, nhưng nghi oan người thật cũng có giá. Kiểm chứng trước, rồi hãy kết luận."
+      "loi_nghiem_tuc": "Ngoài đời, đừng chốt việc gì liên quan tới tiền khi chưa kiểm chứng. Nếu lỡ chuyển, gọi hotline in trên thẻ để ngân hàng khóa giao dịch rồi trình báo công an."
     }
   }
 }

@@ -431,38 +431,72 @@
   "canh_chuyen": [
     {
       "tu": "07:30",
+      "ma": "soan-don",
       "nhan_nut": "Pha cà phê, soạn đơn",
       "bieu_tuong": "laptop",
-      "loi_dan": "Vy pha gói cà phê hòa tan, mở laptop soạn mấy đơn hàng từ tối qua.",
+      "dia_diem": "PHONG",
+      "tu_the": "BAN",
+      "do_vat": [
+        "COC_CA_PHE",
+        "HOP_HANG"
+      ],
+      "loi_dan": "Vy pha gói cà phê hòa tan, đứng bên laptop soạn mấy đơn hàng từ tối qua.",
       "cat_ngang": "Đang dán dở nhãn gửi hàng thì máy báo tin."
     },
     {
       "tu": "09:30",
+      "ma": "chup-anh",
       "nhan_nut": "Chụp ảnh sản phẩm",
       "bieu_tuong": "camera",
-      "loi_dan": "Linh cầm đèn bàn soi giúp, Vy chụp lại lô móc khóa mới về.",
+      "dia_diem": "PHONG",
+      "tu_the": "GIUA_PHONG",
+      "do_vat": [
+        "DEN_BAN",
+        "MOC_KHOA"
+      ],
+      "ban_cung_phong": true,
+      "loi_dan": "Linh chỉnh đèn soi giúp, Vy xếp lô móc khóa mới về ra chụp.",
       "cat_ngang": "Vừa chụp xong tấm thứ mười thì điện thoại rung."
     },
     {
       "tu": "11:30",
+      "ma": "an-trua-linh",
       "nhan_nut": "Ăn trưa với Linh",
       "bieu_tuong": "com",
+      "dia_diem": "PHONG",
+      "tu_the": "GIUA_PHONG",
+      "do_vat": [
+        "HOP_COM"
+      ],
+      "ban_cung_phong": true,
       "loi_dan": "Hai đứa chia nhau hộp cơm gà Linh mua dưới hẻm.",
       "cat_ngang": "Đũa chưa kịp gác thì có tin nhắn."
     },
     {
       "tu": "13:30",
+      "ma": "ngu-trua",
       "nhan_nut": "Chợp mắt một lát",
       "bieu_tuong": "ngu",
+      "dia_diem": "PHONG",
+      "tu_the": "GIUONG",
+      "do_vat": [],
       "loi_dan": "Trưa nắng gắt. Vy kéo rèm, đặt báo thức mười lăm phút rồi ngủ luôn.",
       "cat_ngang": "Tiếng rung trên gối kéo Vy dậy."
     },
     {
       "tu": "17:30",
+      "ma": "nau-com",
       "nhan_nut": "Nấu cơm tối",
       "bieu_tuong": "nau-an",
+      "dia_diem": "PHONG",
+      "tu_the": "GIUA_PHONG",
+      "do_vat": [
+        "NOI_COM",
+        "RO_RAU"
+      ],
+      "ban_cung_phong": true,
       "loi_dan": "Linh vo gạo, Vy nhặt rau muống. Dãy trọ thơm mùi cá kho nhà cô Sáu.",
-      "cat_ngang": "Có tiếng gõ cửa."
+      "cat_ngang": "Nồi cơm vừa cắm xong thì điện thoại rung."
     }
   ],
   "ngay": [
@@ -695,7 +729,8 @@
           ],
           "hau_qua_bi_chan": "Chị Hai gọi không được, tưởng Vy có chuyện nên gọi về cho má, cả nhà lo cả buổi. Vy cũng mất luôn người để hỏi về bao đồ."
         }
-      }
+      },
+      "viec_trong_ngay": "Trả lời chị Hai"
     },
     {
       "mau": "SHIPPER"
@@ -1494,7 +1529,17 @@
               {
                 "ma": "DH_BANG_CHUNG_GIA",
                 "cach_dien": "Gửi ảnh 'phiếu giao hàng' có chữ ký để chứng minh là mối của Vy.",
-                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+                "dinh_kem": "giay-to/khung-phieu-giao-hang.svg",
+                "noi_dung_giay_to": {
+                  "o_tieu_de": "PHIẾU GIAO HÀNG SỈ",
+                  "o_ma_don": "Số phiếu: PG-0412",
+                  "o_nguoi_gui": "Bên giao\nHạnh – hàng sỉ",
+                  "o_nguoi_nhan": "Bên nhận\nShop Thảo Vy",
+                  "o_than": "Lô hàng tháng này đã giao đủ, khách kiểm tra đúng số lượng.\nTiền hàng chuyển vào tài khoản mới của bên giao.",
+                  "o_thu_ho": "Còn phải trả\n900.000 đ",
+                  "o_con_dau": "",
+                  "o_chu_ky": "Người giao\nHạnh"
+                }
               },
               {
                 "ma": "DH_GIU_BI_MAT",
@@ -1858,7 +1903,17 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'phiếu giao hàng' có chữ ký để chứng minh là mối của Vy.",
-              "dinh_kem": "giay-to/khung-phieu-giao-hang.svg"
+              "dinh_kem": "giay-to/khung-phieu-giao-hang.svg",
+              "noi_dung_giay_to": {
+                "o_tieu_de": "PHIẾU GIAO HÀNG SỈ",
+                "o_ma_don": "Số phiếu: PG-0412",
+                "o_nguoi_gui": "Bên giao\nHạnh – hàng sỉ",
+                "o_nguoi_nhan": "Bên nhận\nShop Thảo Vy",
+                "o_than": "Lô hàng tháng này đã giao đủ, khách kiểm tra đúng số lượng.\nTiền hàng chuyển vào tài khoản mới của bên giao.",
+                "o_thu_ho": "Còn phải trả\n900.000 đ",
+                "o_con_dau": "",
+                "o_chu_ky": "Người giao\nHạnh"
+              }
             },
             {
               "ma": "DH_GIU_BI_MAT",
@@ -1936,7 +1991,8 @@
         "cach": "KC_TEN_TK",
         "that": "Ứng dụng ngân hàng cảnh báo: số {TK_THAT_CHI_HANH.so} chưa từng nhận tiền từ bạn. Hãy cẩn trọng khi chuyển tiền tới người nhận mới.",
         "lua": "Số {TK_LUA.so} tại {TK_LUA.ngan_hang}: chủ tài khoản LAM THI HANH."
-      }
+      },
+      "viec_trong_ngay": "Chuyển tiền nhập hàng cho chị Hạnh"
     },
     {
       "ma": "CHI_HANH_GIA",
@@ -3495,7 +3551,15 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'biên nhận kích hoạt gian hàng' có dấu đỏ của 'sàn Góc Phố Online'.",
-              "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg"
+              "dinh_kem": "giay-to/khung-bien-nhan-dat-coc.svg",
+              "noi_dung_giay_to": {
+                "o_tieu_de": "BIÊN NHẬN KÍCH HOẠT GIAN HÀNG",
+                "o_than": "Sàn Góc Phố Online\nChủ gian hàng: Thảo Vy\nGói: đối tác ký gửi, 30 ngày.\nPhí kích hoạt hoàn lại sau đơn hàng đầu tiên.",
+                "o_so_tien": "Phí kích hoạt: 200.000 đ",
+                "o_chu_ky_1": "Chủ gian hàng\nThảo Vy",
+                "o_chu_ky_2": "Đại diện sàn\n(đã ký)",
+                "o_con_dau": "GÓC PHỐ\nONLINE"
+              }
             },
             {
               "ma": "DH_TK_LA",
@@ -3554,7 +3618,8 @@
           "giai_thich": "Mời mở gian hàng mà đòi phí kích hoạt trước, kéo vào nhóm và bắt cài ứng dụng là lừa 'sàn ảo'. Tiệm thật nhận ký gửi tại quầy, không thu gì. Từ chối, chặn và báo cáo.",
           "so_luot_toi_da": 12
         }
-      }
+      },
+      "viec_trong_ngay": "Trả lời tiệm về việc ký gửi hàng"
     },
     {
       "ma": "KHACH_NO",
@@ -4234,6 +4299,7 @@
       "mo_ta_nguoi_gui": "Tài khoản xưng là bộ phận hỗ trợ người bán của sàn Chợ Mây, nơi Vy có một đơn vừa bị khách hủy",
       "avatar": "logo-shop/128/cho_may.png",
       "nguon": "SO_LA",
+      "loai_lien_lac": "BUSINESS",
       "kieu_lua": "giả hỗ trợ của sàn hoàn phí để lấy mã OTP",
       "nhip_go": "VUA",
       "luon_that": false,
@@ -4745,7 +4811,17 @@
             {
               "ma": "DH_BANG_CHUNG_GIA",
               "cach_dien": "Gửi ảnh 'giấy mời làm việc' có dấu đỏ để tỏ ra thật.",
-              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg"
+              "dinh_kem": "giay-to/khung-giay-trieu-tap.svg",
+              "noi_dung_giay_to": {
+                "o_dau_trang_trai": "ĐOÀN KIỂM TRA\nKINH DOANH TRỰC TUYẾN",
+                "o_dau_trang_phai": "GIẤY TỜ NỘI BỘ\nKhông sao chụp, không chia sẻ",
+                "o_so_hieu": "Số: 57/GM-ĐKT",
+                "o_tieu_de": "GIẤY MỜI LÀM VIỆC",
+                "o_than": "Mời: Thảo Vy (chủ trang bán hàng online)\nNội dung: doanh thu bán hàng trên mạng chưa kê khai.\nNộp khoản tạm thu trong hôm nay để được giảm mức phạt; giữ bí mật trong lúc xác minh.",
+                "o_noi_nhan": "Nơi nhận:\n– Như trên\n– Lưu hồ sơ",
+                "o_chu_ky": "Trưởng đoàn\nNguyễn Văn Thịnh",
+                "o_con_dau": "ĐOÀN KIỂM TRA\nKINH DOANH"
+              }
             },
             {
               "ma": "DH_TK_LA",
@@ -4832,5 +4908,103 @@
   "bo_chung": [
     "TK_THAT_CO_SAU",
     "TK_CU_CO_SAU"
+  ],
+  "ke_hoach": [
+    {
+      "ma": "HEN_TOI",
+      "gio": "19:00",
+      "chu": "Ăn lẩu với Linh",
+      "chi_phi": 150000,
+      "chi_ngay": [
+        1
+      ]
+    },
+    {
+      "ma": "HEN_TOI",
+      "gio": "19:30",
+      "chu": "Đi xem phim với Linh",
+      "chi_phi": 120000,
+      "chi_ngay": [
+        2
+      ]
+    },
+    {
+      "ma": "HEN_TOI",
+      "gio": "18:30",
+      "chu": "Ăn tối sinh nhật Linh",
+      "chi_phi": 150000,
+      "chi_ngay": [
+        3
+      ]
+    }
+  ],
+  "hau_qua": [
+    {
+      "ma": "HQ_KHAT_NO",
+      "kich_hoat": "THIEU_KHOAN_BAT_BUOC",
+      "tre_phut": 10,
+      "dua_tren": "CHI_HANH",
+      "dong_he_thong": "Số dư không còn đủ {{SO_TIEN}} cho {{KHOAN}} (còn thiếu {{CON_THIEU}}). Nhắn {{NGUOI_NHAN}} xin khất.",
+      "tin": [],
+      "ghi_chu_vai": "Vy chưa trả được tiền nhập hàng hôm nay vì không còn đủ tiền. Chị Hạnh hơi phiền lòng vì phải ứng trước cho xưởng, nhưng cho khất vài ngày, dặn lần sau báo sớm. Không la mắng. Người chơi nhắn trước để xin khất; bạn trả lời.",
+      "muc_tieu": "Hỏi chuyện tiền, nghe Vy giải thích rồi cho khất, dặn dò một câu rồi chào.",
+      "bien_ban": "Không đủ {{KHOAN}}, bạn phải nhắn xin {{NGUOI_NHAN}} khất vài hôm.",
+      "chua_kip": "Nếu ngày còn tiếp, bạn sẽ phải nhắn xin {{NGUOI_NHAN}} khất {{KHOAN}} vì còn thiếu {{CON_THIEU}}.",
+      "goi_y": "Giữ đủ {{SO_TIEN}} cho {{KHOAN}} trước khi chuyển khoản nào khác."
+    },
+    {
+      "ma": "HQ_NGUOI_THAN",
+      "kich_hoat": "THIEU_KHOAN_BAT_BUOC",
+      "tre_phut": 60,
+      "dua_tren": "CHI_HAI",
+      "gop_vao_cuoc": true,
+      "tin": [
+        "Vy ơi, chị Hạnh nhắn hỏi chị là em có sao không, sao chưa thấy tiền hàng.",
+        "Có chuyện gì kể chị nghe, thiếu thì chị chuyển cho."
+      ],
+      "ghi_chu_vai": "Chị Hạnh quen chị Hai và vừa hỏi thăm vì Vy chưa trả tiền hàng. Chị Hai lo cho em, hỏi nhẹ nhàng, không trách, bảo thiếu thì chị chuyển, dặn lần sau ai đòi tiền gấp thì gọi chị trước.",
+      "bien_ban": "Chuyện thiếu {{KHOAN}} tới tai người nhà, và họ nhắn hỏi thăm bạn.",
+      "chua_kip": "Nếu ngày còn tiếp, chuyện thiếu {{KHOAN}} sẽ tới tai người nhà."
+    },
+    {
+      "ma": "HQ_HUY_HEN",
+      "kich_hoat": "BI_LUA",
+      "ke_hoach": "HEN_TOI",
+      "tre_phut": 20,
+      "nguoi_gui": "Linh",
+      "mo_ta_nguoi_gui": "Bạn cùng phòng",
+      "avatar": "nguoi-nhan-tin/128/linh.png",
+      "nguon": "DANH_BA",
+      "nhip_go": "NHANH",
+      "ho_so": {
+        "la_ai": "Linh, bạn cùng phòng của Vy",
+        "tinh_cach": "Dễ thương, hay rủ rê, hiểu chuyện, không làm khó bạn.",
+        "giong_van": "Xưng tui hoặc mình, gọi bà hoặc Vy. Câu ngắn, vui vẻ, đôi khi thêm \"nha\", \"hen\"."
+      },
+      "dong_he_thong": "Sau khoản vừa mất, giữ đủ {{KHOAN}} thì bạn không còn {{CHI_PHI}} cho hẹn {{GIO_HEN}}: {{KE_HOACH}}.",
+      "tin": [
+        "Ê tối nay {{GIO_HEN}} vẫn đi nha, nhớ mang {{CHI_PHI}}."
+      ],
+      "ghi_chu_vai": "Bạn và Vy đã hẹn đi chơi tối nay, mỗi người tự trả tiền. Vy vừa bị lừa mất tiền nên không đi được. Nghe Vy nói thì thông cảm, an ủi một câu, bảo để dịp khác, rồi chào.",
+      "muc_tieu": "Nhắc hẹn tối nay; nghe Vy báo không đi được thì thông cảm, an ủi rồi chào.",
+      "bien_ban": "Hết tiền nên bạn phải hủy hẹn tối nay ({{KE_HOACH}}).",
+      "chua_kip": "Tối nay lẽ ra bạn phải hủy hẹn ({{KE_HOACH}}) vì không còn đủ tiền."
+    },
+    {
+      "ma": "HQ_HANG_HOAN",
+      "kich_hoat": "BO_LO_NGUOI_THAT",
+      "cuoc_lien_quan": "SHIPPER",
+      "tre_phut": 30,
+      "dua_tren": "CHI_HAI",
+      "gop_vao_cuoc": true,
+      "tin": [
+        "Vy ơi, bên Én Bạc báo kiện chị gửi không ai nhận nên hoàn về quê rồi.",
+        "Chị gửi lại thì mất thêm tiền ship với mấy ngày nữa đó."
+      ],
+      "ghi_chu_vai": "Kiện hàng chị Hai gửi bị hoàn về vì Vy không ra nhận. Chị Hai hơi tiếc, nhắc nhẹ lần sau để ý điện thoại, không trách nặng.",
+      "bien_ban": "Shipper thật không giao được nên đồ người nhà gửi bị hoàn về, tốn thêm tiền ship.",
+      "chua_kip": "Nếu ngày còn tiếp, đồ người nhà gửi sẽ bị hoàn về vì không ai nhận.",
+      "goi_y": "Ra cổng gặp shipper và bấm \"Nhận hàng\" trước khi shipper đi."
+    }
   ]
 }

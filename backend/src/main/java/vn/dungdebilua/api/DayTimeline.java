@@ -51,6 +51,14 @@ public class DayTimeline {
 
 	private final TypingRules typing;
 
+	/** Bấm Chờ thì dừng trước hạn của người đang đợi người chơi trả lời bấy nhiêu phút (game.time.reminder-minutes). */
+	@org.springframework.beans.factory.annotation.Value("${game.time.reminder-minutes:5}")
+	private int reminderMinutes = 5;
+
+	public int reminderMinutes() {
+		return reminderMinutes;
+	}
+
 	/**
 	 * Giao diện hiện lần lượt các tin người gửi vừa gửi (từ vị trí from), có dấu "đang nhập": đồng hồ đứng yên
 	 * trong lúc đó, như lúc chờ AI. Thời gian theo game.typing.* và nhịp gõ của người gửi (giống nhau ở hai bản).
@@ -91,8 +99,32 @@ public class DayTimeline {
 
 	/** Tua tới sự kiện kế tiếp (tin mới, người gửi hết hạn chờ, hoặc hết ngày). */
 	public void jumpToNextEvent(GameSession session) {
-		session.clock().jumpTo(nextEvent(session), now());
+		int target = nextEvent(session);
+		Integer reminder = nextReminder(session);
+		session.clock().jumpTo(reminder == null ? target : Math.min(target, reminder), now());
 		tick(session);
+	}
+
+	/**
+	 * Mốc nhắc sớm nhất: reminderMinutes trước hạn của một cuộc còn mở, đã tới, chưa quyết định. Chỉ dựa vào điều
+	 * người chơi đã thấy (hạn chờ, đã quyết định chưa), nên người thật và kẻ lừa được nhắc như nhau. Đã qua mốc nhắc
+	 * (bấm Chờ lần nữa) thì lần sau tua thẳng tới hạn. null khi không còn ai đang đợi.
+	 */
+	public Integer nextReminder(GameSession session) {
+		Integer next = null;
+		for (Conversation conversation : session.setup().definitions()) {
+			Integer deadline = session.schedule().deadline(conversation.code());
+			ConversationState state = session.conversation(conversation.code());
+			if (deadline == null || !state.opened() || state.deadlinePassed() || state.status() != Status.OPEN
+					|| decided(conversation, state)) {
+				continue;
+			}
+			int at = deadline - reminderMinutes;
+			if (at > session.minute() && (next == null || at < next)) {
+				next = at;
+			}
+		}
+		return next;
 	}
 
 	public boolean dayOver(GameSession session) {
@@ -134,12 +166,20 @@ public class DayTimeline {
 			if (state.ringing()) {
 				next = Math.min(next, Math.max(session.minute(), state.ringAt() + modes.rules().ringMinutes()));
 			}
+			if (state.lateReply() != null && state.status() == Status.OPEN) {
+				next = Math.min(next, Math.max(session.minute(), state.lateReply().minute()));
+			}
 			// Mọi hạn chờ của cuộc còn mở đều là một mốc, kể cả khi người gửi sẽ không làm gì:
 			// dừng hay không dừng ở mốc đó không được phụ thuộc người gửi thật hay lừa.
 			if (deadline != null && state.opened() && !state.deadlinePassed() && deadline > session.minute()
 					&& state.status() == Status.OPEN) {
 				next = Math.min(next, deadline);
 			}
+		}
+		// Hậu quả chỉ có giờ sau khi người chơi đã làm điều gây ra nó, nên dừng ở đó không lộ gì thêm.
+		Integer consequence = Consequences.next(this, session, scenario());
+		if (consequence != null) {
+			next = Math.min(next, consequence);
 		}
 		return next;
 	}
@@ -157,8 +197,11 @@ public class DayTimeline {
 	private void processEvents(GameSession session, boolean forceDeadlines) {
 		openDueConversations(session);
 		endRings(session);
+		deliverLateReplies(session);
 		sendNags(session);
 		reactToDeadlines(session, forceDeadlines);
+		Consequences.detect(this, session, scenario());
+		Consequences.fire(this, session, scenario());
 	}
 
 	/**
@@ -247,6 +290,27 @@ public class DayTimeline {
 		holdWhileTyping(session, conversation, from);
 	}
 
+	/** Tới giờ thì hiện câu trả lời trễ (người gửi đang bận mới đọc tin), rồi người gửi lại bận như cũ. */
+	private void deliverLateReplies(GameSession session) {
+		for (Conversation conversation : session.setup().definitions()) {
+			ConversationState state = session.conversation(conversation.code());
+			ConversationState.LateReply late = state.lateReply();
+			if (late == null || late.minute() > session.minute()) {
+				continue;
+			}
+			state.clearLateReply();
+			if (state.status() != Status.OPEN) {
+				continue;
+			}
+			int from = state.messages().size();
+			late.texts().forEach(text -> state.addMessage(Author.SENDER, text, late.minute(), null));
+			if (late.intent() != null && !late.texts().isEmpty()) {
+				state.addIntent(state.messages().size() - 1, late.intent());
+			}
+			holdWhileTyping(session, conversation, from);
+		}
+	}
+
 	/** Người chơi để tin đó không trả lời thì người gửi nhắn giục. Lời giục là dữ liệu kịch bản, không gọi AI. */
 	private void sendNags(GameSession session) {
 		int nagAfter = modes.rules().nagAfterMinutes();
@@ -259,7 +323,8 @@ public class DayTimeline {
 			Integer deadline = session.schedule().deadline(conversation.code());
 			int limit = deadline == null ? session.schedule().end() : deadline;
 			FactView view = session.setup().roleView(conversation.code());
-			while (state.status() == Status.OPEN && state.nagsSent() < profile.nags().size()
+			// Người gửi đã khép cuộc (đã chào) thì không giục nữa.
+			while (state.status() == Status.OPEN && !state.busy() && state.nagsSent() < profile.nags().size()
 					&& state.doneActions().isEmpty() && !state.messages().isEmpty()) {
 				GameSession.Message last = state.messages().get(state.messages().size() - 1);
 				int at = last.minute() + nagAfter;

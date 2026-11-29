@@ -3,11 +3,20 @@ package vn.dungdebilua.api;
 import java.util.List;
 import java.util.Map;
 
+import java.io.IOException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import vn.dungdebilua.api.Dto.ActionRequest;
 import vn.dungdebilua.api.Dto.DecideRequest;
@@ -17,6 +26,7 @@ import vn.dungdebilua.api.Dto.SessionRequest;
 import vn.dungdebilua.api.Dto.StartRequest;
 import vn.dungdebilua.api.Dto.ToolRequest;
 import vn.dungdebilua.api.Dto.TurnResult;
+import vn.dungdebilua.roleplay.ReplySink;
 
 @RestController
 @RequestMapping("/api")
@@ -86,6 +96,60 @@ public class GameController {
 		return game.sendMessage(request.sessionId(), request.conversation(), request.text());
 	}
 
+	/**
+	 * Một lượt nhắn tin, trả về dạng Server-Sent Events: "preview" {bubbles} nhiều lần trong lúc AI viết (chữ hiện
+	 * dần), "reset" khi bỏ bản xem trước, cuối cùng "result" (TurnResult, như /game/message) hoặc "error" {status,
+	 * error, message}. Header X-Accel-Buffering: no để nginx / Cloudflare không gom luồng lại.
+	 */
+	@PostMapping(value = "/game/message/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+	public ResponseEntity<SseEmitter> messageStream(@RequestBody MessageRequest request) {
+		SseEmitter emitter = new SseEmitter(STREAM_TIMEOUT_MS);
+		STREAMS.submit(() -> {
+			ReplySink sink = new ReplySink() {
+
+				@Override
+				public void preview(List<String> bubbles) {
+					send(emitter, "preview", Map.of("bubbles", bubbles));
+				}
+
+				@Override
+				public void reset() {
+					send(emitter, "reset", Map.of());
+				}
+			};
+			try {
+				TurnResult result = game.sendMessageStreaming(request.sessionId(), request.conversation(),
+						request.text(), sink);
+				send(emitter, "result", result);
+			}
+			catch (ApiException e) {
+				send(emitter, "error", Map.of("status", e.status().value(), "error", e.code(), "message", e.getMessage()));
+			}
+			catch (RuntimeException e) {
+				log.error("Lượt nhắn tin (stream) lỗi", e);
+				send(emitter, "error", Map.of("status", 500, "error", "INTERNAL", "message",
+						"Máy chủ gặp lỗi, bạn thử lại nhé."));
+			}
+			emitter.complete();
+		});
+		return ResponseEntity.ok().header("X-Accel-Buffering", "no").header("Cache-Control", "no-cache, no-transform")
+				.body(emitter);
+	}
+
+	private static final Logger log = LoggerFactory.getLogger(GameController.class);
+	private static final long STREAM_TIMEOUT_MS = 180_000;
+	private static final ExecutorService STREAMS = Executors.newVirtualThreadPerTaskExecutor();
+
+	/** Gửi một sự kiện; trình duyệt đã đóng kết nối thì bỏ qua (lượt vẫn chạy xong ở máy chủ). */
+	private static void send(SseEmitter emitter, String name, Object data) {
+		try {
+			emitter.send(SseEmitter.event().name(name).data(data, MediaType.APPLICATION_JSON));
+		}
+		catch (IOException | IllegalStateException e) {
+			// Trình duyệt đã rời đi.
+		}
+	}
+
 	@PostMapping("/game/tool")
 	public TurnResult tool(@RequestBody ToolRequest request) {
 		return game.useTool(request.sessionId(), request.conversation(), request.tool(), request.lookup());
@@ -131,6 +195,12 @@ public class GameController {
 	@PostMapping("/game/receive")
 	public TurnResult receive(@RequestBody Dto.ReceiveRequest request) {
 		return game.receive(request.sessionId(), request.person());
+	}
+
+	/** Kết thúc cảnh gặp mặt: Rời đi, hoặc Từ chối nhận hàng. Người kia nói một câu kết rồi rời cảnh. */
+	@PostMapping("/game/leave")
+	public TurnResult leave(@RequestBody Dto.LeaveRequest request) {
+		return game.leave(request.sessionId(), request.person(), request.refuse());
 	}
 
 	/** Đọc một vật thể ngoài đời (bảng thông báo, áp phích). */

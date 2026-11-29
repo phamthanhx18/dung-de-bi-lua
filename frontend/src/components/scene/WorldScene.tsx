@@ -11,16 +11,19 @@ import {
   type RefObject,
   Suspense,
   useContext,
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from "react";
 import * as THREE from "three";
 
+import { Icon } from "@/components/Icon";
 import { artUrl, hasArt } from "@/lib/format";
-import type { Expression, ObjectView, PersonView } from "@/lib/types";
+import type { Expression, LapseScene, ObjectView, PersonView } from "@/lib/types";
 import { palette } from "@/styles/palette.generated";
 
+import { ActivityProps, AWAY_CAPTION, POSE_SPOTS, ROOMMATE_JOIN } from "./ActivityProps";
 import { Backdrop, skyAt } from "./Backdrop";
 import { GateDecor, RoomDecor, YardDecor } from "./Decor";
 import { Block, Bulb, Cyl, INK, mix, Motorbike, Pool, useTileTexture, useToonSteps } from "./parts";
@@ -56,6 +59,10 @@ export interface SceneCharacter {
 const DEFAULT_CHARACTER: SceneCharacter = { code: "khang", roommate: "Phúc" };
 /** Canvas của react-three-fiber là cây React riêng, nên nhân vật đi qua context đặt bên trong Canvas. */
 const CharacterContext = createContext<SceneCharacter>(DEFAULT_CHARACTER);
+/** Mã người ngoài đời đang rời cảnh sau một hành động chốt. */
+const LeavingContext = createContext<string | null>(null);
+/** Người rời cảnh đi bộ ra khỏi chỗ đứng trong chừng này giây rồi biến mất. */
+const LEAVE_SECONDS = 1.2;
 
 /** Hình bìa của bạn cùng phòng theo nhân vật. */
 const ROOMMATE_CUTOUT: Record<string, string> = { khang: "bia-dung/phuc.png", vy: "bia-dung/linh.png", han: "bia-dung/chi_my.png" };
@@ -100,6 +107,26 @@ export interface WorldSceneProps {
   speech: Speech | null;
   stick: RefObject<Stick>;
   onPick: (pick: ScenePick) => void;
+  /** Giờ trong ván có phần lẻ (phút), đang tua trong lúc thời gian trôi; null thì theo time. Đọc mỗi khung hình. */
+  clock?: RefObject<number | null>;
+  /** Hoạt động trong lúc chờ (cùng nguồn với chữ dẫn): tư thế, đồ vật, bạn cùng phòng, tranh minh họa. */
+  activity?: LapseScene | null;
+  /** Đang đi ngang cảnh này để sang nơi kế: nhân vật tự đi tới lối ra đó. */
+  transit?: string | null;
+  /** Dòng chú thích nhỏ trên đầu nhân vật (đang làm gì, đang đi đâu). */
+  caption?: SceneCaption | null;
+  /** Đổi số này thì máy quay khẽ nhích về phía nhân vật (tin nhắn hay cuộc gọi cắt ngang). */
+  focus?: number;
+  reducedMotion?: boolean;
+  /** Người ngoài đời đang rời cảnh (vừa nhận hàng, từ chối, xong giao dịch, hoặc người chơi rời đi). */
+  leaving?: string | null;
+}
+
+export interface SceneCaption {
+  icon: string | null;
+  text: string;
+  /** Tranh minh họa (art/export/) hiện kèm chữ, cho hoạt động diễn ra ngoài phòng. */
+  art?: string | null;
 }
 
 const EXPRESSION_FILES: Record<Expression, string> = {
@@ -160,7 +187,10 @@ function speechAnchor(
 const LAYOUTS: Record<string, PlaceLayout> = {
   [HOME]: { bounds: [-1.6, 2.7, -1.3, 2.3], spawn: { default: [0.9, -0.3], [YARD]: [-1.5, -1.2] } },
   [YARD]: { bounds: [-3.3, 3.3, -1.7, 2.2], spawn: { default: [1.7, -1.5], [GATE]: [2.9, 0.9] } },
-  [GATE]: { bounds: [-3.3, 3.3, -1.5, 2.2], spawn: { default: [0, -1.3], [YARD]: [0, -1.3], [HOME]: [0, -1.3] } },
+  [GATE]: {
+    bounds: [-3.3, 3.3, -1.5, 2.2],
+    spawn: { default: [0, -1.3], [YARD]: [0, -1.3], [HOME]: [0, -1.3], [BOOKSTORE]: [3.0, 1.6], [BANK]: [3.0, 1.6], [CAMPUS]: [3.0, 1.6] },
+  },
   [BOOKSTORE]: { bounds: [-3.3, 3.2, -0.5, 2.2], spawn: { default: [2.7, 0.6] } },
   [BANK]: { bounds: [-3.3, 3.2, -0.9, 2.2], spawn: { default: [2.7, 0.6] } },
   [CAMPUS]: { bounds: [-3.3, 3.2, -1.6, 2.2], spawn: { default: [2.7, 0.6] } },
@@ -174,6 +204,52 @@ const FACING = Math.atan2(CAMERA_POSITION.x, CAMERA_POSITION.z);
 const FORWARD = new THREE.Vector2(-CAMERA_POSITION.x, -CAMERA_POSITION.z).normalize();
 const RIGHT = new THREE.Vector2(-FORWARD.y, FORWARD.x);
 const WALK_SPEED = 3.4;
+/** Lúc thời gian trôi nhân vật đi nhanh hơn, để kịp qua cảnh trong vài giây. */
+const HURRY = 2.2;
+
+/** Lối ra của mỗi nơi theo nơi kế tiếp, để nhân vật đi tới đó khi chỉ đi ngang cảnh. */
+const EXITS: Record<string, Record<string, [number, number]>> = {
+  [HOME]: { default: [-1.6, -1.3] },
+  [YARD]: { [HOME]: [1.9, -1.6], default: [3.1, 1.2] },
+  [GATE]: { [YARD]: [0, -1.4], [HOME]: [0, -1.4], default: [3.0, 1.6] },
+  default: { default: [3.0, 1.6] },
+};
+
+function exitOf(place: string, next: string): [number, number] {
+  const table = EXITS[place] ?? EXITS.default;
+  return table[next] ?? table.default;
+}
+
+
+/** Màu nắng theo giờ: sáng sớm vàng, trưa trắng, chiều cam, tối xanh mực. */
+const SUN_KEYS: [number, THREE.Color][] = [
+  [6 * 60, mix(palette.xanhMucChuan, palette.vangDenSang, 0.4)],
+  [7 * 60 + 30, mix(palette.vangDenSang, palette.ngaSang, 0.25)],
+  [12 * 60, new THREE.Color(palette.ngaSang)],
+  [16 * 60, mix(palette.vangDenChuan, palette.doSang, 0.4)],
+  [19 * 60, new THREE.Color(palette.xanhMucChuan)],
+  [21 * 60, mix(palette.xanhMucToi, palette.xanhMucChuan, 0.5)],
+];
+
+/** Đặt nắng theo giờ (phút, có phần lẻ): màu, độ sáng, và hướng đi từ đông sang tây nên bóng đổ xoay theo. */
+function applySun(light: THREE.DirectionalLight, minutes: number) {
+  const keys = SUN_KEYS;
+  if (minutes <= keys[0][0]) {
+    light.color.copy(keys[0][1]);
+  } else if (minutes >= keys[keys.length - 1][0]) {
+    light.color.copy(keys[keys.length - 1][1]);
+  } else {
+    const index = keys.findIndex(([at]) => at >= minutes);
+    const [before, from] = keys[index - 1];
+    const [at, to] = keys[index];
+    light.color.lerpColors(from, to, (minutes - before) / (at - before));
+  }
+  light.intensity = 0.5 + daylightOf(minutes) * 1.3;
+  // 06:00 nắng rọi từ phía đông (+x), 19:00 đã sang tây; sau đó giữ nguyên, chỉ còn ánh trăng nhạt.
+  const t = THREE.MathUtils.clamp((minutes - 6 * 60) / (13 * 60), 0, 1);
+  const angle = Math.PI * (0.12 + 0.76 * t);
+  light.position.set(Math.cos(angle) * 8, 2.5 + Math.sin(angle) * 6, 5);
+}
 
 function minutesOf(time: string | null): number {
   if (!time) {
@@ -209,6 +285,33 @@ function CutoutImage({ image, size = [1.5, 1.5], ...mesh }: CutoutProps) {
 
 /** Bìa toàn thân 512×896. */
 const STANDING: [number, number] = [1.0, 1.75];
+
+/** Bìa toàn thân của người ngoài đời tại (x, z); đang rời cảnh thì đi bộ ra xa, thu nhỏ dần rồi biến mất. */
+function PersonCutout({ code, image, at }: { code: string; image: string; at: [number, number] }) {
+  const leaving = useContext(LeavingContext) === code;
+  const group = useRef<THREE.Group>(null);
+  const started = useRef<number | null>(null);
+  useFrame((state) => {
+    const body = group.current;
+    if (!body) return;
+    if (!leaving) {
+      started.current = null;
+      body.position.set(at[0], 0, at[1]);
+      body.scale.setScalar(1);
+      return;
+    }
+    started.current ??= state.clock.elapsedTime;
+    const t = Math.min(1, (state.clock.elapsedTime - started.current) / LEAVE_SECONDS);
+    body.position.set(at[0] + t * 2.4, Math.abs(Math.sin(t * 22)) * 0.06, at[1] + t * 0.8);
+    body.scale.setScalar(t < 0.65 ? 1 : Math.max(0, 1 - (t - 0.65) / 0.35));
+  });
+  return (
+    <group ref={group} position={[at[0], 0, at[1]]}>
+      <Cutout image={image} size={STANDING} position={[0, 0.875, 0]} />
+      {!leaving && <Pool radius={0.32} position={[0, 0.04, 0.05]} color={INK} opacity={0.22} />}
+    </group>
+  );
+}
 
 interface PickableProps {
   pick: ScenePick;
@@ -254,9 +357,28 @@ function Pickable({ pick, label, labelAt, stand, enabled, onGo, children }: Pick
   );
 }
 
-/** Máy quay đứng yên, chỉ lắc rất nhẹ theo chuột để cảnh có chiều sâu. */
-function CameraRig() {
+/** Máy quay nhích về phía nhân vật bao lâu (giây) và tối đa bao nhiêu phần quãng đường. */
+const NUDGE_SECONDS = 1.8;
+const NUDGE_AMOUNT = 0.1;
+
+interface CameraRigProps {
+  focus: number;
+  body: RefObject<THREE.Group | null>;
+  still: boolean;
+}
+
+/**
+ * Máy quay đứng yên, chỉ lắc rất nhẹ theo chuột để cảnh có chiều sâu. Khi focus đổi (tin nhắn, cuộc gọi cắt ngang
+ * lúc thời gian trôi) thì khẽ nhích về phía nhân vật rồi lùi về.
+ */
+function CameraRig({ focus, body, still }: CameraRigProps) {
+  const nudge = useRef({ key: focus, at: -1 });
+  const look = useRef(new THREE.Vector3());
+  const toward = useRef(new THREE.Vector3());
   useFrame((state) => {
+    if (nudge.current.key !== focus) {
+      nudge.current = { key: focus, at: state.clock.elapsedTime };
+    }
     // Màn hình dọc thì mở góc nhìn rộng hơn để vẫn thấy cả cảnh.
     const camera = state.camera as THREE.PerspectiveCamera;
     const fov = state.size.width < state.size.height ? 46 : 30;
@@ -264,9 +386,19 @@ function CameraRig() {
       camera.fov = fov;
       camera.updateProjectionMatrix();
     }
-    state.camera.position.x = CAMERA_POSITION.x + state.pointer.x * 0.35;
-    state.camera.position.y = CAMERA_POSITION.y + state.pointer.y * 0.2;
-    state.camera.lookAt(CAMERA_TARGET);
+    const since = state.clock.elapsedTime - nudge.current.at;
+    const amount =
+      !still && nudge.current.at >= 0 && since < NUDGE_SECONDS ? Math.sin((since / NUDGE_SECONDS) * Math.PI) * NUDGE_AMOUNT : 0;
+    const player = body.current?.position;
+    toward.current.set(player?.x ?? CAMERA_TARGET.x, 1.1, player?.z ?? CAMERA_TARGET.z);
+    state.camera.position.set(
+      CAMERA_POSITION.x + state.pointer.x * 0.35,
+      CAMERA_POSITION.y + state.pointer.y * 0.2,
+      CAMERA_POSITION.z,
+    );
+    state.camera.position.lerp(toward.current, amount);
+    look.current.copy(CAMERA_TARGET).lerp(toward.current, amount * 3);
+    state.camera.lookAt(look.current);
   });
   return null;
 }
@@ -313,6 +445,8 @@ function BunkFrame({ steps }: { steps: THREE.Texture }) {
 }
 
 interface RoomProps extends PlaceProps {
+  /** Bạn cùng phòng: ở chỗ quen, đứng làm cùng giữa phòng, hay cùng ra ngoài. */
+  roommate: "home" | "join" | "away";
   unread: boolean;
   lostMoney: boolean;
   rentNote: string | null;
@@ -322,9 +456,10 @@ interface RoomProps extends PlaceProps {
 }
 
 /** Phòng trọ của Khang: bàn học, laptop, điện thoại, giường, Phúc, cửa ra sân. */
-function Room({ steps, daylight, enabled, onGo, unread, lostMoney, rentNote, sky, minutes, lampPower }: RoomProps) {
+function Room({ steps, daylight, enabled, onGo, unread, lostMoney, rentNote, sky, minutes, lampPower, roommate: mate }: RoomProps) {
   const roommate = useContext(CharacterContext);
-  const standing = roommateStanding(roommate.code);
+  const standing = roommateStanding(roommate.code) && mate !== "away";
+  const spot: [number, number] = mate === "join" ? ROOMMATE_JOIN : ROOMMATE_SPOT;
   const tiles = useTileTexture(palette.goSang, palette.goChuan, 12, 10);
   const phone = useRef<THREE.Group>(null);
   const lamp = useRef<THREE.PointLight>(null);
@@ -460,13 +595,13 @@ function Room({ steps, daylight, enabled, onGo, unread, lostMoney, rentNote, sky
         <Pickable
           pick="roommate"
           label={roommate.roommate}
-          labelAt={[ROOMMATE_SPOT[0], 2.0, ROOMMATE_SPOT[1]]}
-          stand={[ROOMMATE_SPOT[0] + 0.8, ROOMMATE_SPOT[1] + 0.3]}
+          labelAt={[spot[0], 2.0, spot[1]]}
+          stand={[spot[0] + 0.8, spot[1] + 0.3]}
           enabled={enabled}
           onGo={onGo}
         >
-          <Pool radius={0.32} position={[ROOMMATE_SPOT[0], 0.04, ROOMMATE_SPOT[1]]} color={INK} opacity={0.22} />
-          <group position={[ROOMMATE_SPOT[0], 0, ROOMMATE_SPOT[1]]} rotation={[0, 0.35, 0]}>
+          <Pool radius={0.32} position={[spot[0], 0.04, spot[1]]} color={INK} opacity={0.22} />
+          <group position={[spot[0], 0, spot[1]]} rotation={[0, 0.35, 0]}>
             <Suspense fallback={null}>
               <Cutout image={ROOMMATE_FULL[roommate.code]} size={STANDING} position={[0, 0.875, 0]} />
             </Suspense>
@@ -483,7 +618,7 @@ function Room({ steps, daylight, enabled, onGo, unread, lostMoney, rentNote, sky
       >
         <Block steps={steps} size={[0.9, 0.14, 0.45]} position={[-2.4, 2.04, -0.1]} color={palette.ngaChuan} />
         {/* Chưa có bìa toàn thân: bạn cùng phòng nằm ngả lưng trên gối, ngoảnh nhẹ về phía máy quay */}
-        {!standing && (
+        {!standing && mate !== "away" && !roommateStanding(roommate.code) && (
           <group position={[-2.4, 2.4, 0.5]} rotation={[0, 0.3, 0]}>
             <Suspense fallback={null}>
               <Cutout image={ROOMMATE_CUTOUT[roommate.code] ?? "bia-dung/phuc.png"} size={[1.25, 1.25]} rotation={[-0.97, 0, 0]} />
@@ -559,8 +694,7 @@ function Courtyard({ steps, daylight, enabled, onGo, people, objects }: OutdoorP
           <Block steps={steps} size={[0.7, 0.04, 0.45]} position={[-2.7, 0.1, -2.25]} color={palette.goSang} />
           {landlady.present && landlady.image && (
             <Suspense fallback={null}>
-              <Cutout image={landlady.image} size={STANDING} position={[-2.7, 0.875, -1.9]} />
-              <Pool radius={0.32} position={[-2.7, 0.03, -1.8]} color={INK} opacity={0.22} />
+              <PersonCutout code={landlady.code} image={landlady.image} at={[-2.7, -1.9]} />
             </Suspense>
           )}
         </Pickable>
@@ -660,8 +794,7 @@ function Gate({ steps, daylight, enabled, onGo, people, objects }: OutdoorProps)
         >
           {shipper.image && (
             <Suspense fallback={null}>
-              <Cutout image={shipper.image} size={STANDING} position={[-1.9, 0.875, 0.7]} />
-              <Pool radius={0.32} position={[-1.9, 0.04, 0.75]} color={INK} opacity={0.22} />
+              <PersonCutout code={shipper.code} image={shipper.image} at={[-1.9, 0.7]} />
             </Suspense>
           )}
           <Motorbike steps={steps} color={palette.xanhMucSang} position={[-2.7, 0, 1.5]} />
@@ -721,8 +854,7 @@ function PersonSpot({
     >
       {person.present && person.image ? (
         <Suspense fallback={null}>
-          <Cutout image={person.image} size={STANDING} position={[at[0], 0.875, at[1]]} />
-          <Pool radius={0.32} position={[at[0], 0.04, at[1] + 0.05]} color={INK} opacity={0.22} />
+          <PersonCutout code={person.code} image={person.image} at={at} />
         </Suspense>
       ) : (
         // Chỗ người đó hay đứng: một tấm thảm nhỏ để biết bấm vào đâu.
@@ -963,15 +1095,23 @@ function Campus({ steps, daylight, enabled, onGo, people, objects }: OutdoorProp
   );
 }
 
-function World(props: WorldSceneProps) {
+function World(props: WorldSceneProps & { body: RefObject<THREE.Group | null> }) {
   const { time, expression, unread, lostMoney, rentNote, people, objects, interactive, speech, stick, onPick } = props;
+  const { clock, transit = null, caption = null, reducedMotion = false } = props;
   const character = useContext(CharacterContext);
   const place = props.place && LAYOUTS[props.place] ? props.place : HOME;
   const layout = LAYOUTS[place];
   const steps = useToonSteps();
   const minutes = minutesOf(time);
   const daylight = daylightOf(minutes);
-  const khang = useRef<THREE.Group>(null);
+  const khang = props.body;
+  const sun = useRef<THREE.DirectionalLight>(null);
+  const label = useRef<THREE.Group>(null);
+  // Hoạt động chỉ dựng khi đứng đúng nơi của nó (máy chủ đã chọn việc đứng chờ khi ở nơi khác).
+  const doing = props.activity && props.activity.place === place ? props.activity : null;
+  const pose = doing?.pose ?? null;
+  const asleep = pose === "GIUONG" && place === HOME;
+  const away = pose === "RA_NGOAI";
   const khangShadow = useRef<THREE.Mesh>(null);
   /** Chỗ Khang đang đi tới, và thứ sẽ dùng khi tới nơi. */
   const walk = useRef<{ target: [number, number] | null; pick: ScenePick | null }>({ target: null, pick: null });
@@ -992,12 +1132,36 @@ function World(props: WorldSceneProps) {
     previousPlace.current = place;
   }, [place, layout]);
 
+  // Đi ngang một cảnh trong lúc di chuyển: vừa hiện ra ở lối vào là đi thẳng tới lối ra sang nơi kế.
+  useEffect(() => {
+    if (transit) {
+      const [x, z] = exitOf(place, transit);
+      walk.current = { target: [x, z], pick: null };
+    }
+  }, [place, transit]);
+
+  // Thời gian trôi: đổi tư thế ngay trong khung hình đầu (cùng lúc chữ dẫn hiện), không đi bộ tới. Xong việc thì
+  // đứng lại ở chỗ vừa làm (ra ngoài thì vừa vào tới cửa, ngủ thì đứng dậy cạnh giường).
+  useLayoutEffect(() => {
+    if (!pose) {
+      return;
+    }
+    const spot = POSE_SPOTS[pose];
+    walk.current = { target: null, pick: null };
+    if (spot) {
+      khang.current?.position.set(spot[0], 0, spot[1]);
+    }
+  }, [pose, khang]);
+
   useFrame((state, delta) => {
     const body = khang.current;
     if (!body) {
       return;
     }
-    const step = WALK_SPEED * Math.min(delta, 0.1);
+    if (sun.current) {
+      applySun(sun.current, clock?.current ?? minutes);
+    }
+    const step = WALK_SPEED * (transit ? HURRY : 1) * Math.min(delta, 0.1);
     const push = stick.current;
     let moving = false;
     if (interactive && push && (push.x !== 0 || push.y !== 0)) {
@@ -1026,6 +1190,13 @@ function World(props: WorldSceneProps) {
     }
     body.position.y = moving ? Math.abs(Math.sin(state.clock.elapsedTime * 12)) * 0.07 : 0;
     khangShadow.current?.position.set(body.position.x, 0.04, body.position.z + 0.05);
+    if (asleep) {
+      label.current?.position.set(-2.4, 1.3, 0.9);
+    } else if (away) {
+      label.current?.position.set(...AWAY_CAPTION);
+    } else {
+      label.current?.position.set(body.position.x, 1.95, body.position.z);
+    }
   });
 
   const goTo = (pick: ScenePick, stand: [number, number]) => {
@@ -1046,10 +1217,9 @@ function World(props: WorldSceneProps) {
       <Backdrop steps={steps} daylight={daylight} minutes={skyMinute} place={place} />
       <ambientLight color={ambient} intensity={0.65 + daylight * 0.7} />
       <hemisphereLight args={[palette.ngaSang, palette.goChuan, 0.35 + daylight * 0.3]} />
+      {/* Nắng: hướng, màu, độ sáng đặt mỗi khung hình theo giờ (applySun) */}
       <directionalLight
-        position={[4, 7, 5]}
-        color={mix(palette.xanhMucSang, palette.ngaSang, daylight)}
-        intensity={0.5 + daylight * 1.3}
+        ref={sun}
         castShadow
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0005}
@@ -1075,6 +1245,7 @@ function World(props: WorldSceneProps) {
       ) : (
         <Room
           {...shared}
+          roommate={doing?.withRoommate ? (away ? "away" : "join") : "home"}
           unread={unread}
           lostMoney={lostMoney}
           rentNote={rentNote}
@@ -1107,11 +1278,33 @@ function World(props: WorldSceneProps) {
         </SceneHtml>
       )}
 
-      <Pool ref={khangShadow} radius={0.32} position={[0, 0.04, 0]} color={INK} opacity={0.22} />
-      <group ref={khang}>
+      {doing && place === HOME && <ActivityProps pose={doing.pose} props={doing.props} steps={steps} />}
+      <Pool ref={khangShadow} radius={0.32} position={[0, 0.04, 0]} color={INK} opacity={asleep || away ? 0 : 0.22} />
+      <group ref={khang} visible={!asleep && !away}>
         <Suspense fallback={null}>
           <Cutout image={playerCutout(character.code, EXPRESSION_FILES[expression])} size={STANDING} position={[0, 0.875, 0]} />
         </Suspense>
+      </group>
+      {/* Ngủ: nằm ngả trên giường tầng dưới, đầu ở phía gối */}
+      {asleep && place === HOME && (
+        <group position={[-2.4, 0.9, 0.9]} rotation={[0, 0.3, 0]}>
+          <Suspense fallback={null}>
+            <Cutout image={playerCutout(character.code, EXPRESSION_FILES.NEUTRAL)} size={STANDING} rotation={[-1.25, 0, 0]} />
+          </Suspense>
+        </group>
+      )}
+      <group ref={label}>
+        {caption && (
+          <SceneHtml position={[0, 0, 0]} zIndexRange={[5, 0]}>
+            <div className={`${styles.speech} ${styles.caption} ${caption.art ? styles.withArt : ""}`}>
+              {caption.art && hasArt(caption.art) && <img className={styles.vignette} src={artUrl(caption.art)} alt="" />}
+              <span className={styles.captionLine}>
+                {caption.icon && <Icon name={caption.icon} size={20} />}
+                <span>{caption.text}</span>
+              </span>
+            </div>
+          </SceneHtml>
+        )}
       </group>
     </>
   );
@@ -1132,13 +1325,16 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 
 /** Xóm trọ của Khang (phòng, sân, cổng) và các nơi quanh đó (tiệm sách, ngân hàng, trường). Canvas phủ kín trang, các màn 2D là HTML đè lên trên. */
 export default function WorldScene(props: WorldSceneProps) {
+  const body = useRef<THREE.Group>(null);
   return (
     <div className={styles.canvas} aria-hidden>
       <SceneBoundary>
         <Canvas flat shadows="percentage" dpr={[1, 1.5]} camera={{ position: CAMERA_POSITION.toArray(), fov: 30 }}>
-          <CameraRig />
+          <CameraRig focus={props.focus ?? 0} body={body} still={props.reducedMotion ?? false} />
           <CharacterContext.Provider value={props.character ?? DEFAULT_CHARACTER}>
-            <World {...props} />
+            <LeavingContext.Provider value={props.leaving ?? null}>
+              <World {...props} body={body} />
+            </LeavingContext.Provider>
           </CharacterContext.Provider>
         </Canvas>
       </SceneBoundary>

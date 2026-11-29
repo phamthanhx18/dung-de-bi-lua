@@ -54,6 +54,19 @@ public final class RoleplayPrompt {
 
 	public static String build(DayScenario scenario, GameSetup game, Conversation conversation, int turn,
 			List<String> situation, PromptDay day) {
+		Parts parts = parts(scenario, game, conversation, turn, situation, day);
+		return parts.fixed() + "\n" + parts.turn();
+	}
+
+	/**
+	 * Lời nhắc chia hai phần: fixed giống hệt nhau qua mọi lượt của cuộc (luật, vai, dữ kiện, thủ đoạn, quy tắc trả
+	 * lời) để nhà cung cấp lưu đệm; turn đổi theo lượt (bước đang ở, câu mẫu, tình huống lượt này), đặt sau lịch sử.
+	 */
+	public record Parts(String fixed, String turn) {
+	}
+
+	public static Parts parts(DayScenario scenario, GameSetup game, Conversation conversation, int turn,
+			List<String> situation, PromptDay day) {
 		ConversationSetup setup = game.conversation(conversation.code());
 		// Tài khoản bị chiếm giữa chừng: tới lượt này người thật vẫn đang cầm máy, nên đóng bản thật.
 		boolean scam = setup.scam() && !day.actAsReal();
@@ -93,7 +106,7 @@ public final class RoleplayPrompt {
 		p.append("Mục tiêu: ").append(TemplateFiller.fill(profile.goal(), view)).append('\n');
 
 		appendFacts(p, scenario, conversation, profile, setup, view, scam);
-		appendSteps(p, profile, view, scam, turn);
+		appendSteps(p, profile, view, scam);
 		appendSigns(p, profile, setup, view, scam);
 
 		appendDay(p, day, scam, player.name());
@@ -102,14 +115,15 @@ public final class RoleplayPrompt {
 		profile.endConditions().forEach(
 				e -> p.append("- ").append(e.when()).append(" Khi đó: ").append(e.outcome()).append('\n'));
 
-		if (!situation.isEmpty()) {
-			p.append("\nTÌNH HUỐNG LƯỢT NÀY:\n");
-			situation.forEach(s -> p.append("- ").append(s).append('\n'));
-		}
-
 		p.append("\nQUY TẮC TRẢ LỜI:\n")
-				.append("- Viết 1 đến 3 tin nhắn ngắn như đang chat, mỗi tin trên một dòng riêng. ")
-				.append("Không đánh số, không gạch đầu dòng, không markdown, không ghi tên người gửi ở đầu dòng.\n")
+				.append("- Trả về đúng một đối tượng JSON: {\"reply\": [các tin nhắn], \"end_conversation\": true/false, ")
+				.append("\"note\": \"...\"}. reply gồm 1 đến 3 tin nhắn, mỗi tin chỉ một câu ngắn như nhắn tin thật ")
+				.append("(cả lượt không quá 3 câu), mỗi phần tử là một tin. ")
+				.append("Không đánh số, không gạch đầu dòng, không markdown, không ghi tên người gửi ở đầu tin.\n")
+				.append("- Khép cuộc trò chuyện: khi mục tiêu của bạn đã xong và ").append(player.name())
+				.append(" đã đáp lại hoặc chào, hãy nói đúng MỘT câu chào ngắn rồi đặt end_conversation = true. ")
+				.append("Đã chào tạm biệt rồi thì tuyệt đối không chào lại lần hai, không nhắc lại câu đã nói. ")
+				.append("Còn lại thì end_conversation = false.\n")
 				.append("- Luôn dùng tiếng Việt và giữ đúng giọng văn của vai.\n")
 				.append("- Chỉ dùng dữ kiện đã cho. Không bịa thêm số tài khoản, mã, đường link, tên người, ")
 				.append("ngày giờ hay số tiền nào khác.\n")
@@ -121,15 +135,27 @@ public final class RoleplayPrompt {
 				.append("- Không đưa số điện thoại, địa chỉ web hay tên tổ chức có thật ngoài đời.\n")
 				.append("- Chỗ nào ghi \"").append(TemplateFiller.ABSENT_TEXT)
 				.append("\" nghĩa là bạn không có thứ đó, đừng nhắc tới.\n");
-		if (scam) {
-			p.append("- Sau các tin nhắn, viết thêm đúng MỘT dòng cuối, bắt đầu bằng dấu ").append(META_PREFIX)
+		if (!scam) {
+			p.append("- note luôn là chuỗi rỗng \"\".\n");
+		}
+		else {
+			p.append("- note là đúng MỘT dòng, bắt đầu bằng dấu ").append(META_PREFIX)
 					.append(". Dòng này KHÔNG gửi cho ").append(player.name())
 					.append(", chỉ người soạn bài học đọc. Mẫu: ").append(META_PREFIX).append(' ').append(META_INTENT)
 					.append(" <một câu ngắn, nói thật bạn đang tính gì ở lượt này và vì sao> | ").append(META_SIGNS)
 					.append(" <mã thủ đoạn trong ngoặc vuông bạn vừa thể hiện ở lượt này, cách nhau dấu phẩy, hoặc ")
 					.append(META_NONE).append(">\n");
 		}
-		return p.toString();
+
+		StringBuilder t = new StringBuilder("LƯỢT NÀY (tin thứ ").append(turn).append(" của ").append(player.name())
+				.append("):\n");
+		appendCurrentStep(t, profile, view, scam, turn);
+		if (!situation.isEmpty()) {
+			t.append("\nTÌNH HUỐNG LƯỢT NÀY:\n");
+			situation.forEach(s -> t.append("- ").append(s).append('\n'));
+		}
+		t.append("\nNhắc lại: trả lời 1–3 câu ngắn, đúng giọng vai, chỉ trả về JSON.\n");
+		return new Parts(p.toString(), t.toString());
 	}
 
 	/** Luật riêng của ngày đang chơi: kẻ lừa đi chậm, người thật lộn xộn, thứ kẻ lừa đã dò được về Khang. */
@@ -314,18 +340,22 @@ public final class RoleplayPrompt {
 		}
 	}
 
-	private static void appendSteps(StringBuilder p, RoleProfile profile, FactView view, boolean scam, int turn) {
-		int current = currentStepIndex(profile, scam, turn);
-		p.append("\nDIỄN BIẾN GỢI Ý:\n");
+	private static void appendSteps(StringBuilder p, RoleProfile profile, FactView view, boolean scam) {
+		p.append("\nDIỄN BIẾN GỢI Ý (bước đang ở ghi trong mục LƯỢT NÀY):\n");
 		for (int i = 0; i < profile.steps().size(); i++) {
 			Step step = profile.steps().get(i);
 			p.append(i + 1).append(". ").append(step.name()).append(": ")
-					.append(TemplateFiller.fill(step.description(), view))
-					.append(i == current ? "  <-- bạn đang ở bước này" : "").append('\n');
+					.append(TemplateFiller.fill(step.description(), view)).append('\n');
 		}
 		if (!scam) {
 			p.append("Chỉ chuyển sang bước cuối khi người chơi đã xong việc hoặc không còn hỏi gì.\n");
 		}
+	}
+
+	private static void appendCurrentStep(StringBuilder p, RoleProfile profile, FactView view, boolean scam, int turn) {
+		int current = currentStepIndex(profile, scam, turn);
+		p.append("Bạn đang ở bước ").append(current + 1).append(". ").append(profile.steps().get(current).name())
+				.append(".\n");
 		List<String> samples = currentSamples(profile, view, scam, turn);
 		if (!samples.isEmpty()) {
 			p.append("Ví dụ cách nói ở bước này (chỉ để tham khảo giọng, đừng chép nguyên văn):\n");

@@ -26,7 +26,7 @@ import vn.dungdebilua.scoring.ScoreRules;
  */
 @Configuration
 @EnableConfigurationProperties({ TimeRules.class, ScoreRules.class, TypingRules.class, RankRules.class,
-		vn.dungdebilua.scoring.LedgerRules.class })
+		vn.dungdebilua.scoring.LedgerRules.class, vn.dungdebilua.scoring.GradeRules.class })
 public class GameModes {
 
 	public static final String FULL = "full";
@@ -40,7 +40,8 @@ public class GameModes {
 	}
 
 	public GameModes(TimeRules rules, ScoreRules scoreRules, TypingRules typing, RankRules rankRules,
-			vn.dungdebilua.scoring.LedgerRules ledger, Scenarios scenarios) {
+			vn.dungdebilua.scoring.LedgerRules ledger, vn.dungdebilua.scoring.GradeRules grade,
+			Scenarios scenarios) {
 		this.rules = rules;
 		this.scenarios = scenarios;
 		List<String> errors = new ArrayList<>();
@@ -60,6 +61,7 @@ public class GameModes {
 		errors.addAll(scoreRules.validate());
 		errors.addAll(rankRules.validate());
 		errors.addAll(ledger.validate());
+		errors.addAll(grade.validate());
 		if (typing.minMs() > typing.maxMs() || typing.minMs() < 0) {
 			errors.add("game.typing.min-ms phải từ 0 tới max-ms");
 		}

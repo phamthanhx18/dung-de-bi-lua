@@ -88,7 +88,8 @@ class RefereeServiceTest {
 		assertThat(request.schema().get("additionalProperties").asBoolean()).isFalse();
 		List<String> required = new ArrayList<>();
 		request.schema().get("required").forEach(n -> required.add(n.asText()));
-		assertThat(required).containsExactly("hanh_dong", "dau_hieu", "lo_thong_tin", "bieu_cam", "nhan_xet", "loai_tin");
+		assertThat(required).containsExactly("hanh_dong", "dau_hieu", "lo_thong_tin", "bieu_cam", "nhan_xet", "loai_tin",
+				"chao_tam_biet", "cau_hoi_an_toan");
 		List<String> codes = new ArrayList<>();
 		request.schema().get("properties").get("dau_hieu").get("items").get("enum")
 				.forEach(n -> codes.add(n.asText()));

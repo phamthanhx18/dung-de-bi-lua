@@ -37,6 +37,63 @@ async function requestAt<T>(url: string, body?: unknown): Promise<T> {
 
 const post = <T,>(path: string, body: unknown) => request<T>(path, body);
 
+/**
+ * Một lượt nhắn tin qua Server-Sent Events: onPreview nhận các bong bóng người kia đang viết (null là bỏ bản xem
+ * trước), rồi trả về TurnResult như /message. Trình duyệt hoặc mạng không đọc được luồng thì gọi /message thường.
+ */
+async function sendStreaming(
+  sessionId: string,
+  conversation: string,
+  text: string,
+  onPreview: (bubbles: string[] | null) => void,
+): Promise<TurnResult> {
+  let response: Response;
+  try {
+    response = await fetch("/api/game/message/stream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+      body: JSON.stringify({ sessionId, conversation, text }),
+    });
+  } catch {
+    throw new ApiError(0, "NETWORK", NETWORK_MESSAGE);
+  }
+  if (!response.ok || !response.body) {
+    const data = await response.json().catch(() => null);
+    throw new ApiError(response.status, data?.error ?? "UNKNOWN", data?.message ?? NETWORK_MESSAGE);
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read().catch(() => ({ value: undefined, done: true }));
+    if (value) {
+      buffer += decoder.decode(value, { stream: true });
+    }
+    let end = buffer.search(/\r?\n\r?\n/);
+    while (end >= 0) {
+      const block = buffer.slice(0, end);
+      buffer = buffer.slice(end).replace(/^\r?\n\r?\n/, "");
+      let event = "message";
+      const data: string[] = [];
+      for (const line of block.split(/\r?\n/)) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) data.push(line.slice(5).replace(/^ /, ""));
+      }
+      const payload = data.length ? JSON.parse(data.join("\n")) : null;
+      if (event === "preview") onPreview(payload?.bubbles ?? []);
+      else if (event === "reset") onPreview(null);
+      else if (event === "result") return payload as TurnResult;
+      else if (event === "error") {
+        throw new ApiError(payload?.status ?? 500, payload?.error ?? "UNKNOWN", payload?.message ?? NETWORK_MESSAGE);
+      }
+      end = buffer.search(/\r?\n\r?\n/);
+    }
+    if (done) {
+      throw new ApiError(0, "NETWORK", NETWORK_MESSAGE);
+    }
+  }
+}
+
 export const api = {
   modes: () => request<ModeView[]>("modes"),
   start: (mode: string, nickname: string, day = 1, character = "khang") =>
@@ -66,6 +123,7 @@ export const api = {
   resume: (sessionId: string) => post<TurnResult>("resume", { sessionId }),
   sendMessage: (sessionId: string, conversation: string, text: string) =>
     post<TurnResult>("message", { sessionId, conversation, text }),
+  sendMessageStreaming: sendStreaming,
   useTool: (sessionId: string, conversation: string, tool: string, lookup?: string) =>
     post<TurnResult>("tool", { sessionId, conversation, tool, lookup }),
   performAction: (sessionId: string, conversation: string, action: string, channel: "QUAY" | null = null) =>
@@ -80,6 +138,9 @@ export const api = {
   talk: (sessionId: string, person: string, text: string) => post<TurnResult>("talk", { sessionId, person, text }),
   /** Nhận hàng tận tay từ người đang đứng chờ (shipper ở cổng). */
   receive: (sessionId: string, person: string) => post<TurnResult>("receive", { sessionId, person }),
+  /** Kết thúc cảnh gặp mặt: Rời đi, hoặc Từ chối nhận hàng (refuse). */
+  leave: (sessionId: string, person: string, refuse: boolean) =>
+    post<TurnResult>("leave", { sessionId, person, refuse }),
   inspect: (sessionId: string, object: string) => post<TurnResult>("inspect", { sessionId, object }),
   waitForNext: (sessionId: string) => post<TurnResult>("wait", { sessionId }),
   end: (sessionId: string) => post<Report>("end", { sessionId }),

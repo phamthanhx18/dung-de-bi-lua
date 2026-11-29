@@ -21,6 +21,8 @@ export interface MessageView {
   attachment: string | null;
   /** Tin này là thẻ thông tin chuyển khoản (text rỗng). */
   card: PaymentCard | null;
+  /** Chữ trên ảnh giấy tờ gửi kèm: mã ô trong khung → nội dung. */
+  document?: Record<string, string> | null;
 }
 
 export interface ActionView {
@@ -125,6 +127,10 @@ export interface ConversationView {
   verifyMinutes: number;
   /** Đã chốt nhưng còn đổi được: mới hẹn lại, hoặc nhận lời bằng lời mà chưa bấm nút nào. */
   changeable: boolean;
+  /** Người gửi đã khép cuộc (đã chào) lúc HH:mm: tin nhắn thêm chỉ hiện "Đã xem". null là còn trò chuyện. */
+  busySince: string | null;
+  /** Loại liên lạc (khai trong kịch bản, giống nhau ở bản thật và bản lừa): quyết định dòng trạng thái ở đầu khung chat. */
+  contactType: "SAVED" | "UNKNOWN" | "BUSINESS" | "CALL";
 }
 
 export type RequestType =
@@ -221,6 +227,41 @@ export interface GameView {
   player: PlayerView;
   /** Việc nhân vật làm khi bấm Chờ ở khung giờ này; null thì nút ghi "Chờ tới HH:MM". */
   lapseScene: LapseScene | null;
+  /** Việc bắt buộc trong ngày ("Hôm nay của …"), theo thứ tự tin tới. */
+  tasks: TaskView[];
+  /** Kế hoạch riêng trong ngày (không bắt buộc); cancelled khi đã phải hủy vì hết tiền. */
+  plans: PlanView[];
+  /** Bấm Chờ thì máy chủ dừng trước hạn của người đang đợi bấy nhiêu phút, để nhắc. */
+  reminderMinutes: number;
+}
+
+export interface PlanView {
+  code: string;
+  time: string;
+  text: string;
+  cost: number;
+  cancelled: boolean;
+}
+
+/** Một hậu quả ở biên bản; happened = false là ngày đã hết trước khi nó kịp xảy ra. */
+export interface ConsequenceReport {
+  code: string;
+  text: string;
+  at: string | null;
+  cause: string;
+  hint: string | null;
+  happened: boolean;
+}
+
+/** Một việc bắt buộc trong ngày. Trạng thái chỉ dựa vào việc người chơi đã làm, không lộ bản thật hay lừa. */
+export interface TaskView {
+  conversation: string;
+  text: string;
+  deadline: string | null;
+  /** Khoản bắt buộc phải trả (in đậm). */
+  main: boolean;
+  status: "WAITING" | "PENDING" | "HANDLED" | "OVERDUE";
+  at: string | null;
 }
 
 /** Nhân vật đang chơi; không phải dữ kiện ẩn. code: khang | vy | han. */
@@ -273,8 +314,51 @@ export interface SignReport {
   portrayal: string;
   /** Kẻ lừa đã dùng thủ đoạn này trong cuộc; false là còn định dùng mà chưa kịp. */
   shown: boolean;
-  /** Người chơi đã chỉ ra. */
+  /** Người chơi đã bắt được (tự nêu ra, hoặc đã có bằng chứng kết luận). */
   spotted: boolean;
+  /** SPOTTED: tự nêu ra, chất vấn; VERIFIED: bằng chứng của bạn đã vạch ra. */
+  caughtBy: "SPOTTED" | "VERIFIED" | null;
+  /** Vị trí tin đầu tiên thể hiện thủ đoạn này (khớp MessageView.id); null nếu không rõ. */
+  messageIndex: number | null;
+}
+
+export type SituationOutcome =
+  | "CAUGHT"
+  | "REJECTED"
+  | "IGNORED_SCAM"
+  | "TRAPPED"
+  | "HANDLED_REAL"
+  | "IGNORED_REAL"
+  | "WRONGED_REAL"
+  | "OFF_TARGET";
+
+/** Điểm một tình huống ở biên bản: kết cục, điểm, điểm tối đa, từng dòng. */
+export interface SituationGrade {
+  outcome: SituationOutcome;
+  points: number;
+  max: number;
+  lines: { text: string; points: number }[];
+}
+
+/** Điểm cuối ngày: score trên maxScore (chỉ tính những gì đã xảy ra); rankingScore = điểm × độ khó. */
+export interface Grade {
+  score: number;
+  maxScore: number;
+  percent: number;
+  difficulty: number;
+  rankingScore: number;
+}
+
+/** Một việc bắt buộc ở biên bản. */
+export interface TaskReport {
+  conversation: string;
+  text: string;
+  main: boolean;
+  deadline: string | null;
+  status: "DONE" | "LATE" | "MISSED";
+  at: string | null;
+  points: number;
+  note: string | null;
 }
 
 /** Một việc người chơi đã làm trong tình huống; time null là không gắn giờ. */
@@ -306,8 +390,10 @@ export interface ConversationReport {
   consequence: string | null;
   /** Đường tối ưu của ván này (chỉ ở biên bản). null với cuộc không chấm điểm (Mẹ). */
   optimalPath: OptimalPath | null;
-  /** Điểm tình huống này; null nếu không chấm (Mẹ) hoặc chưa gặp. */
+  /** Sổ hành động (bạn đã làm gì); null nếu không chấm (Mẹ) hoặc chưa gặp. */
   score: SituationScore | null;
+  /** Điểm tình huống này; null nếu không chấm (Mẹ) hoặc chưa gặp. */
+  grade: SituationGrade | null;
   /** Vì sao quyết định đúng là như vậy; chỉ có khi người chơi quyết định sai hoặc bỏ lửng. */
   explanation: string | null;
   /** Cuộc trò chuyện kèm ý đồ ẩn của kẻ lừa; rỗng với người thật. */
@@ -337,33 +423,6 @@ export interface SituationScore {
   optimalMinutes: number | null;
   abandoned: boolean;
   decisionLabel: string | null;
-}
-
-export interface RankingBonus {
-  code: "TIME" | "MONEY" | "QUESTION" | "RELATIONSHIP";
-  label: string;
-  detail: string | null;
-  points: number;
-}
-
-export interface RankingMultiplier {
-  code: "PERFECT" | "DIFFICULTY";
-  label: string;
-  value: number;
-  applied: boolean;
-}
-
-/** Điểm xếp hạng = (tổng tình huống + thưởng) × các hệ số, làm tròn xuống. */
-export interface Ranking {
-  situationTotal: number;
-  situations: { code: string; sender: string; total: number }[];
-  /** Sổ chung của ngày (đi lại). */
-  dayLines: LedgerLine[];
-  dayTotal: number;
-  bonuses: RankingBonus[];
-  bonusTotal: number;
-  multipliers: RankingMultiplier[];
-  total: number;
 }
 
 export interface Standing {
@@ -444,7 +503,14 @@ export interface OptimalPath {
   decision: string | null;
 }
 
-export type Title = "SHARP_EYE" | "CLEAR_HEADED" | "CLOSE_CALL" | "VICTIM" | "BROKE" | "PARANOID";
+export type Title =
+  | "SCAMMED"
+  | "HERMIT"
+  | "DETECTIVE"
+  | "CLEAR_HEADED"
+  | "ALERT_ENOUGH"
+  | "CLOSE_CALL"
+  | "EASY_PREY";
 
 /** Một chế độ chơi ở trang chủ. */
 export interface ModeView {
@@ -473,6 +539,8 @@ export interface Report {
   title: Title;
   titleLabel: string;
   stamp: string;
+  /** Con dấu in đỏ (đã mất tiền cho kẻ lừa). */
+  titleDanger: boolean;
   endReason: string | null;
   balance: number;
   moneyLost: number;
@@ -482,10 +550,19 @@ export interface Report {
   rentSummary: string;
   conversations: ConversationReport[];
   scoreEvents: ScoreEventView[];
-  ranking: Ranking;
+  grade: Grade;
+  tasks: TaskReport[];
+  /** Hậu quả đã thật sự xảy ra trong ván. */
+  happened: string[];
+  /** Hậu quả có cốt truyện: đã xảy ra (theo giờ), rồi những gì lẽ ra sẽ tới. */
+  consequences: ConsequenceReport[];
+  /** 2–3 việc nên thử lần sau, đều làm được trong game. */
+  tips: string[];
+  signsShown: number;
+  signsCaught: number;
   /** Hạng trên bảng xếp hạng; null nếu máy chủ chưa ghi được kết quả. */
   standing: Standing | null;
-  /** Câu trêu dưới con dấu, AI viết riêng cho ván (hoặc câu dự phòng). */
+  /** Lời nhận xét chính dưới con dấu, AI viết riêng cho ván (hoặc câu dự phòng). */
   tease: string | null;
   /** Dòng nghiêm túc cố định theo danh hiệu. */
   seriousLine: string;
@@ -500,10 +577,20 @@ export const TOOL_LOOKUP = "TRA_CUU";
 export const TOOL_ROOMMATE = "HOI_BAN_CUNG_PHONG";
 export const TOOL_BLOCK = "CHAN_BAO_CAO";
 
-/** Cảnh tua giờ: nhãn nút, icon (art/export/icon/icon-<tên>.svg), lời dẫn khi bấm, câu khi tin kế tiếp cắt ngang. */
+/**
+ * Hoạt động khi tua giờ: nguồn duy nhất cho chữ (nhãn nút, lời dẫn, câu cắt ngang) và cảnh 3D (địa điểm, tư thế,
+ * đồ vật, tranh minh họa). pose: BAN | GIUA_PHONG | GIUONG | RA_NGOAI | DUNG_CHO.
+ */
 export interface LapseScene {
+  code: string;
   label: string;
   icon: string | null;
+  place: string;
+  pose: string;
+  props: string[];
+  withRoommate: boolean;
+  /** Tranh minh họa trong art/export/ (khi nhân vật ra khỏi phòng). */
+  art: string | null;
   narration: string | null;
   interrupt: string | null;
 }

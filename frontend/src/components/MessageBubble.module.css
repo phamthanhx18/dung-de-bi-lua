@@ -152,3 +152,19 @@
   /* Số tài khoản không bao giờ bị ngắt giữa chừng. */
   white-space: nowrap;
 }
+
+/* Xem lại từ biên bản: tin có dấu hiệu được viền vàng, kèm tên dấu hiệu */
+.highlighted .bubble {
+  outline: var(--vien-mong);
+  outline-color: var(--chu-y);
+  outline-offset: 2px;
+}
+
+.signMark {
+  align-self: flex-start;
+  padding: 0 var(--kc-8);
+  border-radius: var(--bo-vua);
+  background: var(--chu-y-nhat);
+  font: var(--chu-12);
+  font-weight: 600;
+}

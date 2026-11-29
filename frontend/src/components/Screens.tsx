@@ -4,7 +4,9 @@ import { NICKNAME_MAX, nicknameProblem } from "@/lib/nickname";
 import type { DayView, GameView, ModeView } from "@/lib/types";
 
 import { Button } from "./Button";
+import { HOME_TEXT, RulesList } from "./HomeModals";
 import { Icon } from "./Icon";
+import { TaskNote } from "./TaskNote";
 import styles from "./Screens.module.css";
 
 /** "khoảng 10 phút" từ số giây thật của cả ngày. */
@@ -12,7 +14,7 @@ function lengthOf(mode: ModeView): string {
   return `khoảng ${Math.max(1, Math.round(mode.realSeconds / 60))} phút`;
 }
 
-/** Trang chủ: logo, biệt danh, chọn chế độ chơi, Bắt đầu, Hướng dẫn, Bảng xếp hạng. */
+/** Trang chủ: logo, biệt danh, chọn chế độ chơi, Bắt đầu, và bốn nút phụ (Hướng dẫn, Xếp hạng, Thi đua, Giới thiệu). */
 export function HomeScreen({
   modes,
   mode,
@@ -24,6 +26,7 @@ export function HomeScreen({
   onGuide,
   onLeaderboard,
   onContest = () => {},
+  onAbout = () => {},
   resume = null,
   onResume = () => {},
   weekHolder = null,
@@ -45,6 +48,7 @@ export function HomeScreen({
   onLeaderboard: () => void;
   /** Mở trang minh họa Chương trình thi đua. */
   onContest?: () => void;
+  onAbout?: () => void;
 }) {
   const problem = nicknameProblem(nickname);
   const shown = nicknameError ?? (nickname.trim() === "" ? null : problem);
@@ -65,7 +69,7 @@ export function HomeScreen({
             >
               <strong>{item.name}</strong>
               <span>{item.description}</span>
-              <span className={styles.caption}>
+              <span className={`${styles.caption} ${styles.modeTime}`}>
                 {item.startTime}–{item.endTime} · {lengthOf(item)}
               </span>
             </button>
@@ -107,13 +111,16 @@ export function HomeScreen({
       </Button>
       <div className={styles.homeLinks}>
         <Button variant="secondary" onClick={onGuide}>
-          Hướng dẫn
+          {HOME_TEXT.nut.huong_dan}
         </Button>
         <Button variant="secondary" onClick={onLeaderboard}>
-          Bảng xếp hạng
+          {HOME_TEXT.nut.xep_hang}
         </Button>
         <Button variant="secondary" onClick={onContest}>
-          Chương trình thi đua
+          {HOME_TEXT.nut.thi_dua}
+        </Button>
+        <Button variant="secondary" onClick={onAbout}>
+          {HOME_TEXT.nut.gioi_thieu}
         </Button>
       </div>
       {weekHolder && <span className={styles.caption}>Mắt thần của tuần: {weekHolder}</span>}
@@ -121,59 +128,12 @@ export function HomeScreen({
   );
 }
 
-/**
- * Luật chơi trong 5 dòng. Số tiền, tên khoản bắt buộc và hạn lấy theo nhân vật và ngày đang chơi; chưa có ván (mở từ
- * trang chủ) thì nói chung. Ngày rút gọn chỉ có dòng 1, 3, 4. Không ghi con số điểm nào.
- */
-export function RulesCard({
-  game = null,
-  short = false,
-  onClose,
-  closeLabel = "Đã hiểu",
-}: {
-  game?: GameView | null;
-  short?: boolean;
-  onClose: () => void;
-  closeLabel?: string;
-}) {
-  const goal = game
-    ? `Mục tiêu: giữ đủ ${formatMoney(game.rent)} ${lower(game.player.obligationName)} trước ${game.rentDeadline}, và đừng để ai lừa.`
-    : "Mục tiêu: giữ đủ tiền cho khoản phải trả trong ngày trước hạn, và đừng để ai lừa.";
-  const lines: [string, string, boolean][] = [
-    ["tien", goal, true],
-    [
-      "giuong",
-      "Đồng hồ chạy thật: mỗi giây là hơn một phút trong game. Ai nhắn cũng có hạn chờ, bỏ lửng là mất điểm.",
-      false,
-    ],
-    [
-      "da-xac-minh",
-      "Không ai đoán được qua tin nhắn: muốn biết thật hay giả thì phải kiểm chứng, bằng cách gọi lại số đã lưu, tra cứu, hỏi bạn cùng phòng, hoặc đi tới tận nơi.",
-      true,
-    ],
-    [
-      "thong-bao",
-      "Việc nào cũng phải chốt: Làm theo, Hẹn lại, Từ chối, hoặc Chặn và báo cáo. Mỗi việc chỉ chốt một lần.",
-      true,
-    ],
-    [
-      "canh-bao",
-      "Điểm cao khi làm đúng, đủ và kịp: thiếu bước bị trừ, thừa bước cũng bị trừ, làm vội mà sai bị trừ nặng nhất.",
-      false,
-    ],
-  ];
-  const shown = lines.filter(([, , inShort]) => !short || inShort);
+/** Luật chơi (chữ ở src/content/home.vi.json), hiện trước khi vào phòng ở ván đầu. */
+export function RulesCard({ onClose, closeLabel = "Đã hiểu" }: { onClose: () => void; closeLabel?: string }) {
   return (
-    <section className={styles.card} role="dialog" aria-label="Luật chơi">
-      <h1>{short ? "Luật chơi" : "Luật chơi trong 5 dòng"}</h1>
-      <ol className={styles.guide}>
-        {shown.map(([icon, text]) => (
-          <li key={text}>
-            <Icon name={icon} size={24} />
-            <span>{text}</span>
-          </li>
-        ))}
-      </ol>
+    <section className={`${styles.card} ${styles.wide}`} role="dialog" aria-label={HOME_TEXT.huong_dan.luat.tieu_de}>
+      <h1>{HOME_TEXT.huong_dan.luat.tieu_de}</h1>
+      <RulesList />
       <Button onClick={onClose}>{closeLabel}</Button>
     </section>
   );
@@ -303,6 +263,7 @@ export function DayIntro({ game, onEnter }: { game: GameView; onEnter: () => voi
           đủ thì ngày dừng ngay.
         </p>
       )}
+      <TaskNote owner={game.player.shortName} tasks={game.tasks} plans={game.plans} />
       <p className={styles.caption}>Vào phòng là đồng hồ bắt đầu chạy. Cần nghĩ lâu thì bấm Tạm dừng.</p>
       <Button onClick={onEnter}>Vào phòng</Button>
     </section>

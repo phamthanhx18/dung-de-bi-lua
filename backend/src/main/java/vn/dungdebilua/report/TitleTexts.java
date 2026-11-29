@@ -17,16 +17,21 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import vn.dungdebilua.scoring.Title;
 
 /**
- * Lời cố định cho từng danh hiệu, đọc từ titles.json: bốn câu trêu dự phòng (khi AI lỗi hoặc viết sai luật) và một
- * dòng nghiêm túc hiện dưới câu trêu. Thiếu danh hiệu nào hoặc sai số câu thì ứng dụng không khởi động.
+ * Lời cố định cho từng nhãn, đọc từ titles.json: giọng AI phải dùng, ba câu nhận xét dự phòng (khi AI lỗi hoặc
+ * viết hai lần đều sai luật, mâu thuẫn) và một dòng nghiêm túc hiện dưới lời nhận xét. Thiếu nhãn nào hoặc sai số câu
+ * thì ứng dụng không khởi động.
  */
 @Component
 public class TitleTexts {
 
 	static final String RESOURCE = "titles.json";
-	public static final int FALLBACK_COUNT = 4;
+	public static final int FALLBACK_COUNT = 3;
 
-	record Entry(@JsonProperty("cau_treu_du_phong") List<String> fallbacks,
+	/** Chỗ điền trong câu dự phòng: các việc bắt buộc đã bỏ lỡ, số tiền đã mất. */
+	public static final String MISSED_TASKS = "[[VIEC_BO_LO]]";
+	public static final String MONEY_LOST = "[[TIEN_MAT]]";
+
+	record Entry(@JsonProperty("giong") String tone, @JsonProperty("cau_du_phong") List<String> fallbacks,
 			@JsonProperty("loi_nghiem_tuc") String seriousLine) {
 	}
 
@@ -55,11 +60,14 @@ public class TitleTexts {
 				errors.add(title + ": thiếu");
 				continue;
 			}
+			if (entry.tone() == null || entry.tone().isBlank()) {
+				errors.add(title + ": thiếu giọng");
+			}
 			if (entry.fallbacks() == null || entry.fallbacks().size() != FALLBACK_COUNT) {
-				errors.add(title + ": cần đúng " + FALLBACK_COUNT + " câu trêu dự phòng");
+				errors.add(title + ": cần đúng " + FALLBACK_COUNT + " câu dự phòng");
 			}
 			else {
-				entry.fallbacks().stream().filter(line -> rules.problem(line) != null)
+				entry.fallbacks().stream().map(TitleTexts::sample).filter(line -> rules.problem(line) != null)
 						.forEach(line -> errors.add(title + ": câu \"" + line + "\" " + rules.problem(line)));
 			}
 			if (entry.seriousLine() == null || entry.seriousLine().isBlank()) {
@@ -73,7 +81,21 @@ public class TitleTexts {
 		return entries.get(title).fallbacks();
 	}
 
+	public String tone(Title title) {
+		return entries.get(title).tone();
+	}
+
 	public String seriousLine(Title title) {
 		return entries.get(title).seriousLine();
+	}
+
+	/** Câu dự phòng đã điền chỗ trống. */
+	public static String fill(String line, String missedTasks, String moneyLost) {
+		return line.replace(MISSED_TASKS, missedTasks).replace(MONEY_LOST, moneyLost);
+	}
+
+	/** Điền một mẫu dài có thể gặp, để kiểm luật độ dài lúc khởi động. */
+	private static String sample(String line) {
+		return fill(line, "việc “Đóng tiền trọ cho cô Sáu”", "1.200.000 đ");
 	}
 }

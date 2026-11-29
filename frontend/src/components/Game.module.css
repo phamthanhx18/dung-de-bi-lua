@@ -225,29 +225,70 @@
   display: contents;
 }
 
-.guideToggle {
+/* Có thẻ thông báo ở trên cùng: chỉ còn tờ lịch, bỏ câu dẫn và nút. */
+.guideQuiet .guide > p,
+.guideQuiet .guideButtons {
   display: none;
 }
 
-/* Màn chuyển cảnh khi đi từ nơi này sang nơi khác. */
-.travel {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
+.taskHead {
+  position: relative;
+}
+
+.taskHead > :first-child {
+  margin-right: var(--kc-32);
+}
+
+/* Nút thu gọn ở góc tờ lịch: mũi tên quay xuống. */
+.taskToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  color: var(--chu-chinh);
+  cursor: pointer;
+}
+
+.taskToggle > * {
+  transform: rotate(-90deg);
+}
+
+.taskToggle:active,
+.taskBar:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+/* Khung đã thu gọn: một dòng nhỏ sát đáy màn hình, bấm để mở lại. */
+.taskBar {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: var(--kc-8);
-  background: var(--nhan-toi);
-  color: var(--nen-chinh);
-  animation: fade 0.25s ease-out;
+  margin-top: auto;
+  padding: var(--kc-4) var(--kc-16);
+  border: var(--vien-mong);
+  border-radius: var(--bo-vua);
+  background: var(--nen-chinh);
+  box-shadow: var(--bong-khoi);
+  color: var(--chu-chinh);
+  font: var(--chu-14);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-.travel strong {
-  font: var(--chu-32);
+.taskBar > :last-child {
+  transform: rotate(90deg);
 }
 
+/* Màn chuyển cảnh khi đi từ nơi này sang nơi khác. */
 @keyframes fade {
   from {
     opacity: 0;
@@ -446,49 +487,7 @@
     font: var(--chu-14);
   }
 
-  .guideWrap {
-    display: none;
-  }
 
-  .guideWrapOpen {
-    display: contents;
-  }
-
-  .guideToggle {
-    display: flex;
-    align-items: center;
-    gap: var(--kc-8);
-    margin-top: auto;
-    padding: var(--kc-8) var(--kc-16);
-    border: var(--vien-mong);
-    border-radius: var(--bo-vua);
-    background: var(--nen-chinh);
-    box-shadow: var(--bong-khoi);
-    color: var(--chu-chinh);
-    font: var(--chu-14);
-    font-weight: 600;
-  }
-
-  .guideWrapOpen + .guideToggle {
-    margin-top: 0;
-  }
-
-  .guideToggle:active {
-    box-shadow: none;
-    transform: translate(4px, 4px);
-  }
-
-  .guideCount {
-    min-width: 24px;
-    padding: 0 var(--kc-4);
-    border: var(--vien-mong);
-    border-radius: var(--bo-vua);
-    background: var(--chu-y);
-    color: var(--chu-chinh);
-    font: var(--chu-12);
-    font-weight: 600;
-    text-align: center;
-  }
 
   .guideMore {
     display: none;
@@ -749,46 +748,6 @@
 }
 
 /* Chuyển cảnh khi bấm Chờ: cảnh 3D vẫn hiện phía sau (kim đồng hồ quay, trời đổi), thẻ chú thích ở dưới. */
-.lapse {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: var(--kc-32) var(--kc-16);
-  cursor: pointer;
-}
-
-.lapseCard {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--kc-4);
-  width: min(420px, 100%);
-  padding: var(--kc-16) var(--kc-24);
-  border: var(--vien-day);
-  border-radius: var(--bo-lon);
-  background: var(--nen-chinh);
-  box-shadow: var(--bong-khoi);
-  text-align: center;
-  animation: rise 0.3s ease-out;
-}
-
-.lapseCard strong {
-  font: var(--chu-20);
-}
-
-.lapseCard small {
-  color: var(--chu-phu);
-  font: var(--chu-12);
-}
-
-.lapseTime {
-  font: var(--chu-32);
-  font-variant-numeric: tabular-nums;
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -797,8 +756,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lapseCard,
-  .travel {
+  .lapseSkip {
     animation: none;
   }
 }
@@ -837,4 +795,24 @@
   opacity: 0.85;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+/* Lớp bấm để bỏ qua chuyển cảnh thời gian trôi: trong suốt, cảnh 3D bên dưới vẫn thấy rõ */
+.lapseSkip {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.lapseSpoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

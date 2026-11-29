@@ -70,7 +70,7 @@ function Row({ entry, prize }: { entry: LeaderboardEntry; prize?: number }) {
       {entry.frame ? (
         <FramedAvatar image={portrait(entry.character)} name={entry.nickname} frame={entry.frame} size={top ? 48 : 40} />
       ) : (
-        <Stamp image={entry.stamp} label={entry.titleLabel} ink={entry.title === "VICTIM" ? "danger" : "primary"} size={top ? 52 : 44} />
+        <Stamp image={entry.stamp} label={entry.titleLabel} ink={entry.title === "SCAMMED" ? "danger" : "primary"} size={top ? 52 : 44} />
       )}
       <span className={styles.who}>
         <span className={styles.nameLine}>

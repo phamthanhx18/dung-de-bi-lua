@@ -11,3 +11,20 @@
   color: var(--chu-y-nhat);
   font-weight: 400;
 }
+
+.digits {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.roll {
+  display: inline-block;
+  animation: roll 0.14s ease-out;
+}
+
+@keyframes roll {
+  from {
+    opacity: 0.2;
+    transform: translateY(-60%);
+  }
+}

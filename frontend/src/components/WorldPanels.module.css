@@ -368,3 +368,10 @@
   font: var(--chu-14);
   font-weight: 600;
 }
+
+/* Các nút kết thúc cảnh gặp mặt */
+.closers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-8);
+}

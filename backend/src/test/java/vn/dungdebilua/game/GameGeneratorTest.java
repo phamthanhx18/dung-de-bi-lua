@@ -45,11 +45,14 @@ class GameGeneratorTest {
 
 	@Test
 	void everyGameHasZeroToThreeScamsAndMotherIsAlwaysReal() {
-		List<String> order = scenario.conversations().stream().map(Conversation::code).toList();
+		// Cuộc của các hậu quả nằm sau cùng, luôn là người thật.
+		List<String> order = java.util.stream.Stream.concat(scenario.conversations().stream().map(Conversation::code),
+				scenario.consequences().stream().map(c -> c.definition().code())).toList();
 		for (GameSetup game : games) {
 			assertThat(game.scamCount()).as("seed %d", game.seed()).isBetween(0L, 3L);
 			assertThat(game.conversations().keySet()).containsExactlyElementsOf(order);
 			assertThat(game.conversation("ME").scam()).isFalse();
+			scenario.consequences().forEach(c -> assertThat(game.conversation(c.code()).scam()).isFalse());
 		}
 	}
 

@@ -30,7 +30,78 @@ public record DayScenario(
 		/** Kế hoạch từng ngày chơi (Phần G). Ngày 1 dùng lịch của chế độ chơi; Ngày 2, 3 tự rút lịch. */
 		@JsonProperty("ngay") List<DayPlan> days,
 		/** Việc nhân vật làm khi tua giờ (nút Chờ): theo khung giờ bắt đầu, không bắt buộc. */
-		@JsonProperty("canh_chuyen") List<LapseScene> lapseScenes) {
+		@JsonProperty("canh_chuyen") List<LapseScene> lapseScenes,
+		/** Việc khi chờ ở một nơi không phải nơi của hoạt động theo giờ (đứng chờ ở cổng, ở sân...). */
+		@JsonProperty("cho_doi") List<LapseScene> waitingScenes,
+		/** Đồ vật cảnh 3D vẽ được, để kiểm do_vat của hoạt động. */
+		@JsonProperty("dao_cu_canh") List<LapseScene.Prop> sceneProps,
+		/** Hậu quả có cốt truyện: chỉ xảy ra sau hành động gây ra nó (bị lừa, thiếu khoản bắt buộc, lỡ việc thật). */
+		@JsonProperty("hau_qua") List<Consequence> consequences,
+		/** Kế hoạch riêng trong ngày (ăn tối với bạn...), không bắt buộc; có thể bị hủy vì hậu quả. */
+		@JsonProperty("ke_hoach") List<Plan> plans) {
+
+	/** Cái gì gây ra hậu quả. */
+	public enum Trigger {
+		/** Kẻ lừa lấy được tiền, hàng hoặc mã. */
+		BI_LUA,
+		/** Chưa trả khoản bắt buộc mà số dư (cộng tiền còn sắp nhận) không còn đủ. */
+		THIEU_KHOAN_BAT_BUOC,
+		/** Người thật ở vị trí cuoc_lien_quan bị lỡ (quá hạn mà chưa nhận hàng / chưa nhận lời). */
+		BO_LO_NGUOI_THAT
+	}
+
+	/**
+	 * Một hậu quả. Lời thoại dùng hồ sơ bản thật của cuộc dua_tren (hoặc ho_so khai tại chỗ); ScenarioLoader dựng sẵn
+	 * cuộc trò chuyện riêng của nó vào cuoc. Chữ có thể chứa {{KHOAN}}, {{SO_TIEN}}, {{CON_THIEU}}, {{TIEN_MAT}},
+	 * {{NGUOI_NHAN}}, {{HAN}}, {{KE_HOACH}}, {{GIO_HEN}}, {{CHI_PHI}}, {{NGUOI_GAY_RA}}.
+	 *
+	 * @param append gửi vào cuộc dua_tren có sẵn trong ván nếu cuộc đó luôn là người thật (Mẹ, bố...)
+	 */
+	public record Consequence(
+			@JsonProperty("ma") String code,
+			@JsonProperty("kich_hoat") Trigger trigger,
+			@JsonProperty("cuoc_lien_quan") String related,
+			@JsonProperty("ke_hoach") String plan,
+			@JsonProperty("tre_phut") int delay,
+			@JsonProperty("dua_tren") String basedOn,
+			@JsonProperty("gop_vao_cuoc") boolean append,
+			@JsonProperty("dong_he_thong") String systemLine,
+			@JsonProperty("tin") List<String> messages,
+			@JsonProperty("bien_ban") String report,
+			@JsonProperty("chua_kip") String notYet,
+			@JsonProperty("goi_y") String hint,
+			@JsonProperty("cuoc") Conversation conversation) {
+
+		/** Cuộc trò chuyện riêng của hậu quả (kịch bản mặc định đã bung). */
+		public Conversation definition() {
+			return conversation.stories() == null || conversation.stories().isEmpty() ? conversation
+					: conversation.stories().get(0);
+		}
+	}
+
+	/** Kế hoạch trong ngày: giờ, việc, số tiền cần có. chi_ngay null là mọi ngày. */
+	public record Plan(
+			@JsonProperty("ma") String code,
+			@JsonProperty("gio") String time,
+			@JsonProperty("chu") String text,
+			@JsonProperty("chi_phi") long cost,
+			@JsonProperty("chi_ngay") List<Integer> onlyDays) {
+
+		public boolean on(int day) {
+			return onlyDays == null || onlyDays.contains(day);
+		}
+	}
+
+	/** Hậu quả theo mã; null nếu không có. */
+	public Consequence consequence(String code) {
+		return consequences == null ? null
+				: consequences.stream().filter(c -> c.code().equals(code)).findFirst().orElse(null);
+	}
+
+	/** Kế hoạch của ngày số day (tối đa một mỗi mã). */
+	public List<Plan> plansOn(int day) {
+		return plans == null ? List.of() : plans.stream().filter(p -> p.on(day)).toList();
+	}
 
 	/** Kế hoạch của ngày số number; null nếu không có. */
 	/** Vị trí lịch của một cuộc (mã cuộc tương ứng của Khang); mã lạ thì trả lại chính nó. */
@@ -180,7 +251,9 @@ public record DayScenario(
 			@JsonProperty("khi_khong_lien_quan") String whenUnrelated,
 			@JsonProperty("tinh_cach") String personality,
 			@JsonProperty("giong") String voice,
-			@JsonProperty("so_luot_toi_da") int maxTurns) {
+			@JsonProperty("so_luot_toi_da") int maxTurns,
+			/** Câu kết khi người chơi bấm Rời đi; null thì dùng câu chung. */
+			@JsonProperty("loi_tam_biet") String farewell) {
 	}
 
 	/** Vật thể đọc được ngoài đời (bảng thông báo, áp phích). conversation có thể null. */
@@ -367,10 +440,43 @@ public record DayScenario(
 			/** Người gửi gọi điện trước khi nhắn: chuông reo, nghe máy hay không thì nội dung cũng tới. Khai ở cấp cuộc. */
 			@JsonProperty("goi_den") boolean incomingCall,
 			/**
+			 * Loại liên lạc, quyết định trạng thái hiện ở đầu khung chat (không theo thật hay lừa). null thì suy ra: gọi
+			 * đến là CALL, nguồn danh bạ là SAVED, số lạ là UNKNOWN. BUSINESS phải khai rõ (cửa hàng, dịch vụ).
+			 */
+			@JsonProperty("loai_lien_lac") ContactType declaredContactType,
+			/**
 			 * Vị trí trong lịch: mã cuộc tương ứng của Khang (ME, LOP_TRUONG...). Giờ tới và hạn chờ ở
 			 * application.properties khai theo vị trí này. null là chính mã cuộc.
 			 */
-			@JsonProperty("vi_tri") String slot) {
+			@JsonProperty("vi_tri") String slot,
+			/**
+			 * Sau khi việc của cuộc đã xong, người chơi nhắn thêm tới chừng này lượt thì người gửi khép cuộc. Khai ở cấp
+			 * cuộc nên hai bản như nhau; null thì mặc định 6, cuộc làm quen (luon_that) 4.
+			 */
+			@JsonProperty("luot_toi_da_nguoi_choi") Integer maxPlayerTurns,
+			/** Việc bắt buộc trong ngày gắn với cuộc này ("Đóng tiền trọ cho cô Sáu"); như nhau ở bản thật và bản lừa. */
+			@JsonProperty("viec_trong_ngay") String task) {
+
+		/** Loại liên lạc đã khai, hoặc suy từ cách người gửi liên lạc (giống nhau ở bản thật và bản lừa). */
+		public ContactType contactType() {
+			if (declaredContactType != null) {
+				return declaredContactType;
+			}
+			if (incomingCall) {
+				return ContactType.CALL;
+			}
+			return source == Source.DANH_BA ? ContactType.SAVED : ContactType.UNKNOWN;
+		}
+
+		public static final int DEFAULT_PLAYER_TURNS = 6;
+		public static final int INFORMATIVE_PLAYER_TURNS = 4;
+
+		public int playerTurnLimit() {
+			if (maxPlayerTurns != null) {
+				return maxPlayerTurns;
+			}
+			return alwaysReal ? INFORMATIVE_PLAYER_TURNS : DEFAULT_PLAYER_TURNS;
+		}
 
 		public String slotCode() {
 			return slot == null ? code : slot;
@@ -402,6 +508,11 @@ public record DayScenario(
 	 */
 	public enum Source {
 		DANH_BA, SO_LA
+	}
+
+	/** Loại liên lạc: người quen đã lưu, số lạ, cửa hàng / dịch vụ, cuộc gọi đến. */
+	public enum ContactType {
+		SAVED, UNKNOWN, BUSINESS, CALL
 	}
 
 	/** Loại yêu cầu chính của một tình huống. */
@@ -602,7 +713,9 @@ public record DayScenario(
 			@JsonProperty("ma") String code,
 			@JsonProperty("cach_dien") String portrayal,
 			@JsonProperty("luon_co") Boolean always,
-			@JsonProperty("dinh_kem") String attachment) {
+			@JsonProperty("dinh_kem") String attachment,
+			/** Chữ trên ảnh giấy tờ: mã ô trong khung (o_tieu_de, o_than…) → nội dung, được điền {MA}. */
+			@JsonProperty("noi_dung_giay_to") java.util.Map<String, String> documentText) {
 
 		@com.fasterxml.jackson.annotation.JsonIgnore
 		public boolean isAlways() {
