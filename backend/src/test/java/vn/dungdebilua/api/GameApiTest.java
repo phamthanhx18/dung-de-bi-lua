@@ -196,6 +196,31 @@ class GameApiTest {
 	}
 
 	@Test
+	void allCharactersBoardKeepsEachPlayersBestRunWithItsCharacter() throws Exception {
+		var today = java.time.LocalDate.ofInstant(clock.instant(), java.time.ZoneId.of("Asia/Ho_Chi_Minh"));
+		String me = java.util.UUID.randomUUID().toString();
+		results.save(new GameResult("gop-1-" + me, "Gộp Tôi", "short", 2, "CLEAR_HEADED", 70, 90, 90, 0, 0, 0, 0,
+				1.0, 1.0, 0, 100, 1, "", "", java.time.Instant.now(), today).withCharacter("khang").withPlayer(me));
+		results.save(new GameResult("gop-2-" + me, "Gộp Tôi", "short", 2, "CLEAR_HEADED", 70, 150, 150, 0, 0, 0, 0,
+				1.0, 1.0, 0, 100, 1, "", "", java.time.Instant.now(), today).withCharacter("vy").withPlayer(me));
+		results.save(new GameResult("gop-3-" + me, "Gộp Bạn", "short", 2, "CLEAR_HEADED", 70, 120, 120, 0, 0, 0, 0,
+				1.0, 1.0, 0, 100, 1, "", "", java.time.Instant.now(), today).withCharacter("han")
+				.withPlayer(java.util.UUID.randomUUID().toString()));
+
+		JsonNode board = getJson("/api/leaderboard?scope=today&mode=short&day=2&character=all&player=" + me);
+		assertThat(board.get("players").asInt()).isEqualTo(2);
+		JsonNode first = board.get("entries").get(0);
+		assertThat(first.get("nickname").asText()).isEqualTo("Gộp Tôi");
+		assertThat(first.get("rankingScore").asLong()).isEqualTo(150);
+		assertThat(first.get("character").asText()).isEqualTo("vy");
+		assertThat(board.get("entries").get(1).get("character").asText()).isEqualTo("han");
+		assertThat(board.get("me").get("rank").asInt()).isEqualTo(1);
+		// Bảng từng nhân vật vẫn tách riêng.
+		assertThat(getJson("/api/leaderboard?scope=today&mode=short&day=2&character=khang").get("entries").get(0)
+				.get("rankingScore").asLong()).isEqualTo(90);
+	}
+
+	@Test
 	void weeklyAwardGoesToLastWeeksTopPlayer() throws Exception {
 		var today = java.time.LocalDate.ofInstant(clock.instant(), java.time.ZoneId.of("Asia/Ho_Chi_Minh"));
 		var lastWeek = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY))

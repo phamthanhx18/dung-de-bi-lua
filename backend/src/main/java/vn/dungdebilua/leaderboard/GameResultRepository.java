@@ -23,6 +23,11 @@ public interface GameResultRepository extends JpaRepository<GameResult, Long> {
 
 	List<GameResult> findByModeAndCharacterCodeAndDayNumber(String mode, String characterCode, int dayNumber);
 
+	/** Bảng "Tất cả": gộp mọi nhân vật của một chế độ và ngày chơi. */
+	List<GameResult> findByModeAndDayNumber(String mode, int dayNumber);
+
+	List<GameResult> findByModeAndDayNumberAndFinishedDateBetween(String mode, int dayNumber, LocalDate from, LocalDate to);
+
 	/** Mọi ván của một chế độ trong khoảng ngày (bảng chốt danh hiệu: gộp mọi nhân vật, mọi ngày chơi). */
 	List<GameResult> findByModeAndFinishedDateBetween(String mode, LocalDate from, LocalDate to);
 

@@ -284,6 +284,8 @@ export function Game() {
   const [panel, setPanel] = useState<Panel>(null);
   /** Điện thoại đang cầm trên tay (cột phải). Cất máy vẫn nhớ cuộc đang mở. */
   const [phoneOpen, setPhoneOpen] = useState(false);
+  // Màn hẹp: thẻ "Việc tiếp theo" thu thành một nút có số đếm, bấm mới mở.
+  const [nextOpen, setNextOpen] = useState(false);
   // Gợi ý ván đầu: rút máy là xong gợi ý "bấm để mở máy"; lần đầu cất máy thì nhắc đồng hồ vẫn chạy.
   useEffect(() => {
     if (phoneOpen) {
@@ -1634,8 +1636,12 @@ export function Game() {
                 : c.sender,
           )
           .join(", ")}
-        . Trả lời tiếp, kiểm chứng (gọi lại số đã lưu, tra cứu trên
-        laptop, hỏi {ROOMMATE_NAME}, ra tận nơi xem), chặn nếu thấy lừa, hoặc để đó.
+        .
+        <span className={styles.guideMore}>
+          {" "}
+          Trả lời tiếp, kiểm chứng (gọi lại số đã lưu, tra cứu trên laptop, hỏi {ROOMMATE_NAME}, ra tận nơi xem), chặn
+          nếu thấy lừa, hoặc để đó.
+        </span>
       </p>
       <div className={styles.guideButtons}>
         <Button onClick={() => openConversation(pending[pending.length - 1].code)}>Mở điện thoại</Button>
@@ -1653,6 +1659,9 @@ export function Game() {
       </div>
     </section>
   );
+
+  // Số trên nút thu gọn: tin chưa đọc, nếu không thì số cuộc còn bỏ ngỏ.
+  const guideCount = readOnly ? 0 : unread.length > 0 ? unread.length : pending.length;
 
   const ringing = unread.filter((c) => !muted.has(c.code)).pop() ?? null;
   const lastSender = ringing?.messages.filter((message) => message.author === "SENDER").pop();
@@ -1704,7 +1713,20 @@ export function Game() {
         <span />
       )}
       {errorBanner}
-      {guide}
+      {guide && (
+        <>
+          <div className={`${styles.guideWrap} ${nextOpen ? styles.guideWrapOpen : ""}`}>{guide}</div>
+          <button
+            type="button"
+            className={styles.guideToggle}
+            aria-expanded={nextOpen}
+            onClick={() => setNextOpen((open) => !open)}
+          >
+            {nextOpen ? "Thu gọn" : "Việc tiếp theo"}
+            {!nextOpen && guideCount > 0 && <span className={styles.guideCount}>{guideCount}</span>}
+          </button>
+        </>
+      )}
     </div>
   );
 

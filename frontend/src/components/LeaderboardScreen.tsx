@@ -14,6 +14,9 @@ import { Stamp } from "./Stamp";
 /** Ngày đầy đủ có ba ngày tăng dần độ khó, mỗi ngày một bảng; Ngày rút gọn chỉ có một ngày. */
 const DAYS = [1, 2, 3];
 
+/** Tab nhân vật: "Tất cả" (mặc định, mỗi người một ván tốt nhất với bất kỳ nhân vật nào) rồi từng nhân vật. */
+const CHARACTER_TABS = [{ code: "all", name: "Tất cả" }, ...CHARACTERS.map(({ code, name }) => ({ code, name }))];
+
 const SCOPES: { code: LeaderboardScope; label: string }[] = [
   { code: "today", label: "Hôm nay" },
   { code: "week", label: "Tuần này" },
@@ -54,7 +57,7 @@ function portrait(character: string): string {
 }
 
 /** Một dòng của bảng: ba dòng đầu có huy hiệu thay số thứ tự; dòng của người đang xem tô nổi, gắn nhãn "Bạn". */
-function Row({ entry, character, prize }: { entry: LeaderboardEntry; character: string; prize?: number }) {
+function Row({ entry, prize }: { entry: LeaderboardEntry; prize?: number }) {
   const top = entry.rank <= 3;
   return (
     <li
@@ -65,7 +68,7 @@ function Row({ entry, character, prize }: { entry: LeaderboardEntry; character: 
         {top ? <RankBadge rank={entry.rank as 1 | 2 | 3} size={44} /> : entry.rank}
       </span>
       {entry.frame ? (
-        <FramedAvatar image={portrait(character)} name={entry.nickname} frame={entry.frame} size={top ? 48 : 40} />
+        <FramedAvatar image={portrait(entry.character)} name={entry.nickname} frame={entry.frame} size={top ? 48 : 40} />
       ) : (
         <Stamp image={entry.stamp} label={entry.titleLabel} ink={entry.title === "VICTIM" ? "danger" : "primary"} size={top ? 52 : 44} />
       )}
@@ -104,7 +107,7 @@ export function LeaderboardScreen({
   const [scope, setScope] = useState<LeaderboardScope>("month");
   const [mode, setMode] = useState(initialMode);
   const [day, setDay] = useState(1);
-  const [character, setCharacter] = useState(CHARACTERS[0].code);
+  const [character, setCharacter] = useState("all");
   const shownDay = mode === "full" ? day : 1;
   const [board, setBoard] = useState<Leaderboard | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -146,7 +149,7 @@ export function LeaderboardScreen({
       </div>
 
       <div className={styles.tabs} role="tablist" aria-label="Nhân vật">
-        {CHARACTERS.map((item) => (
+        {CHARACTER_TABS.map((item) => (
           <button
             key={item.code}
             type="button"
@@ -212,7 +215,7 @@ export function LeaderboardScreen({
       {board && board.entries.length > 0 && (
         <ol className={styles.list}>
           {board.entries.map((entry) => (
-            <Row key={entry.rank} entry={entry} character={character} prize={prizes[entry.rank]} />
+            <Row key={entry.rank} entry={entry} prize={prizes[entry.rank]} />
           ))}
         </ol>
       )}

@@ -394,6 +394,8 @@ export interface LeaderboardEntry {
   /** Danh hiệu thời hạn đang giữ ("Mắt thần của tuần"); frame: khung avatar hạng 1, 2, 3. */
   honor: string | null;
   frame: number | null;
+  /** Nhân vật của ván được xếp (ở bảng "Tất cả" mỗi dòng có thể là một nhân vật khác). */
+  character: string;
 }
 
 /** Hạng của người đang xem trong khoảng và bộ lọc đang xem. */

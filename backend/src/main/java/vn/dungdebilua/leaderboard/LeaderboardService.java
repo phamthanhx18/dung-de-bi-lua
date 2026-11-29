@@ -53,8 +53,9 @@ public class LeaderboardService {
 	 * Một dòng bảng xếp hạng: mỗi người chơi một dòng (ván điểm cao nhất trong khoảng đang xem). mine: dòng của người
 	 * đang xem. honor: danh hiệu thời hạn đang giữ ("Mắt thần của tuần"); frame: khung avatar 1, 2, 3 (null là không).
 	 */
+	/** character: nhân vật của ván được xếp (ở bảng "Tất cả", mỗi người một ván tốt nhất với bất kỳ nhân vật nào). */
 	public record Entry(int rank, String nickname, String title, String titleLabel, String stamp, long rankingScore,
-			long finalBalance, boolean mine, String honor, Integer frame) {
+			long finalBalance, boolean mine, String honor, Integer frame, String character) {
 	}
 
 	/**
@@ -229,6 +230,10 @@ public class LeaderboardService {
 	}
 
 	private List<GameResult> rowsOf(Period period, String mode, String character, int day) {
+		if (ALL_CHARACTERS.equals(character)) {
+			return period.from() == null ? results.findByModeAndDayNumber(mode, day)
+					: results.findByModeAndDayNumberAndFinishedDateBetween(mode, day, period.from(), period.to());
+		}
 		return period.from() == null ? results.findByModeAndCharacterCodeAndDayNumber(mode, character, day)
 				: results.findByModeAndCharacterCodeAndDayNumberAndFinishedDateBetween(mode, character, day,
 						period.from(), period.to());
@@ -238,9 +243,12 @@ public class LeaderboardService {
 	 * Bảng xếp hạng gộp theo người chơi. playerId là mã ngẫu nhiên của người đang xem (có thể null): dòng của họ được
 	 * đánh dấu, và me cho biết hạng, tổng số người, điểm cần thêm để lên một hạng.
 	 */
+	/** Mã nhân vật đặc biệt của bảng gộp mọi nhân vật. */
+	public static final String ALL_CHARACTERS = "all";
+
 	public Board top(String scope, String mode, int day, String character, String playerId) {
 		String modeCode = requireMode(mode);
-		String who = requireCharacter(character);
+		String who = ALL_CHARACTERS.equals(character) ? ALL_CHARACTERS : requireCharacter(character);
 		requireDay(day);
 		LocalDate today = today();
 		Period period = period(scope, today);
@@ -258,7 +266,7 @@ public class LeaderboardService {
 				Honor honor = honors.get(r.playerKey());
 				entries.add(new Entry(i + 1, r.getNickname(), title.name(), title.label(), title.stamp(),
 						r.getRankingScore(), r.getFinalBalance(), mine, honor == null ? null : honor.label(),
-						honor == null ? null : honor.frame()));
+						honor == null ? null : honor.frame(), r.getCharacterCode()));
 			}
 			if (mine) {
 				Long gap = i == 0 ? null : ranked.get(i - 1).getRankingScore() - r.getRankingScore() + 1;
